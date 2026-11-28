@@ -29,7 +29,7 @@ int	ft_isvalidnum(char *str)
 {
 	int	i;
 
-	i = 0; 
+	i = 0;
 	if (str[i] == '-' || str[i] == '+')
 		i++;
 	if (!str[i])

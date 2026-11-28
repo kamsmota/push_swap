@@ -1,0 +1,82 @@
+	# itens p/ discutir:
+	[ ] usar linked lists ao inves de arrays (infelizmente, mas juro q vale a pena) e decidir se será double ou simple (guardar tamanho ou contar tb)
+	[ ] struct principal: definição do nó (int content etc etc) e da struct principal; quem a cria no main; topo = primeiro nó
+	[ ] protótipos das 11 operações (oq cada uma recebe e devolve, padrao de nomes tb, para que quem faz os algoritmos já possa chamá-las); quem imprime e quem conta
+	[ ] convenção de retorno das funções de validação (0 = ok e 1 = erro)
+	[ ] git: uma branch por pessoa, juntar por merge a cada etapa pequena
+	[ ] posse de arquivos (meio q ja definido na divisao de trabalho)
+
+--------------------------------------------------------------------------------------------------------------------
+
+	# divisao de trabalho (provavel mafs = A kams = B)
+
+	Pessoa A: entrada, saída e controle
+	A1	makefile funcionando (executável, sem relink, libft)	(Makefile)
+	A2	Parsing: overflow, duplicados, devolver n, memória	(ft_create_array.c, ft_utils.c)
+	A3	main, flags e despacho para a estratégia	(ft_main.c, ft_check_argv.c)
+	A4	chamar ft_disorder no main	(ft_disorder.c)
+	A5	Saída do --bench (no stderr)	(arquivo novo)
+	A6	Algoritmo medium O(n√n)	(arquivo novo) //item mais complexo
+
+# checklist A
+- A1 Makefile: 
+[ ] SRCS certos, executável push_swap (hoje usa ar), libft, sem relink, all/clean/fclean/re, .gitignore
+- A2 Parsing:
+[x] Validação de string inteira
+[ ] Overflow
+[ ] Duplicados
+[ ] Construir a lista em vez do array, e devolver o tamanho
+[ ] Liberar a lista em todos os caminhos de erro
+[ ] Tirar printf/ft_printa
+- A3 main e flags:
+[x] Fluxo sem argumentos / flag sem números (foi o ajuste q fiz no main)
+[ ] Despachar para a estratégia certa (adaptativa como padrão)
+[ ] Liberar tudo antes de sair
+- A4 Disorder:
+[ ] Reescrever para percorrer a lista
+[ ] Chamar no main antes de qualquer movimento
+- A5 --bench: 
+[ ] disorder em % com 2 casas, estratégia e complexidade, total e contagem das 11 operações, no stderr e só com a flag
+- A6 Medium O(n√n): 
+[ ] ordena e melhora em relação ao simple (depende do B4 e das operações de B)
+[ ] Testes de A sobre o trabalho de B: operações com o checker_linux
+------------------------------------------------------------------------------------------------------------------------
+
+	Pessoa B: motor de operações e algoritmos
+	B1	As 11 operações, imprimindo o nome	(ft_moves.c, ft_operations.c)
+	B2	Contador de operações num ponto único	(junto com B1)
+	B3	Algoritmo simple O(n²)	(arquivo novo)
+	B4	Indexação (valores → ranking)	(arquivo novo)
+	B5	Algoritmo complex O(n log n)	(arquivo novo) //item mais complexo
+	B6	Script próprio para rodar 100 e 500 números e medir contra o checker_linux	(fora do repo)
+
+# checklist B
+- B1 11 operações sobre lista:
+[ ] sa, sb, ss
+[ ] pa, pb
+[ ] ra, rb, rr
+[ ] rra, rrb, rrr
+[ ] Cada uma imprime o nome; internas sem impressão para as combinadas
+[ ] Casos de borda: 0 ou 1 nó, pilha vazia no push
+[ ] Descartar o código de array de ft_moves.c
+- B2 
+[ ] Contador de operações num ponto único (e contagem por tipo para o bench)
+- B3 
+[ ] Simple O(n²)
+- B4 
+[ ] Indexação (valor → ranking) nos nós
+- B5 
+[ ] Complex O(n log n)
+- B6 
+[ ] Script de medição com 100 e 500 números contra o checker_linux (fora do repo)
+[ ] Testes de B sobre o trabalho de A: parsing com entradas inválidas (texto, overflow, duplicados, vazios, sinais soltos)
+
+	# Juntas: algoritmo adaptativo (limiares 0.2 e 0.5 e justificativa), ajuste de performance, norminette, valgrind, README e bônus
+
+------------------------------------------------------------------------------------------------------------------------
+
+	# regras:
+	- cada um lê e testa o módulo do outro antes de juntar
+	- as duas precisam defender qualquer parte na avaliação. Ao fim de cada etapa, quem escreveu explica ao outro em voz alta, e o outro repete com as próprias palavras
+	- A testa as operações de B com o checker_linux, e B testa o parsing de A com entradas inválidas
+	- README: a seção de contribuições deve listar quem fez o quê
