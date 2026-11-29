@@ -1,0 +1,43 @@
+# nodes:
+- entrada eh lista de inteiros como diz o subject, se forem valores nao-inteiros ou que ficam fora do intervalo valido sao *erros*
+
+struct 
+{
+	int value; (int_min & int_max are the valid, anything past this is an *error*)
+	int	ranking;
+	pointer to the next;
+	pointer to the back;	
+}
+
+struct para os nós:
+
+typedef struct s_numbers
+{
+	int					value;
+	int					ranking;
+	struct s_numbers	*ahead; // sempre p cima da pilha (ex. C -> B / B -> A / A -> C)
+	struct s_numbers	*behind; // sempre p baixo da pilha (ex. A -> B / B -> C / C -> A)
+}	t_numbers;
+
+typedef struct s_pile
+{
+	t_numbers	*first; //topo da pilha
+	int			count;
+}	t_pile;
+
+# consideracoes futuras:
+- uma pilha com 1 nó: ahead e behind apontam pra null
+- uma pilha vazia: first vale null, percorrer a lista com um laço que termina em NULL ja nao funcionaria, condicao de parada ser count ou voltar ao nó de partida
+- rotate: se o último nó já é "o anterior ao topo", rodar a pilha precisa mover algum nó de lugar, ou basta mudar uma coisa só?
+- rra: é o mesmo raciocínio no sentido contrário, a circularidade deixa simples
+
+# funcoes:																			# status
+- swap: troca os dois nós do topo, nao faz nada com menos de 2 nós:						 OK
+- push: tira o nó do topo de uma pilha e coloca no topo de outra:	 					 OK   *obs.
+		o count de duas pilhas muda, e a pilha de origem pode ficar sem nada
+- rotate: o topo vira o ultimo
+- reverse: o ultimo vira topo (inverso do rotate)
+
+
+*obs: tem dois blocos independentes, então a divisão é um p tirar o nó da origem e outro para colocar no destino. 
+ver oq cada um recebe e o que devolve (o nó removido precisa chegar ao segundo bloco)

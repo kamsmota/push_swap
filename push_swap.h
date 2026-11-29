@@ -31,10 +31,18 @@ int		*ft_create_array(char **argv);
 double	ft_disorder(int *a, int n);
 int		ft_error(void);
 
-typedef struct s_list
+typedef struct s_numbers
 {
-	void			*content;
-	struct s_list	*next;
-}	t_list;
+	int					value;
+	int					ranking;
+	struct s_numbers	*ahead;
+	struct s_numbers	*behind;
+}	t_numbers;
+
+typedef struct s_pile
+{
+	t_numbers	*first;
+	int			count;
+}	t_pile;
 
 #endif

@@ -1,16 +1,16 @@
 	# itens p/ discutir:
-	[ ] usar linked lists ao inves de arrays (infelizmente, mas juro q vale a pena) e decidir se será double ou simple (guardar tamanho ou contar tb)
+	[x] linked lists: double lists
 	[ ] struct principal: definição do nó (int content etc etc) e da struct principal; quem a cria no main; topo = primeiro nó
 	[ ] protótipos das 11 operações (oq cada uma recebe e devolve, padrao de nomes tb, para que quem faz os algoritmos já possa chamá-las); quem imprime e quem conta
 	[ ] convenção de retorno das funções de validação (0 = ok e 1 = erro)
-	[ ] git: uma branch por pessoa, juntar por merge a cada etapa pequena
-	[ ] posse de arquivos (meio q ja definido na divisao de trabalho)
+	[x] branch mafs e branch kams
+	[x] posse de arquivos ja definido na divisao de trabalho
 
 --------------------------------------------------------------------------------------------------------------------
 
-	# divisao de trabalho (provavel mafs = A kams = B)
+	# divisao de trabalho
 
-	Pessoa A: entrada, saída e controle
+	Mafs: entrada, saída e controle
 	A1	makefile funcionando (executável, sem relink, libft)	(Makefile)
 	A2	Parsing: overflow, duplicados, devolver n, memória	(ft_create_array.c, ft_utils.c)
 	A3	main, flags e despacho para a estratégia	(ft_main.c, ft_check_argv.c)
@@ -18,7 +18,7 @@
 	A5	Saída do --bench (no stderr)	(arquivo novo)
 	A6	Algoritmo medium O(n√n)	(arquivo novo) //item mais complexo
 
-# checklist A
+# checklist Mafs
 - A1 Makefile: 
 [ ] SRCS certos, executável push_swap (hoje usa ar), libft, sem relink, all/clean/fclean/re, .gitignore
 - A2 Parsing:
@@ -42,7 +42,7 @@
 [ ] Testes de A sobre o trabalho de B: operações com o checker_linux
 ------------------------------------------------------------------------------------------------------------------------
 
-	Pessoa B: motor de operações e algoritmos
+	Kams: motor de operações e algoritmos
 	B1	As 11 operações, imprimindo o nome	(ft_moves.c, ft_operations.c)
 	B2	Contador de operações num ponto único	(junto com B1)
 	B3	Algoritmo simple O(n²)	(arquivo novo)
@@ -50,7 +50,7 @@
 	B5	Algoritmo complex O(n log n)	(arquivo novo) //item mais complexo
 	B6	Script próprio para rodar 100 e 500 números e medir contra o checker_linux	(fora do repo)
 
-# checklist B
+# checklist Kams
 - B1 11 operações sobre lista:
 [ ] sa, sb, ss
 [ ] pa, pb
