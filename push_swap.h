@@ -17,6 +17,13 @@
 # include <stdlib.h>
 # include <limits.h>
 
+typedef struct s_node
+{
+	int				value;
+	struct s_node	*next;
+	struct s_node	*prev;
+}	t_node;
+
 void	ft_printa(int *a, int n);
 int		*ft_arrayjoin(int *a, int n, int i);
 int		ft_stonum(char *str);
