@@ -33,10 +33,10 @@ int		ft_flag(char *str);
 int		*ft_create_array(char **argv);
 double	ft_disorder(int *a, int n);
 int		ft_error(void);
-int		swap(t_pile *pile);
-int		push(t_pile *origin, t_pile *dest);
-int		rotate(t_pile *pile);
-int		reverse_rotate(t_pile *pile);
+int		ft_swap(t_pile *pile);
+int		ft_push(t_pile *origin, t_pile *dest);
+int		ft_rotate(t_pile *pile);
+int		ft_reverse_rotate(t_pile *pile);
 
 typedef struct s_numbers
 {
@@ -51,5 +51,12 @@ typedef struct s_pile
 	t_numbers	*first;
 	int			count;
 }	t_pile;
+
+typedef struct s_counting
+{
+	int	sa;
+	int	sb;
+	int	ss;
+}	t_counting;
 
 #endif

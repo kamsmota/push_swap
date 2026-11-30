@@ -23,8 +23,15 @@ typedef struct s_pile
 - uma pilha vazia: first vale null, percorrer a lista com um laço que termina em NULL ja nao funcionaria, condicao de parada ser count ou voltar ao nó de partida
 
 # funcoes:																		# status
-- swap: troca os dois nós do topo, nao faz nada com menos de 2 nós:					OK
-- push: tira o nó do topo de uma pilha e coloca no topo de outra:	 				OK
-		o count de duas pilhas muda, e a pilha de origem pode ficar sem nada
-- rotate: o topo vira o ultimo
-- reverse: o ultimo vira topo (inverso do rotate)
+- swap: troca os dois nós do topo, nao faz nada com menos de 2 nós					OK
+- push: tira o nó do topo de uma pilha e coloca no topo de outra	 				OK
+- rotate: o topo vira o ultimo														OK
+- reverse: o ultimo vira topo (inverso do rotate)									OK
+
+-> criar um struct para a contagem de operacoes e ser somado no final
+
+# operacoes:
+- sa, sb, ss 
+- pa, pb, pp 
+- ra, rb, rr 
+- rra, rrb, rrr

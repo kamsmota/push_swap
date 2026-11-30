@@ -12,28 +12,10 @@
 
 #include "push_swap.h"
 
-int	swap(t_pile *pile)
-{
-	int	rank;
-	int	val;
-	int	sec_rank;
-	int	sec_val;
 
-	if (!pile || pile->count < 2)
-		return (1);
-	rank = pile->first->ranking;
-	val = pile->first->value;
-	sec_val = pile->first->behind->value;
-	sec_rank = pile->first->behind->ranking;
-	pile->first->ranking = sec_rank;
-	pile->first->value = sec_val;
-	pile->first->behind->value = val;
-	pile->first->behind->ranking = rank;
-	return (0);
-}
 
 // diminuir (anotacoes em kams_management)
-int	push(t_pile *origin, t_pile *dest)
+int	ft_push(t_pile *origin, t_pile *dest)
 {
 	t_numbers	*temp;
 	t_numbers	*sec;
@@ -66,7 +48,7 @@ int	push(t_pile *origin, t_pile *dest)
 	return (0);
 }
 
-int	rotate(t_pile *pile)
+int	ft_rotate(t_pile *pile)
 {
 	if (!pile || pile->count < 2)
 		return (1);
@@ -74,7 +56,7 @@ int	rotate(t_pile *pile)
 	return (0);
 }
 
-int	reverse_rotate(t_pile *pile)
+int	ft_reverse_rotate(t_pile *pile)
 {
 	if (!pile || pile->count < 2)
 		return (1);
