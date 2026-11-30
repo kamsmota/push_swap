@@ -3,33 +3,33 @@
 /*                                                        :::      ::::::::   */
 /*   ft_moves.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 18:48:54 by kams              #+#    #+#             */
-/*   Updated: 2026/11/29 18:48:54 by kams             ###   ########.fr       */
+/*   Created: 2026/11/30 11:20:43 by kmota             #+#    #+#             */
+/*   Updated: 2026/11/30 11:20:43 by kmota            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int    swap(t_pile *pile)
+int	swap(t_pile *pile)
 {
-   int    rank;
-   int    val;
-   int    sec_rank;
-   int    sec_val;
+	int	rank;
+	int	val;
+	int	sec_rank;
+	int	sec_val;
 
-   if (!pile || pile->count < 2)
-   	return (1);
-    rank = pile->first->ranking;
-    val = pile->first->value;
-    sec_val = pile->first->behind->value;
-    sec_rank = pile->first->behind->ranking;
-    pile->first->ranking = sec_rank;
-    pile->first->value = sec_val;
-    pile->first->behind->value = val;
-    pile->first->behind->ranking = rank;
-    return (0);
+	if (!pile || pile->count < 2)
+		return (1);
+	rank = pile->first->ranking;
+	val = pile->first->value;
+	sec_val = pile->first->behind->value;
+	sec_rank = pile->first->behind->ranking;
+	pile->first->ranking = sec_rank;
+	pile->first->value = sec_val;
+	pile->first->behind->value = val;
+	pile->first->behind->ranking = rank;
+	return (0);
 }
 
 // diminuir (anotacoes em kams_management)
@@ -87,29 +87,29 @@ int	reverse_rotate(t_pile *pile)
 int main(void)
 {
 	// swap
-    t_pile pile;
-    t_numbers n1, n2, n3, n4;
+	t_pile pile;
+	t_numbers n1, n2, n3, n4;
 
-    n1 = (t_numbers){10, 1, NULL, &n2};
-    n2 = (t_numbers){20, 2, &n1, &n3};
-    n3 = (t_numbers){30, 3, &n2, &n4};
-    n4 = (t_numbers){40, 4, &n3, NULL};
+	n1 = (t_numbers){10, 1, NULL, &n2};
+	n2 = (t_numbers){20, 2, &n1, &n3};
+	n3 = (t_numbers){30, 3, &n2, &n4};
+	n4 = (t_numbers){40, 4, &n3, NULL};
 
-    pile.first = &n1;
-    pile.count = 4;
+	pile.first = &n1;
+	pile.count = 4;
 
 	printf("\nswap\n");
-    printf("Antes:  ");
-    printf("%d %d %d %d\n", n1.value, n2.value, n3.value, n4.value);
+	printf("Antes:  ");
+	printf("%d %d %d %d\n", n1.value, n2.value, n3.value, n4.value);
 
-    swap(&pile);
+	swap(&pile);
 
-    printf("Depois: ");
-    printf("%d %d %d %d\n", n1.value, n2.value, n3.value, n4.value);
+	printf("Depois: ");
+	printf("%d %d %d %d\n", n1.value, n2.value, n3.value, n4.value);
 
-//// push
+	// push
 	t_pile	origin;
-	t_pile	dest;
+	t_pile	dest;	
 	t_numbers	o1, o2, o3, o4;
 	t_numbers	d1, d2;
 
@@ -160,7 +160,7 @@ int main(void)
 	stack.count = 4;
 
 	printf("\nrotate & reverse_rotate\n");
-	printf("Inicial:         ");
+	printf("Inicial:	 ");
 	printf("%d %d %d %d\n",
 		s1.value, s2.value, s3.value, s4.value);
 

@@ -6,8 +6,8 @@
 /*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 20:20:47 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/27 20:27:32 by kmota            ###   ########.fr       */
+/*   Updated: 2026/11/30 11:24:06 by kmota            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-// verificar se eh melhor com linked lists ou arrays
+# include "push_swap.h"
