@@ -20,7 +20,7 @@
 
 # checklist A
 - A1 Makefile: 
-[ ] SRCS certos, executável push_swap (hoje usa ar), libft, sem relink, all/clean/fclean/re, .gitignore
+[x] SRCS certos, executável push_swap (hoje usa ar), libft, sem relink, all/clean/fclean/re, .gitignore
 - A2 Parsing:
 [x] Validação de string inteira
 [ ] Overflow

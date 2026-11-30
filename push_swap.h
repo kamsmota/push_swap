@@ -17,6 +17,13 @@
 # include <stdlib.h>
 # include <limits.h>
 
+typedef struct s_node
+{
+	int				value;
+	struct s_node	*next;
+	struct s_node	*prev;
+}	t_node;
+
 void	ft_printa(int *a, int n);
 int		ft_swap(int *a1, int *a2);
 int		ft_push(int *a1, int *b1);
@@ -30,6 +37,7 @@ int		ft_flag(char *str);
 int		*ft_create_array(char **argv);
 double	ft_disorder(int *a, int n);
 int		ft_error(void);
+int		main(int argc, char **argv);
 
 typedef struct s_list
 {
