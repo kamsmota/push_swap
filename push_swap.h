@@ -6,7 +6,7 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 09:49:46 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/11/25 18:12:19 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/11/30 11:23:19 by kmota            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,6 @@ typedef struct s_node
 }	t_node;
 
 void	ft_printa(int *a, int n);
-int		ft_swap(int *a1, int *a2);
-int		ft_push(int *a1, int *b1);
-int		ft_rotate(int *a, int n);
-int		ft_reverse_rotate(int *a, int n);
 int		*ft_arrayjoin(int *a, int n, int i);
 int		ft_stonum(char *str);
 int		ft_isvalidnum(char *str);
@@ -37,11 +33,23 @@ int		ft_flag(char *str);
 int		*ft_create_array(char **argv);
 double	ft_disorder(int *a, int n);
 int		ft_error(void);
+int		swap(t_pile *pile);
+int		push(t_pile *origin, t_pile *dest);
+int		rotate(t_pile *pile);
+int		reverse_rotate(t_pile *pile);
 
-typedef struct s_list
+typedef struct s_numbers
 {
-	void			*content;
-	struct s_list	*next;
-}	t_list;
+	int					value;
+	int					ranking;
+	struct s_numbers	*ahead;
+	struct s_numbers	*behind;
+}	t_numbers;
+
+typedef struct s_pile
+{
+	t_numbers	*first;
+	int			count;
+}	t_pile;
 
 #endif
