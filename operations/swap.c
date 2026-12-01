@@ -6,12 +6,11 @@
 /*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:20:43 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/01 19:00:59 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/01 19:05:59 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-#include <stdio.h>
 
 void	ft_swap(t_pile *pile)
 {
@@ -38,7 +37,7 @@ void	ft_sa(t_pile *a)
 		return ;
 	ft_swap(a);
 	ft_count_operations(a->stats, "sa");
-	printf("sa\n");
+	ft_printf("sa\n");
 }
 
 void	ft_sb(t_pile *b)
@@ -47,7 +46,7 @@ void	ft_sb(t_pile *b)
 		return ;
 	ft_swap(b);
 	ft_count_operations(b->stats, "sb");
-	printf("sb\n");
+	ft_printf("sb\n");
 }
 
 void	ft_ss(t_pile *a, t_pile *b)
@@ -57,5 +56,5 @@ void	ft_ss(t_pile *a, t_pile *b)
 	ft_swap(a);
 	ft_swap(b);
 	ft_count_operations(a->stats, "ss");
-	printf("ss\n");
+	ft_printf("ss\n");
 }
