@@ -14,7 +14,7 @@ NAME   = push_swap
 CC     = cc
 CFLAGS = -Wall -Wextra -Werror
 LIBFT  = libft/libft.a
-SRCS   = ft_main.c ft_check_argv.c ft_create_array.c ft_disorder.c\
+SRCS   = ft_main.c ft_check_argv.c ft_create_list.c ft_disorder.c\
          ft_moves.c ft_operations.c ft_utils.c
 OBJS   = $(SRCS:.c=.o)
 

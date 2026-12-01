@@ -12,18 +12,32 @@
 
 #include "push_swap.h"
 
-void	ft_listjoin(t_numbers **a, int value)
+t_numbers	*ft_start_list(int value)
 {
 	t_numbers	*new;
-	t_numbers	*last;
 
 	new = malloc(sizeof(t_numbers));
 	if (!new)
-		return ;
+		return (NULL);
 	new->value = value;
 	new->ahead = NULL;
 	new->behind = NULL;
 	new->ranking = 0;
+	return (new); 
+}
+void	ft_listjoin(t_numbers **a, int value)
+{
+	t_numbers	*new;
+	t_numbers	*last;
+	int			i;
+
+	i = 0;
+	new = ft_start_list(value);
+	if (!new)
+	{
+		free(*a);
+		return ;
+	}
 	if (!*a)
 	{
 		*a = new;
@@ -31,15 +45,32 @@ void	ft_listjoin(t_numbers **a, int value)
 	}
 	last = *a;
 	while (last->ahead)
+	{
 		last = last->ahead;
+		i++;
+	}
 	last->ahead = new;
 	new->behind = last;
+	new->ranking = i;
 }
 
-int	*ft_create_array(char **argv)
+void	*ft_free_list(t_numbers *a)
 {
-	int	i;
-	int	*a;
+	t_numbers	*temp;
+
+	while (a && a->ahead)
+	{
+		temp = a->ahead;
+		free(a);
+		a = temp;
+	}
+}
+
+t_numbers	*ft_create_list(char **argv)
+{
+	int		i;
+	t_numbers	*a;
+	t_numbers	*temp;
 
 	a = NULL;
 	i = 0;
@@ -47,12 +78,11 @@ int	*ft_create_array(char **argv)
 	{
 		if (ft_isvalidnum(argv[i]))
 		{
-			free(a);
+			ft_free_list(a);
 			return (NULL);
 		}
-		a = ft_arrayjoin(a, ft_stonum(argv[i]), i);
+		ft_listjoin(&a, ft_stonum(argv[i]));
 		i++;
-		ft_printa(a, i);
 	}
 	return (a);
 }
