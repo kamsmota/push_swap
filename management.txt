@@ -33,7 +33,7 @@
 [ ] Despachar para a estratégia certa (adaptativa como padrão)
 [ ] Liberar tudo antes de sair
 - A4 Disorder:
-[ ] Reescrever para percorrer a lista
+[x] Reescrever para percorrer a lista
 [ ] Chamar no main antes de qualquer movimento
 - A5 --bench: 
 [ ] disorder em % com 2 casas, estratégia e complexidade, total e contagem das 11 operações, no stderr e só com a flag

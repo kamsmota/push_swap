@@ -17,20 +17,6 @@
 # include <stdlib.h>
 # include <limits.h>
 
-typedef struct s_numbers
-{
-	int					value;
-	int					ranking;
-	struct s_numbers	*ahead;
-	struct s_numbers	*behind;
-}	t_numbers;
-
-typedef struct s_pile
-{
-	t_numbers	*first;
-	int			count;
-}	t_pile;
-
 void		ft_listjoin(t_numbers **a, int value);
 int			ft_check_duplicate(t_numbers *a);
 int			ft_stonum(char *str);
@@ -46,5 +32,26 @@ int			reverse_rotate(t_pile *pile);
 void		ft_free_list(t_numbers **a);
 t_numbers	*ft_start_list(int value);
 t_numbers	*ft_create_list(char **argv);
+
+typedef struct s_numbers
+{
+	int					value;
+	int					ranking;
+	struct s_numbers	*ahead;
+	struct s_numbers	*behind;
+}	t_numbers;
+
+typedef struct s_pile
+{
+	t_numbers	*first;
+	int			count;
+}	t_pile;
+
+typedef struct s_operations
+{
+	char				*operation;
+	int					count;
+	struct s_operations	*next;
+}	t_operations
 
 #endif
