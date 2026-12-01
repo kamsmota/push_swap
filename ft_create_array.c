@@ -12,34 +12,28 @@
 
 #include "push_swap.h"
 
-//i = nbr of the a array
-//n = nbr to add
-int	*ft_arrayjoin(int *a, int n, int i)
+void	ft_listjoin(t_numbers **a, int value)
 {
-	int	*arr;
-	int	count;
+	t_numbers	*new;
+	t_numbers	*last;
 
-	if (!a)
+	new = malloc(sizeof(t_numbers));
+	if (!new)
+		return ;
+	new->value = value;
+	new->ahead = NULL;
+	new->behind = NULL;
+	new->ranking = 0;
+	if (!*a)
 	{
-		a = malloc(sizeof(int));
-		if (!a)
-			return (NULL);
+		*a = new;
+		return ;
 	}
-	count = 0;
-	arr = malloc(sizeof(int) * (i + 1));
-	if (!arr)
-	{
-		free(a);
-		return (NULL);
-	}
-	while (count < i)
-	{
-		arr[count] = a[count];
-		count++;
-	}
-	arr[i] = n;
-	free(a);
-	return (arr);
+	last = *a;
+	while (last->ahead)
+		last = last->ahead;
+	last->ahead = new;
+	new->behind = last;
 }
 
 int	*ft_create_array(char **argv)

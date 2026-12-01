@@ -17,15 +17,8 @@
 # include <stdlib.h>
 # include <limits.h>
 
-typedef struct s_node
-{
-	int				value;
-	struct s_node	*next;
-	struct s_node	*prev;
-}	t_node;
-
 void	ft_printa(int *a, int n);
-int		*ft_arrayjoin(int *a, int n, int i);
+void	ft_listjoin(t_numbers **a, int value);
 int		ft_stonum(char *str);
 int		ft_isvalidnum(char *str);
 int		ft_strcmp(char *str, char *cmp);
