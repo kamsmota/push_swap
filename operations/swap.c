@@ -6,7 +6,7 @@
 /*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:20:43 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/01 17:54:44 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/01 19:00:59 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,48 +59,3 @@ void	ft_ss(t_pile *a, t_pile *b)
 	ft_count_operations(a->stats, "ss");
 	printf("ss\n");
 }
-
-//int	main(void)
-//{
-//	t_pile	a;
-//	t_pile	b;
-//	t_numbers	n1, n2, n3, n4;
-//	t_numbers	n5, n6, n7, n8;
-
-//	n1 = (t_numbers){10, 1, &n4, &n2};
-//	n2 = (t_numbers){20, 2, &n1, &n3};
-//	n3 = (t_numbers){30, 3, &n2, &n4};
-//	n4 = (t_numbers){40, 4, &n3, &n1};
-//segunda pilha
-//	n5 = (t_numbers){50, 1, &n8, &n6};
-//	n6 = (t_numbers){60, 2, &n5, &n7};
-//	n7 = (t_numbers){70, 3, &n6, &n8};
-//	n8 = (t_numbers){80, 4, &n7, &n5};
-
-//	a.first = &n1;
-//	a.count = 4;
-//	b.first = &n5;
-//	b.count = 4;
-
-//	printf("Antes do sa:\n");
-//	printf("A: %d %d %d %d\n", n1.value, n2.value, n3.value, n4.value);
-//	ft_sa(&a);
-//	printf("Depois do sa:\n");
-//	printf("A: %d %d %d %d\n\n", n1.value, n2.value, n3.value, n4.value);
-
-//	printf("Antes do sb:\n");
-//	printf("B: %d %d %d %d\n", n5.value, n6.value, n7.value, n8.value);
-//	ft_sb(&b);
-//	printf("Depois do sb:\n");
-//	printf("B: %d %d %d %d\n\n", n5.value, n6.value, n7.value, n8.value);
-
-//	printf("Antes do ss:\n");
-//	printf("A: %d %d %d %d\n", n1.value, n2.value, n3.value, n4.value);
-//	printf("B: %d %d %d %d\n", n5.value, n6.value, n7.value, n8.value);
-//	ft_ss(&a, &b);
-//	printf("Depois do ss:\n");
-//	printf("A: %d %d %d %d\n", n1.value, n2.value, n3.value, n4.value);
-//	printf("B: %d %d %d %d\n", n5.value, n6.value, n7.value, n8.value);
-
-//	return (0);
-//}
