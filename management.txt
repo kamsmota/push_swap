@@ -23,11 +23,11 @@
 [x] SRCS certos, executável push_swap (hoje usa ar), libft, sem relink, all/clean/fclean/re, .gitignore
 - A2 Parsing:
 [x] Validação de string inteira
-[ ] Overflow
-[ ] Duplicados
-[ ] Construir a lista em vez do array, e devolver o tamanho
+[x] Overflow
+[x] Duplicados
+[x] Construir a lista em vez do array, e devolver o tamanho
 [ ] Liberar a lista em todos os caminhos de erro
-[ ] Tirar printf/ft_printa
+[x] Tirar printf/ft_printa
 - A3 main e flags:
 [x] Fluxo sem argumentos / flag sem números (foi o ajuste q fiz no main)
 [ ] Despachar para a estratégia certa (adaptativa como padrão)

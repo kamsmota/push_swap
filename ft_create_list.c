@@ -51,26 +51,44 @@ void	ft_listjoin(t_numbers **a, int value)
 	}
 	last->ahead = new;
 	new->behind = last;
-	new->ranking = i;
+	new->ranking = 1 + i;
 }
 
-void	*ft_free_list(t_numbers *a)
+void	ft_free_list(t_numbers **a)
 {
 	t_numbers	*temp;
 
-	while (a && a->ahead)
+	while (*a && (*a)->ahead)
 	{
-		temp = a->ahead;
-		free(a);
-		a = temp;
+		temp = (*a)->ahead;
+		free(*a);
+		*a = temp;
 	}
 }
 
+int	ft_check_duplicate(t_numbers *a)
+{
+	t_numbers	*b;
+
+	if(!a)
+		return (1);
+	while (a && a->ahead)
+	{
+		b = a->ahead;
+		while (b)
+		{
+			if (a->value == b->value)
+				return (1);
+			b = b->ahead;
+		}
+		a = a->ahead;
+	}
+	return (0);
+}
 t_numbers	*ft_create_list(char **argv)
 {
 	int		i;
 	t_numbers	*a;
-	t_numbers	*temp;
 
 	a = NULL;
 	i = 0;
@@ -78,42 +96,34 @@ t_numbers	*ft_create_list(char **argv)
 	{
 		if (ft_isvalidnum(argv[i]))
 		{
-			ft_free_list(a);
+			ft_free_list(&a);
 			return (NULL);
 		}
 		ft_listjoin(&a, ft_stonum(argv[i]));
 		i++;
 	}
+	if (ft_check_duplicate(a))
+	{
+		ft_free_list(&a);
+		return (NULL);
+	}
 	return (a);
 }
 
-// criar ft_verify_array:
-// ver quantos argc existem
-// chegar ate o fim do argv[argc - 1]
-// verificar de dois em dois se ha numeros iguais
-// se houver, retorna 1 (erro)
-// continuar ate chegar em argv[1] ou argv[2] (depende da flag)
-// dps disso, criar o array em si (ou validar ele)
+/*
+#include <stdio.h>
 
-//main deve ter a quantidade de numeros e o ponteiro (para o disorder) e p operacoes futuras
-
-
-/*#include <stdio.h>
-
-int	main()
+int	main(int argc, char **argv)
 {
-	int	*a;
+	t_numbers	*a;
 
-	a = NULL;
-	a = ft_arrayjoin(a, 0, 0);
-	printf("%d\n", a[0]);
-	a = ft_arrayjoin(a, 1, 1);
-	printf("%d %d\n", a[0], a[1]);
-	a = ft_arrayjoin(a, 2, 2);
-	printf("%d %d %d\n", a[0], a[1], a[2]);
-	a = ft_arrayjoin(a, 3, 3);
-	printf("%d %d %d %d\n", a[0], a[1], a[2], a[3]);
-	a = ft_arrayjoin(a,4, 4);
-	printf("%d %d %d %d %d\n", a[0], a[1], a[2], a[3], a[4]);
+	a = ft_create_list(argv + 1);
+	while (a)
+	{
+		printf("number:%d ranking:%d\n", a->value, a->ranking);
+		a = a->ahead;
+	}
 	free(a);
-}*/
+	return (argc);
+}
+*/

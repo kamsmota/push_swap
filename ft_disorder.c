@@ -12,29 +12,39 @@
 
 #include "push_swap.h"
 
-double	ft_disorder(int *a, int n)
+double	ft_disorder(t_numbers *a)
 {
-	int		count;
-	int		disorder;
-	int		i;
-	int		j;
+	int			count;
+	int			disorder;
+	t_numbers	*b;
 
-	if (n < 2)
-		return (0.0);
-	i = 0;
 	count = 0;
 	disorder = 0;
-	while (i < n)
+	while (a && a->ahead)
 	{
-		j = i + 1;
-		while (j < n)
+		b = a->ahead;
+		while (b)
 		{
-			if (a[i] > a[j])
+			if (a->value > b->value)
 				disorder++;
 			count++;
-			j++;
+			b = b->ahead;
 		}
-		i++;
+		a = a->ahead;
 	}
 	return ((double)disorder / (double)count);
 }
+
+/*
+#include <stdio.h>
+int	main(int ac, char **av)
+{
+	double		i;
+	t_numbers	*a;
+
+	a = ft_create_list(av + 1);
+	i = ft_disorder(a);
+	printf("%f", i);
+	return (ac);
+}
+*/
