@@ -16,30 +16,7 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
-
-void		ft_listjoin(t_numbers **a, int value);
-int			ft_check_duplicate(t_numbers *a);
-int			ft_stonum(char *str);
-int			ft_isvalidnum(char *str);
-int			ft_strcmp(char *str, char *cmp);
-int			ft_flag(char *str);
-double		ft_disorder(t_numbers *a);
-int			ft_error(void);
-int			swap(t_pile *pile);
-int			push(t_pile *origin, t_pile *dest);
-int			rotate(t_pile *pile);
-int			reverse_rotate(t_pile *pile);
-void		ft_free_list(t_numbers **a);
-t_numbers	*ft_start_list(int value);
-t_numbers	*ft_create_list(char **argv);
-void	ft_printa(int *a, int n);
-int		*ft_arrayjoin(int *a, int n, int i);
-int		ft_stonum(char *str);
-int		ft_isvalidnum(char *str);
-int		ft_strcmp(char *str, char *cmp);
-int		ft_flag(char *str);
-int		*ft_create_array(char **argv);
-int		ft_error(void);
+# include "../libft/libft.h"
 
 
 typedef struct s_numbers
@@ -80,20 +57,45 @@ typedef struct s_operations
 	struct s_operations	*next;
 }	t_operations;
 
-void	ft_swap(t_pile *pile);
-void	ft_sa(t_pile *a);
-void	ft_sb(t_pile *b);
-void	ft_ss(t_pile *a, t_pile *b);
-void	ft_push(t_pile *origin, t_pile *dest);
-void	ft_pa(t_pile *b, t_pile *a);
-void	ft_pb(t_pile *a, t_pile *b);
-void	ft_rotate(t_pile *pile);
-void	ft_ra(t_pile *a);
-void	ft_rb(t_pile *b);
-void	ft_rr(t_pile *a, t_pile *b);
-void	ft_reverse_rotate(t_pile *pile);
-void	ft_rra(t_pile *a);
-void	ft_rrb(t_pile *b);
-void	ft_rrr(t_pile *a, t_pile *b);
+void		ft_listjoin(t_numbers **a, int value);
+int			ft_check_duplicate(t_numbers *a);
+int			ft_stonum(char *str);
+int			ft_isvalidnum(char *str);
+int			ft_strcmp(char *str, char *cmp);
+int			ft_flag(char *str);
+double		ft_disorder(t_numbers *a);
+int			ft_error(void);
+int			swap(t_pile *pile);
+int			push(t_pile *origin, t_pile *dest);
+int			rotate(t_pile *pile);
+int			reverse_rotate(t_pile *pile);
+void		ft_free_list(t_numbers **a);
+t_numbers	*ft_start_list(int value);
+t_numbers	*ft_create_list(char **argv);
+void		ft_printa(int *a, int n);
+int			*ft_arrayjoin(int *a, int n, int i);
+int			ft_stonum(char *str);
+int			ft_isvalidnum(char *str);
+int			ft_strcmp(char *str, char *cmp);
+int			ft_flag(char *str);
+int			*ft_create_array(char **argv);
+int			ft_error(void);
+
+void    	ft_count_operations(t_stats *stats, char *operation);
+void		ft_swap(t_pile *pile);
+void		ft_sa(t_pile *a);
+void		ft_sb(t_pile *b);
+void		ft_ss(t_pile *a, t_pile *b);
+void		ft_push(t_pile *origin, t_pile *dest);
+void		ft_pa(t_pile *b, t_pile *a);
+void		ft_pb(t_pile *a, t_pile *b);
+void		ft_rotate(t_pile *pile);
+void		ft_ra(t_pile *a);
+void		ft_rb(t_pile *b);
+void		ft_rr(t_pile *a, t_pile *b);
+void		ft_reverse_rotate(t_pile *pile);
+void		ft_rra(t_pile *a);
+void		ft_rrb(t_pile *b);
+void		ft_rrr(t_pile *a, t_pile *b);
 
 #endif

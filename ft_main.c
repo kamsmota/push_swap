@@ -1,14 +1,26 @@
-#include "push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_main.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/01 17:06:36 by kams              #+#    #+#             */
+/*   Updated: 2026/12/01 17:06:36 by kams             ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-int	main(int argc, char **argv)
-{
-	t_pile	*a;
-	t_pile	*b;
-	t_stats	stats;
-	
-	//a.stats = &stats;
-	//b.stats = &stats;
-}
+//#include "push_swap.h"
+
+//int	main(int argc, char **argv)
+//{
+//	t_pile	*a;
+//	t_pile	*b;
+//	t_stats	stats;
+
+//	//a.stats = &stats;
+//	//b.stats = &stats;
+//}
 /*
 int	main(int argc, char **argv)
 {
