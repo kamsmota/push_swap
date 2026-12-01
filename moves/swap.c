@@ -6,7 +6,7 @@
 /*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:20:43 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/01 13:05:19 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/01 13:13:50 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,8 @@ int	ft_sb(t_pile *b)
 
 int	ft_ss(t_pile *a, t_pile *b)
 {
-	ft_sa(a);
-	ft_sb(b);
+	ft_swap(a);
+	ft_swap(b);
 	ft_printf("ss\n");
 	return (0);
 }

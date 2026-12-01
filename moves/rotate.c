@@ -6,7 +6,7 @@
 /*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 21:30:10 by kams              #+#    #+#             */
-/*   Updated: 2026/12/01 13:06:57 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/01 13:15:07 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,8 @@ int	ft_rb(t_pile *b)
 
 int	ft_rr(t_pile *a, t_pile *b)
 {
-	ft_ra(a);
-	ft_rb(b);
+	ft_rotate(a);
+	ft_rotate(b);
 	ft_printf("rr\n");
 	return (0);
 }
