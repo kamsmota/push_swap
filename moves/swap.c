@@ -6,7 +6,7 @@
 /*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:20:43 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/01 13:13:50 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/01 14:00:18 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	ft_swap(t_pile *pile)
 	int	sec_val;
 
 	if (!pile || pile->count < 2)
-		return (1);
+		return ;
 	rank = pile->first->ranking;
 	val = pile->first->value;
 	sec_val = pile->first->behind->value;

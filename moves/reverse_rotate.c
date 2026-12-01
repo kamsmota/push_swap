@@ -6,7 +6,7 @@
 /*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 21:33:02 by kams              #+#    #+#             */
-/*   Updated: 2026/12/01 13:49:07 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/01 14:01:07 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	ft_reverse_rotate(t_pile *pile)
 {
 	if (!pile || pile->count < 2)
-		return (1);
+		return ;
 	pile->first = pile->first->ahead;
 }
 

@@ -6,7 +6,7 @@
 /*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 20:55:07 by kams              #+#    #+#             */
-/*   Updated: 2026/12/01 13:50:33 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/01 14:00:00 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	ft_push(t_pile *origin, t_pile *dest)
 	t_numbers	*sec;
 
 	if (!origin || !dest || origin->count == 0)
-		return (1);
+		return ;
 	temp = origin->first;
 	sec = temp->behind;
 	sec->ahead = temp->ahead;
@@ -51,14 +51,14 @@ void	ft_push(t_pile *origin, t_pile *dest)
 	dest->count++;
 }
 
-void	ft_pa(t_pile *a, t_pile *b)
+void	ft_pa(t_pile *b, t_pile *a)
 {
-	ft_push(a, b);
+	ft_push(b, a);
 	ft_printf("pa\n");
 }
 
-void	ft_pb(t_pile *b, t_pile *a)
+void	ft_pb(t_pile *a, t_pile *b)
 {
-	ft_push(b, a);
+	ft_push(a, b);
 	ft_printf("pb\n");
 }
