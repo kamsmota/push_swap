@@ -17,7 +17,6 @@
 # include <stdlib.h>
 # include <limits.h>
 
-<<<<<<< HEAD
 void		ft_listjoin(t_numbers **a, int value);
 int			ft_check_duplicate(t_numbers *a);
 int			ft_stonum(char *str);
@@ -33,7 +32,6 @@ int			reverse_rotate(t_pile *pile);
 void		ft_free_list(t_numbers **a);
 t_numbers	*ft_start_list(int value);
 t_numbers	*ft_create_list(char **argv);
-=======
 void	ft_printa(int *a, int n);
 int		*ft_arrayjoin(int *a, int n, int i);
 int		ft_stonum(char *str);
@@ -41,9 +39,8 @@ int		ft_isvalidnum(char *str);
 int		ft_strcmp(char *str, char *cmp);
 int		ft_flag(char *str);
 int		*ft_create_array(char **argv);
-double	ft_disorder(int *a, int n);
 int		ft_error(void);
->>>>>>> kams
+
 
 typedef struct s_numbers
 {
@@ -62,24 +59,25 @@ typedef struct s_pile
 
 typedef struct s_operations
 {
-<<<<<<< HEAD
 	char				*operation;
 	int					count;
 	struct s_operations	*next;
-}	t_operations
-=======
-	int	sa;
-	int	sb;
-	int	ss;
-	int	pa;
-	int	pb;
-	int	ra;
-	int	rb;
-	int	rr;
-	int	rra;
-	int	rrb;
-	int	rrr;
 }	t_operations;
+
+//typedef struct s_
+//=======
+//	int	sa;
+//	int	sb;
+//	int	ss;
+//	int	pa;
+//	int	pb;
+//	int	ra;
+//	int	rb;
+//	int	rr;
+//	int	rra;
+//	int	rrb;
+//	int	rrr;
+//	t_operations;
 
 void	ft_swap(t_pile *pile);
 void	ft_sa(t_pile *a);
@@ -96,6 +94,5 @@ void	ft_reverse_rotate(t_pile *pile);
 void	ft_rra(t_pile *a);
 void	ft_rrb(t_pile *b);
 void	ft_rrr(t_pile *a, t_pile *b);
->>>>>>> kams
 
 #endif
