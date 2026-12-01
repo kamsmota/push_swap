@@ -52,13 +52,13 @@
 
 # checklist Kams
 - B1 11 operações sobre lista:
-[ ] sa, sb, ss
-[ ] pa, pb
-[ ] ra, rb, rr
-[ ] rra, rrb, rrr
-[ ] Cada uma imprime o nome; internas sem impressão para as combinadas
-[ ] Casos de borda: 0 ou 1 nó, pilha vazia no push
-[ ] Descartar o código de array de ft_moves.c
+[x] sa, sb, ss
+[x] pa, pb
+[x] ra, rb, rr
+[x] rra, rrb, rrr
+[x] Cada uma imprime o nome; primitivas sem impressão para as combinadas
+[x] Casos de borda: 0 ou 1 nó, pilha vazia no push
+[x] Descartar o código de array de ft_moves.c
 - B2 
 [ ] Contador de operações num ponto único (e contagem por tipo para o bench)
 - B3 
@@ -70,6 +70,9 @@
 - B6 
 [ ] Script de medição com 100 e 500 números contra o checker_linux (fora do repo)
 [ ] Testes de B sobre o trabalho de A: parsing com entradas inválidas (texto, overflow, duplicados, vazios, sinais soltos)
+- Extra
+[ ] modificar os printfs por ft_printfs
+[ ] diminuir primitiva push
 
 	# Juntas: algoritmo adaptativo (limiares 0.2 e 0.5 e justificativa), ajuste de performance, norminette, valgrind, README e bônus
 
