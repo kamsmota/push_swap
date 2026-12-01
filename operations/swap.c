@@ -6,12 +6,12 @@
 /*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:20:43 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/01 17:08:55 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/01 17:54:44 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-//#include <stdio.h>
+#include <stdio.h>
 
 void	ft_swap(t_pile *pile)
 {
