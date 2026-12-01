@@ -111,7 +111,7 @@ t_numbers	*ft_create_list(char **argv)
 	return (a);
 }
 
-
+/*
 #include <stdio.h>
 
 int	main(int argc, char **argv)
@@ -126,4 +126,4 @@ int	main(int argc, char **argv)
 	}
 	free(a);
 	return (argc);
-}
+}*/

@@ -20,11 +20,10 @@ double	ft_disorder(t_numbers *a)
 
 	count = 0;
 	disorder = 0;
-	b = a->ahead;
-	while (a && a->ahead)
+	while (a->ahead->ranking > 0)
 	{
 		b = a->ahead;
-		while (b)
+		while (b->ranking > 0)
 		{
 			if (a->value > b->value)
 				disorder++;
@@ -33,6 +32,8 @@ double	ft_disorder(t_numbers *a)
 		}
 		a = a->ahead;
 	}
+	if (count == 0)
+		return (0);
 	return ((double)disorder / (double)count);
 }
 
