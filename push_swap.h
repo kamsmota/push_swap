@@ -17,22 +17,6 @@
 # include <stdlib.h>
 # include <limits.h>
 
-void		ft_listjoin(t_numbers **a, int value);
-int			ft_check_duplicate(t_numbers *a);
-int			ft_stonum(char *str);
-int			ft_isvalidnum(char *str);
-int			ft_strcmp(char *str, char *cmp);
-int			ft_flag(char *str);
-double		ft_disorder(t_numbers *a);
-int			ft_error(void);
-int			swap(t_pile *pile);
-int			push(t_pile *origin, t_pile *dest);
-int			rotate(t_pile *pile);
-int			reverse_rotate(t_pile *pile);
-void		ft_free_list(t_numbers **a);
-t_numbers	*ft_start_list(int value);
-t_numbers	*ft_create_list(char **argv);
-
 typedef struct s_numbers
 {
 	int					value;
@@ -52,6 +36,26 @@ typedef struct s_operations
 	char				*operation;
 	int					count;
 	struct s_operations	*next;
-}	t_operations
+}	t_operations;
+
+void			ft_listjoin(t_numbers **a, int value);
+int				ft_check_duplicate(t_numbers *a);
+int				ft_stonum(char *str);
+int				ft_isvalidnum(char *str);
+int				ft_strcmp(char *str, char *cmp);
+int				ft_flag(char *str);
+double			ft_disorder(t_numbers *a);
+int				ft_error(void);
+int				swap(t_pile *pile);
+int				push(t_pile *origin, t_pile *dest);
+int				rotate(t_pile *pile);
+int				reverse_rotate(t_pile *pile);
+void			ft_free_list(t_numbers **a);
+t_numbers		*ft_start_list(int value);
+t_numbers		*ft_create_list(char **argv);
+t_operations	*ft_create_oplist2();
+t_operations	*ft_create_oplist1();
+void			ft_new_op(t_operations **lop, char *op);
+void			ft_free_op(t_operations **a);
 
 #endif

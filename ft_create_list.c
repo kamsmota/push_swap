@@ -64,6 +64,7 @@ void	ft_free_list(t_numbers **a)
 		free(*a);
 		*a = temp;
 	}
+	free(*a);
 }
 
 int	ft_check_duplicate(t_numbers *a)
