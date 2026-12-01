@@ -13,15 +13,25 @@
 NAME   = push_swap
 CC     = cc
 CFLAGS = -Wall -Wextra -Werror
-LIBFT  = libft/libft.a
-<<<<<<< HEAD
-SRCS   = ft_main.c ft_check_argv.c ft_create_list.c ft_disorder.c\
-         ft_moves.c ft_operations.c ft_utils.c
-=======
-SRCS   = ft_main.c ft_check_argv.c ft_create_array.c ft_disorder.c\
-        push.c swap.c rotate.c reverse_rotate.c ft_utils.c
->>>>>>> kams
-OBJS   = $(SRCS:.c=.o)
+
+LIBFT_DIR = libft
+LIBFT     = $(LIBFT_DIR)/libft.a
+
+INCLUDES = -I. -I$(LIBFT_DIR)
+
+SRCS = ft_main.c \
+		ft_utils.c \
+		ft_check_argv.c \
+		ft_create_list.c \
+		ft_disorder.c \
+		operations/push.c \
+		operations/swap.c \
+		operations/rotate.c \
+		operations/reverse_rotate.c \
+		stats/bench.c \
+		stats/ft_count_operations.c \
+
+OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
@@ -29,18 +39,18 @@ $(NAME): $(OBJS) $(LIBFT)
 	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 
 $(LIBFT):
-	$(MAKE) -C libft
+	$(MAKE) -C $(LIBFT_DIR)
 
 %.o: %.c push_swap.h
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)
-	$(MAKE) -C libft clean
+	$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
 	rm -f $(NAME)
-	$(MAKE) -C libft fclean
+	$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
 
