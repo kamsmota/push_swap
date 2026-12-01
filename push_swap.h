@@ -17,13 +17,6 @@
 # include <stdlib.h>
 # include <limits.h>
 
-typedef struct s_node
-{
-	int				value;
-	struct s_node	*next;
-	struct s_node	*prev;
-}	t_node;
-
 void	ft_printa(int *a, int n);
 int		*ft_arrayjoin(int *a, int n, int i);
 int		ft_stonum(char *str);
@@ -33,10 +26,6 @@ int		ft_flag(char *str);
 int		*ft_create_array(char **argv);
 double	ft_disorder(int *a, int n);
 int		ft_error(void);
-void	ft_swap(t_pile *pile);
-void	ft_push(t_pile *origin, t_pile *dest);
-void	ft_rotate(t_pile *pile);
-void	ft_reverse_rotate(t_pile *pile);
 
 typedef struct s_numbers
 {
@@ -49,7 +38,8 @@ typedef struct s_numbers
 typedef struct s_pile
 {
 	t_numbers	*first;
-	int			count;
+	int			amount;
+	int			add_op;
 }	t_pile;
 
 typedef struct s_operations
@@ -67,6 +57,20 @@ typedef struct s_operations
 	int	rrr;
 }	t_operations;
 
-
+void	ft_swap(t_pile *pile);
+void	ft_sa(t_pile *a);
+void	ft_sb(t_pile *b);
+void	ft_ss(t_pile *a, t_pile *b);
+void	ft_push(t_pile *origin, t_pile *dest);
+void	ft_pa(t_pile *b, t_pile *a);
+void	ft_pb(t_pile *a, t_pile *b);
+void	ft_rotate(t_pile *pile);
+void	ft_ra(t_pile *a);
+void	ft_rb(t_pile *b);
+void	ft_rr(t_pile *a, t_pile *b);
+void	ft_reverse_rotate(t_pile *pile);
+void	ft_rra(t_pile *a);
+void	ft_rrb(t_pile *b);
+void	ft_rrr(t_pile *a, t_pile *b);
 
 #endif
