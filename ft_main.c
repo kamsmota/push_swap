@@ -1,25 +1,20 @@
 #include "push_swap.h"
-#include <stdio.h>
-
-void	ft_printa(int *a, int n)
-{
-	int	i;
-
-	i = 0;
-	while (i < n)
-	{
-		printf("%d ", a[i]);
-		i++;
-	}
-	printf("\n");
-}
 
 int	main(int argc, char **argv)
 {
-	int	i;
-	int	*a;
-	int	*b;
-	int	flag;
+	t_pile	*a;
+	t_pile	*b;
+	t_stats	stats;
+	
+	//a.stats = &stats;
+	//b.stats = &stats;
+}
+/*
+int	main(int argc, char **argv)
+{
+	int			i;
+	t_numbers	*a;
+	int			flag;
 
 	if (argc < 2)
 		return (0);
@@ -35,14 +30,11 @@ int	main(int argc, char **argv)
 		i++;
 		flag += 5;
 	}
-	a = ft_create_array(argv + i);
+	a = ft_create_list(argv + i);
 	if (!a)
 		return (ft_error());
-	b = malloc(sizeof(int) * argc - i);
-	if (!b)
-		return(ft_error());
 	free(a);
 	return (0);
-}
+}*/
 
 //if flag > 4 then there is bench
