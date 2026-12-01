@@ -50,11 +50,27 @@ typedef struct s_numbers
 	struct s_numbers	*behind;
 }	t_numbers;
 
+typedef struct s_stats
+{
+	int	total;
+	int	sa;
+	int	sb;
+	int	ss;
+	int	pa;
+	int	pb;
+	int	ra;
+	int	rb;
+	int	rr;
+	int	rra;
+	int	rrb;
+	int	rrr;
+}	t_stats;
+
 typedef struct s_pile
 {
 	t_numbers	*first;
 	int			amount;
-	int			*moves;
+	t_stats		*stats;
 }	t_pile;
 
 typedef struct s_operations
@@ -63,21 +79,6 @@ typedef struct s_operations
 	int					count;
 	struct s_operations	*next;
 }	t_operations;
-
-//typedef struct s_
-//=======
-//	int	sa;
-//	int	sb;
-//	int	ss;
-//	int	pa;
-//	int	pb;
-//	int	ra;
-//	int	rb;
-//	int	rr;
-//	int	rra;
-//	int	rrb;
-//	int	rrr;
-//	t_operations;
 
 void	ft_swap(t_pile *pile);
 void	ft_sa(t_pile *a);

@@ -1,4 +1,14 @@
 #include "push_swap.h"
+
+int	main(int argc, char **argv)
+{
+	t_pile	*a;
+	t_pile	*b;
+	t_stats	stats;
+	
+	//a.stats = &stats;
+	//b.stats = &stats;
+}
 /*
 int	main(int argc, char **argv)
 {
