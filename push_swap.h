@@ -16,7 +16,7 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
-# include "../libft/libft.h"
+# include "libft/libft.h"
 
 
 typedef struct s_numbers
@@ -78,9 +78,9 @@ int			ft_stonum(char *str);
 int			ft_isvalidnum(char *str);
 int			ft_strcmp(char *str, char *cmp);
 int			ft_flag(char *str);
-int			*ft_create_array(char **argv);
 int			ft_error(void);
 
+void		ft_bench(t_stats *stats);
 void    	ft_count_operations(t_stats *stats, char *operation);
 void		ft_swap(t_pile *pile);
 void		ft_sa(t_pile *a);

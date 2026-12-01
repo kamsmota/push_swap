@@ -6,7 +6,7 @@
 /*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 20:55:07 by kams              #+#    #+#             */
-/*   Updated: 2026/12/01 16:59:02 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/01 17:44:40 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ void	ft_pa(t_pile *b, t_pile *a)
 
 void	ft_pb(t_pile *a, t_pile *b)
 {
-	if (!b || !a || b->amount == 0)
+	if (!b || !a || a->amount == 0)
 		return ;
 	ft_push(a, b);
 	ft_count_operations(a->stats, "pb");

@@ -6,7 +6,7 @@
 /*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:14:32 by kams              #+#    #+#             */
-/*   Updated: 2026/12/01 17:06:08 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/01 17:46:23 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 
 void	ft_count_operations(t_stats *stats, char *operation)
 {
+	if (!stats || !operation)
+		return ;
 	stats->total++;
 	if (ft_strcmp(operation, "sa") == 0)
 		stats->sa++;
