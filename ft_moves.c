@@ -19,7 +19,7 @@ int	swap(t_pile *pile)
 	int	sec_rank;
 	int	sec_val;
 
-	if (!pile || pile->count < 2)
+	if (!pile || pile->amount < 2)
 		return (1);
 	rank = pile->first->ranking;
 	val = pile->first->value;
@@ -37,17 +37,17 @@ int	push(t_pile *origin, t_pile *dest)
 {
 	t_numbers	*temp;
 	t_numbers	*sec;
-	if (!origin || !dest || origin->count == 0)
+	if (!origin || !dest || origin->amount == 0)
 		return (1);
 	temp = origin->first;
 	sec = temp->behind;
 	sec->ahead = temp->ahead;
 	temp->ahead->behind = sec;
-	if (origin->count == 1)
+	if (origin->amount == 1)
 		origin->first = NULL;
 	else
 		origin->first = sec;
-	origin->count--;
+	origin->amount--;
 	if (dest->first == NULL)
 	{
 		dest->first = temp;
@@ -62,13 +62,13 @@ int	push(t_pile *origin, t_pile *dest)
 		dest->first->ahead = temp;
 		dest->first = temp;
 	}
-	dest->count++;	
+	dest->amount++;	
 	return (0);
 }
 
 int	rotate(t_pile *pile)
 {
-	if (!pile || pile->count < 2)
+	if (!pile || pile->amount < 2)
 		return (1);
 	pile->first = pile->first->behind;
 	return (0);
@@ -76,7 +76,7 @@ int	rotate(t_pile *pile)
 
 int	reverse_rotate(t_pile *pile)
 {
-	if (!pile || pile->count < 2)
+	if (!pile || pile->amount < 2)
 		return (1);
 	pile->first = pile->first->ahead;
 	return (0);

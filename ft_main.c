@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-int	main(int argc, char **argv)
+/*int	main(int argc, char **argv)
 {
 	t_pile	*a;
 	t_pile	*b;
@@ -8,13 +8,14 @@ int	main(int argc, char **argv)
 	
 	//a.stats = &stats;
 	//b.stats = &stats;
-}
+}*/
 /*
 int	main(int argc, char **argv)
 {
 	int			i;
 	t_numbers	*a;
 	int			flag;
+	int			disorder;
 
 	if (argc < 2)
 		return (0);
@@ -33,6 +34,7 @@ int	main(int argc, char **argv)
 	a = ft_create_list(argv + i);
 	if (!a)
 		return (ft_error());
+	disorder = ft_disorder(a);
 	free(a);
 	return (0);
 }*/

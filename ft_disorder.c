@@ -20,6 +20,7 @@ double	ft_disorder(t_numbers *a)
 
 	count = 0;
 	disorder = 0;
+	b = a->ahead;
 	while (a && a->ahead)
 	{
 		b = a->ahead;
@@ -46,5 +47,4 @@ int	main(int ac, char **av)
 	i = ft_disorder(a);
 	printf("%f", i);
 	return (ac);
-}
-*/
+}*/
