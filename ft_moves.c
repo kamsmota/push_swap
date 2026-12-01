@@ -82,6 +82,7 @@ int	reverse_rotate(t_pile *pile)
 	return (0);
 }
 
+/*
 #include <stdio.h>
 
 int main(void)
@@ -183,4 +184,4 @@ int main(void)
 		stack.first->ahead->value);
 
 	return (0);
-}
+}*/

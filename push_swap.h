@@ -17,26 +17,21 @@
 # include <stdlib.h>
 # include <limits.h>
 
-typedef struct s_node
-{
-	int				value;
-	struct s_node	*next;
-	struct s_node	*prev;
-}	t_node;
-
-void	ft_printa(int *a, int n);
-int		*ft_arrayjoin(int *a, int n, int i);
-int		ft_stonum(char *str);
-int		ft_isvalidnum(char *str);
-int		ft_strcmp(char *str, char *cmp);
-int		ft_flag(char *str);
-int		*ft_create_array(char **argv);
-double	ft_disorder(int *a, int n);
-int		ft_error(void);
-int		swap(t_pile *pile);
-int		push(t_pile *origin, t_pile *dest);
-int		rotate(t_pile *pile);
-int		reverse_rotate(t_pile *pile);
+void		ft_listjoin(t_numbers **a, int value);
+int			ft_check_duplicate(t_numbers *a);
+int			ft_stonum(char *str);
+int			ft_isvalidnum(char *str);
+int			ft_strcmp(char *str, char *cmp);
+int			ft_flag(char *str);
+double		ft_disorder(t_numbers *a);
+int			ft_error(void);
+int			swap(t_pile *pile);
+int			push(t_pile *origin, t_pile *dest);
+int			rotate(t_pile *pile);
+int			reverse_rotate(t_pile *pile);
+void		ft_free_list(t_numbers **a);
+t_numbers	*ft_start_list(int value);
+t_numbers	*ft_create_list(char **argv);
 
 typedef struct s_numbers
 {
@@ -51,5 +46,12 @@ typedef struct s_pile
 	t_numbers	*first;
 	int			count;
 }	t_pile;
+
+typedef struct s_operations
+{
+	char				*operation;
+	int					count;
+	struct s_operations	*next;
+}	t_operations
 
 #endif
