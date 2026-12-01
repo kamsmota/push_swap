@@ -6,11 +6,11 @@
 /*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 20:55:07 by kams              #+#    #+#             */
-/*   Updated: 2026/12/01 15:27:29 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/01 15:34:25 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 //#include <stdio.h>
 
 void	ft_push(t_pile *origin, t_pile *dest)

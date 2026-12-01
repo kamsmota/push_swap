@@ -1,42 +1,42 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   reverse_rotate.c                                   :+:      :+:    :+:   */
+/*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 21:33:02 by kams              #+#    #+#             */
-/*   Updated: 2026/12/01 15:26:49 by kams             ###   ########.fr       */
+/*   Created: 2026/11/30 21:30:10 by kams              #+#    #+#             */
+/*   Updated: 2026/12/01 15:34:36 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#include "../push_swap.h"
 //#include <stdio.h>
 
-void	ft_reverse_rotate(t_pile *pile)
+void	ft_rotate(t_pile *pile)
 {
 	if (!pile || pile->amount < 2)
 		return ;
-	pile->first = pile->first->ahead;
+	pile->first = pile->first->behind;
 }
 
-void	ft_rra(t_pile *a)
+void	ft_ra(t_pile *a)
 {
-	ft_reverse_rotate(a);
-	printf("rra\n");
+	ft_rotate(a);
+	printf("ra\n");
 }
 
-void	ft_rrb(t_pile *b)
+void	ft_rb(t_pile *b)
 {
-	ft_reverse_rotate(b);
-	printf("rrb\n");
+	ft_rotate(b);
+	printf("rb\n");
 }
 
-void	ft_rrr(t_pile *a, t_pile *b)
+void	ft_rr(t_pile *a, t_pile *b)
 {
-	ft_reverse_rotate(a);
-	ft_reverse_rotate(b);
-	printf("rrr\n");
+	ft_rotate(a);
+	ft_rotate(b);
+	printf("rr\n");
 }
 
 //int	main(void)
@@ -61,35 +61,35 @@ void	ft_rrr(t_pile *a, t_pile *b)
 //	b.first = &n5;
 //	b.count = 4;
 
-//	printf("Antes do rra:\n");
+//	printf("Antes do ra:\n");
 //	printf("A: %d %d %d %d\n",
 //		a.first->value, a.first->behind->value,
 //		a.first->behind->behind->value,
 //		a.first->behind->behind->behind->value);
 
-//	ft_rra(&a);
+//	ft_ra(&a);
 
-//	printf("Depois do rra:\n");
+//	printf("Depois do ra:\n");
 //	printf("A: %d %d %d %d\n\n",
 //		a.first->value, a.first->behind->value,
 //		a.first->behind->behind->value,
 //		a.first->behind->behind->behind->value);
 
-//	printf("Antes do rrb:\n");
+//	printf("Antes do rb:\n");
 //	printf("B: %d %d %d %d\n",
 //		b.first->value, b.first->behind->value,
 //		b.first->behind->behind->value,
 //		b.first->behind->behind->behind->value);
 
-//	ft_rrb(&b);
+//	ft_rb(&b);
 
-//	printf("Depois do rrb:\n");
+//	printf("Depois do rb:\n");
 //	printf("B: %d %d %d %d\n\n",
 //		b.first->value, b.first->behind->value,
 //		b.first->behind->behind->value,
 //		b.first->behind->behind->behind->value);
 
-//	printf("Antes do rrr:\n");
+//	printf("Antes do rr:\n");
 //	printf("A: %d %d %d %d\n",
 //		a.first->value, a.first->behind->value,
 //		a.first->behind->behind->value,
@@ -99,9 +99,9 @@ void	ft_rrr(t_pile *a, t_pile *b)
 //		b.first->behind->behind->value,
 //		b.first->behind->behind->behind->value);
 
-//	ft_rrr(&a, &b);
+//	ft_rr(&a, &b);
 
-//	printf("Depois do rrr:\n");
+//	printf("Depois do rr:\n");
 //	printf("A: %d %d %d %d\n",
 //		a.first->value, a.first->behind->value,
 //		a.first->behind->behind->value,

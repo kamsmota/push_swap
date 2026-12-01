@@ -39,7 +39,7 @@ typedef struct s_pile
 {
 	t_numbers	*first;
 	int			amount;
-	int			add_op;
+	int			*moves;
 }	t_pile;
 
 typedef struct s_operations
