@@ -31,7 +31,7 @@ typedef struct s_pile
 -> criar um struct para a contagem de operacoes e ser somado no final
 
 # operacoes:
-- sa, sb, ss 
-- pa, pb, pp 
+- sa, sb, ss OK
+- pa, pb, 	 OK
 - ra, rb, rr 
 - rra, rrb, rrr

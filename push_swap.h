@@ -59,4 +59,6 @@ typedef struct s_counting
 	int	ss;
 }	t_counting;
 
+
+
 #endif
