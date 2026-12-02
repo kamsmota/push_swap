@@ -9,7 +9,7 @@
 	//a.stats = &stats;
 	//b.stats = &stats;
 }*/
-/*
+/* 
 int	main(int argc, char **argv)
 {
 	int			i;
@@ -37,6 +37,6 @@ int	main(int argc, char **argv)
 	disorder = ft_disorder(a);
 	free(a);
 	return (0);
-}*/
+} */
 
 //if flag > 4 then there is bench

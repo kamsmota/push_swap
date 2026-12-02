@@ -16,6 +16,8 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
+# include "libft/libft.h"
+# include "libft/printf/ft_printf.h"
 
 typedef struct s_numbers
 {
@@ -48,7 +50,6 @@ typedef struct s_pile
 	t_stats		*stats;
 }	t_pile;
 
-
 void		ft_listjoin(t_numbers **a, int value);
 int			ft_check_duplicate(t_numbers *a);
 int			ft_stonum(char *str);
@@ -80,5 +81,6 @@ void		ft_rra(t_pile *a);
 void		ft_rrb(t_pile *b);
 void		ft_rrr(t_pile *a, t_pile *b);
 void		ft_ranking(t_numbers **list);
+void	ft_count_operations(t_stats *stats, char *operation);
 
 #endif

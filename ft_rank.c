@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_rank.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 13:47:08 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/12/02 14:21:46 by mafvicen         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	ft_count_list(t_numbers *list)
@@ -41,26 +53,30 @@ void	ft_ranking(t_numbers **list)
 	}
 }
 
-#include <stdio.h>
-
-int	main(int argc, char **argv)
+/* int	main(int argc, char **argv)
 {
 	t_numbers	*a;
+	int			i;
 
+	if (argc < 2)
+		return (0);
 	a = ft_create_list(argv + 1);
 	while (a->ahead->ranking > 0)
 	{
-		printf("number:%d ranking:%d\n", a->value, a->ranking);
+		ft_printf("number:%d ranking:%d\n", a->value, a->ranking);
 		a = a->ahead;
 	}
+	ft_printf("number:%d ranking:%d\n", a->value, a->ranking);
 	ft_ranking(&a);
-	printf("\n");
+	ft_printf("\n");
+	i = a->ranking;
 	a = a->ahead;
-	while (a->ahead->ranking > 0)
+	while (a->ranking != i)
 	{
-		printf("number:%d ranking:%d\n", a->value, a->ranking);
+		ft_printf("number:%d ranking:%d\n", a->value, a->ranking);
 		a = a->ahead;
 	}
+	ft_printf("number:%d ranking:%d\n", a->value, a->ranking);
 	free(a);
 	return (argc);
-}
+} */

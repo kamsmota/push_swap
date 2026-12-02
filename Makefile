@@ -14,8 +14,11 @@ NAME   = push_swap
 CC     = cc
 CFLAGS = -Wall -Wextra -Werror
 LIBFT  = libft/libft.a
-SRCS   = ft_main.c ft_check_argv.c ft_create_list.c ft_disorder.c\
-         ft_moves.c ft_utils.c push.c swap.c rotate.c reverse_rotate.c
+
+SRCS   = ft_main.c ft_check_argv.c ft_create_list.c ft_disorder.c \
+         ft_moves.c ft_utils.c operations/push.c operations/swap.c \
+         operations/rotate.c operations/reverse_rotate.c ft_rank.c \
+		 ft_count_operations.c
 
 OBJS   = $(SRCS:.c=.o)
 
@@ -31,8 +34,8 @@ $(LIBFT):
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS)
 	$(MAKE) -C libft clean
+	rm -f $(OBJS)
 
 fclean: clean
 	rm -f $(NAME)

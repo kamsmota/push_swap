@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   reverse_rotate.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 21:33:02 by kams              #+#    #+#             */
-/*   Updated: 2026/12/01 16:45:36 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/02 14:16:17 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-//#include <stdio.h>
 
 void	ft_reverse_rotate(t_pile *pile)
 {
@@ -24,14 +23,14 @@ void	ft_rra(t_pile *a)
 {
 	ft_reverse_rotate(a);
 	ft_count_operations(a->stats, "rra");
-	printf("rra\n");
+	ft_printf("rra\n");
 }
 
 void	ft_rrb(t_pile *b)
 {
 	ft_reverse_rotate(b);
 	ft_count_operations(b->stats, "rrb");
-	printf("rrb\n");
+	ft_printf("rrb\n");
 }
 
 void	ft_rrr(t_pile *a, t_pile *b)
@@ -39,7 +38,7 @@ void	ft_rrr(t_pile *a, t_pile *b)
 	ft_reverse_rotate(a);
 	ft_reverse_rotate(b);
 	ft_count_operations(a->stats, "rrr");
-	printf("rrr\n");
+	ft_printf("rrr\n");
 }
 
 //int	main(void)
