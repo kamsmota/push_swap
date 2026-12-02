@@ -17,6 +17,7 @@
 # include <stdlib.h>
 # include <limits.h>
 # include "libft/libft.h"
+# include "libft/printf/ft_printf.h"
 
 
 typedef struct s_numbers
@@ -65,20 +66,9 @@ int			ft_strcmp(char *str, char *cmp);
 int			ft_flag(char *str);
 double		ft_disorder(t_numbers *a);
 int			ft_error(void);
-int			swap(t_pile *pile);
-int			push(t_pile *origin, t_pile *dest);
-int			rotate(t_pile *pile);
-int			reverse_rotate(t_pile *pile);
 void		ft_free_list(t_numbers **a);
 t_numbers	*ft_start_list(int value);
 t_numbers	*ft_create_list(char **argv);
-void		ft_printa(int *a, int n);
-int			*ft_arrayjoin(int *a, int n, int i);
-int			ft_stonum(char *str);
-int			ft_isvalidnum(char *str);
-int			ft_strcmp(char *str, char *cmp);
-int			ft_flag(char *str);
-int			ft_error(void);
 
 void		ft_bench(t_stats *stats);
 void    	ft_count_operations(t_stats *stats, char *operation);
