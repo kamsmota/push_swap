@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_main.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 14:57:25 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/12/02 14:57:25 by mafvicen         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 /*int	main(int argc, char **argv)
@@ -9,7 +21,7 @@
 	//a.stats = &stats;
 	//b.stats = &stats;
 }*/
-/* 
+
 int	main(int argc, char **argv)
 {
 	int			i;
@@ -37,6 +49,6 @@ int	main(int argc, char **argv)
 	disorder = ft_disorder(a);
 	free(a);
 	return (0);
-} */
+}
 
 //if flag > 4 then there is bench

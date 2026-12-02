@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_create_array.c                                  :+:      :+:    :+:   */
+/*   ft_create_list.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 17:45:07 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/11/27 20:16:23 by kmota            ###   ########.fr       */
+/*   Updated: 2026/12/02 14:57:10 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ t_numbers	*ft_start_list(int value)
 	new->ahead = NULL;
 	new->behind = NULL;
 	new->ranking = 0;
-	return (new); 
+	return (new);
 }
 
 void	ft_listjoin(t_numbers **a, int value)
@@ -67,7 +67,7 @@ int	ft_check_duplicate(t_numbers *a)
 {
 	t_numbers	*b;
 
-	if(!a)
+	if (!a)
 		return (1);
 	a = a->ahead;
 	while (a->ranking > 0)
@@ -86,9 +86,10 @@ int	ft_check_duplicate(t_numbers *a)
 		return (1);
 	return (0);
 }
+
 t_numbers	*ft_create_list(char **argv)
 {
-	int		i;
+	int			i;
 	t_numbers	*a;
 
 	a = NULL;

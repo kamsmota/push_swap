@@ -37,6 +37,7 @@ int	push(t_pile *origin, t_pile *dest)
 {
 	t_numbers	*temp;
 	t_numbers	*sec;
+
 	if (!origin || !dest || origin->amount == 0)
 		return (1);
 	temp = origin->first;
@@ -62,7 +63,7 @@ int	push(t_pile *origin, t_pile *dest)
 		dest->first->ahead = temp;
 		dest->first = temp;
 	}
-	dest->amount++;	
+	dest->amount++;
 	return (0);
 }
 

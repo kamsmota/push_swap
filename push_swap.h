@@ -81,6 +81,8 @@ void		ft_rra(t_pile *a);
 void		ft_rrb(t_pile *b);
 void		ft_rrr(t_pile *a, t_pile *b);
 void		ft_ranking(t_numbers **list);
-void	ft_count_operations(t_stats *stats, char *operation);
+void		ft_count_operations(t_stats *stats, char *operation);
+void		ft_bench(t_stats *stats);
+void		ft_medium(t_numbers *a);
 
 #endif
