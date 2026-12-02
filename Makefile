@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+         #
+#    By: kams <kams@student.42.fr>                  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/30 10:51:49 by mafvicen          #+#    #+#              #
-#    Updated: 2026/11/30 10:51:49 by mafvicen         ###   ########.fr        #
+#    Updated: 2026/12/02 15:13:01 by kams             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,7 +16,7 @@ CFLAGS = -Wall -Wextra -Werror
 LIBFT  = libft/libft.a
 
 SRCS   = ft_main.c ft_check_argv.c ft_create_list.c ft_disorder.c \
-         ft_moves.c ft_utils.c operations/push.c operations/swap.c \
+         ft_utils.c operations/push.c operations/swap.c \
          operations/rotate.c operations/reverse_rotate.c ft_rank.c \
 		 ft_count_operations.c
 
