@@ -12,6 +12,15 @@
 
 #include "push_swap.h"
 
+//Sem argumentos (argc < 2): termina sem imprimir nada, com saída normal.
+//Ler as flags. O subject tem --simple, --medium, --complex, --adaptive e --bench. Decida como guardar a estratégia escolhida e se o bench está ligado. O ft_flag do Mafs já classifica algumas; confirme o que ele devolve e se cobre --medium.
+//Montar a lista. Chame o ft_create_list com os argumentos que sobram depois das flags. Se vier NULL, é erro: Error\n em stderr e saída diferente de zero.
+//Preencher o amount. Quem conta os nós? Como a lista do Mafs é circular, o ft_pile_size comentado (que anda até NULL) não serve mais, nem o ft_close_list.
+//Ranking. Só depois do amount, porque o seu ft_assign_numbers usa o pile->amount.
+//Escolher a estratégia pelas flags (e, no adaptive, pelo disorder, que se mede antes de qualquer movimento) e rodar uma só.
+//Bench depois de ordenar, se a flag estiver ativa.
+//Liberar a lista.
+
 int main(int argc, char **argv)
 {
 	t_pile	a;
@@ -31,7 +40,8 @@ int main(int argc, char **argv)
 		ft_bench(&stats);
 
 	// create list here
-	ft_assign_ranking(&a);
+	ft_assign_numbers(&a);
+	// escolha por flag:
 	ft_radix_sort(&a, &b);
 	ft_simple_sort(&a, &b);
 }

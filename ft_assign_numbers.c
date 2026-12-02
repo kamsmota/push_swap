@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_ranking_numbers.c                               :+:      :+:    :+:   */
+/*   ft_assign_numbers.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 19:33:23 by kams              #+#    #+#             */
-/*   Updated: 2026/12/02 19:37:02 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/02 22:33:23 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,9 @@ void	ft_assign_numbers(t_pile *pile)
 	int			i;
 	int			j;
 
-	node = pile->amount;
+	if (!pile || !pile->first || pile->amount == 0)
+		return ;
+	node = pile->first;
 	i = 0;
 	while (i < pile->amount)
 	{
