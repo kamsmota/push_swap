@@ -10,7 +10,31 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-//#include "push_swap.h"
+#include "push_swap.h"
+
+int main(int argc, char **argv)
+{
+	t_pile	a;
+	t_pile	b;
+	t_stats	stats;
+	int		bench;
+
+	// iniciar as pilhas
+	a = (t_pile){0};
+	b = (t_pile){0};
+	stats = (t_stats){0};
+
+	a.stats = &stats;
+	b.stats = &stats;
+
+	if (bench)
+		ft_bench(&stats);
+
+	// create list here
+	ft_assign_ranking(&a);
+	ft_radix_sort(&a, &b);
+	ft_simple_sort(&a, &b);
+}
 
 //static int	ft_pile_size(t_numbers *list)
 //{

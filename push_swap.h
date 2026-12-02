@@ -17,7 +17,7 @@
 # include <stdlib.h>
 # include <limits.h>
 # include "libft/libft.h"
-# include "libft/printf/ft_printf.h"
+# include "libft/ft_printf/ft_printf.h"
 
 
 typedef struct s_numbers
@@ -87,5 +87,12 @@ void		ft_reverse_rotate(t_pile *pile);
 void		ft_rra(t_pile *a);
 void		ft_rrb(t_pile *b);
 void		ft_rrr(t_pile *a, t_pile *b);
-
+void		ft_assign_numbers(t_pile *pile);
+t_numbers	*ft_find_min(t_pile *pile);
+int			ft_find_position(t_pile *pile, t_numbers *node);
+void		ft_move_top(t_pile *pile, int position);
+void		ft_simple_sort(t_pile *a, t_pile *b);
+int			ft_max_bits(int size);
+int			ft_check_bit(int ranking, int bit);
+void		ft_radix_sort(t_pile *a, t_pile *b);
 #endif

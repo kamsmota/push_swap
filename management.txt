@@ -60,7 +60,7 @@
 [x] Casos de borda: 0 ou 1 nó, pilha vazia no push
 [x] Descartar o código de array de ft_moves.c
 - B2 
-[ ] Contador de operações num ponto único (e contagem por tipo para o bench)
+[x] Contador de operações num ponto único (e contagem por tipo para o bench)
 - B3 
 [ ] Simple O(n²)
 - B4 
