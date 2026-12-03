@@ -3,14 +3,32 @@
 /*                                                        :::      ::::::::   */
 /*   push.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
+<<<<<<< HEAD
 /*   Created: 2026/11/30 20:55:07 by kams              #+#    #+#             */
 /*   Updated: 2026/12/01 19:06:04 by kams             ###   ########.fr       */
+=======
+/*   Created: 2026/12/03 15:36:44 by kmota             #+#    #+#             */
+/*   Updated: 2026/12/03 15:36:46 by kmota            ###   ########.fr       */
+>>>>>>> 905fd28 (headers 42)
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+<<<<<<< HEAD
+=======
+
+static	void	ft_helper(t_pile *dest, t_numbers *temp)
+{
+	if (!dest || !temp)
+		return ;
+	temp->ahead = dest->first->ahead;
+	temp->behind = dest->first;
+	temp->ahead->behind = temp;
+	dest->first->ahead = temp;
+}
+>>>>>>> 905fd28 (headers 42)
 
 void	ft_push(t_pile *origin, t_pile *dest)
 {
@@ -34,12 +52,7 @@ void	ft_push(t_pile *origin, t_pile *dest)
 		temp->behind = temp;
 	}
 	else
-	{
-		temp->ahead = dest->first->ahead;
-		temp->behind = dest->first;
-		temp->ahead->behind = temp;
-		dest->first->ahead = temp;
-	}
+		ft_helper(dest, temp);
 	dest->first = temp;
 	dest->amount++;
 }
