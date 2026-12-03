@@ -12,25 +12,6 @@
 
 #include "push_swap.h"
 
-// teste temporario
-void	ft_print_rankings(t_pile *pile)
-{
-	t_numbers	*current;
-	int			i;
-
-	if (!pile || !pile->first)
-		return ;
-	current = pile->first;
-	i = 0;
-	while (i < pile->amount)
-	{
-		ft_printf("Value: %d | Ranking: %d\n",
-			current->value, current->ranking);
-		current = current->ahead;
-		i++;
-	}
-}
-
 int main(int argc, char **argv)
 {
 	t_pile	a;
@@ -66,10 +47,6 @@ int main(int argc, char **argv)
 
 	a.amount = ft_count_list(a.first) + 1;
 	ft_ranking(&a.first);
-
-	ft_print_rankings(&a);
-
-	ft_assign_numbers(&a);
 	ft_radix_sort(&a, &b);
 
 	if (bench)

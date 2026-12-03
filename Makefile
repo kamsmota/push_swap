@@ -25,7 +25,6 @@ SRCS = ft_main.c \
 		ft_create_list.c \
 		ft_disorder.c \
 		ft_rank.c \
-		ft_assign_numbers.c \
 		operations/push.c \
 		operations/swap.c \
 		operations/rotate.c \
