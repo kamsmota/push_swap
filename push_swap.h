@@ -50,12 +50,6 @@ typedef struct s_pile
 	t_stats		*stats;
 }	t_pile;
 
-typedef struct s_operations
-{
-	char				*operation;
-	int					count;
-	struct s_operations	*next;
-}	t_operations;
 
 void		ft_listjoin(t_numbers **a, int value);
 int			ft_check_duplicate(t_numbers *a);
