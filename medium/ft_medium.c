@@ -3,10 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_medium.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:57:51 by mafvicen          #+#    #+#             */
+<<<<<<< HEAD
 /*   Updated: 2026/12/03 19:43:25 by mafvicen         ###   ########.fr       */
+=======
+/*   Updated: 2026/12/03 19:46:17 by kmota            ###   ########.fr       */
+>>>>>>> 6e89034 (medium/ft_medium.c)
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,13 +43,14 @@
 		ft_pb(a, b);
 }
 
-void	ft_medium(t_numbers *a)
-{
-	t_numbers	*b;
-	int			i;
-	int			k;
-	int			*num;
+// void	ft_medium(t_numbers *a)
+// {
+// 	t_numbers	*b;
+// 	int			i;
+// 	int			k;
+// 	int			*num;
 
+<<<<<<< HEAD
 	num = 1;
 	i = ft_count_list(a);
 	k = ft_square_root(i);
@@ -63,36 +68,55 @@ void	ft_medium(t_numbers *a)
 }
  */
 /* #include <stdio.h>
+=======
+// 	num = 1;
+// 	i = ft_count_list(a);
+// 	k = ft_square_root(i);
+// 	num = malloc(sizeof(int) * 2);
+// 	if (!num)
+// 		return ;
+// 		num[0] = 0;
+// 		num[1] = k - 1;
+// 	b = malloc(sizeof(t_numbers) * k);
+// 	if (!b)
+// 		return ;
+// 	free (num);
+// 	free (b);
+// 	ft_ranking(&a);
+// }
 
-int	main(int argc, char **argv)
-{
-	t_numbers	*a;
-	t_stats		*stats;
-	t_pile		*pile;
-	int			n;
+// /* #include <stdio.h>
+>>>>>>> 6e89034 (medium/ft_medium.c)
 
-	if (argc < 2)
-		return (1);
-	stats = malloc(sizeof(t_stats));
-	if (!stats)
-		return (1);
-	stats->total = 0;
-	stats->sa = 0;
-	stats->sb = 0;
-	stats->ss = 0;
-	stats->pa = 0;
-	stats->pb = 0;
-	stats->ra = 0;
-	stats->rb = 0;
-	stats->rr = 0;
-	stats->rra = 0;
-	stats->rrb = 0;
-	stats->rrr = 0;
-	a = ft_create_list(argv + 1);
-	n = ft_count_list(a);
-	pile = ft_create_pile(&a, n, stats);
-	printf("first: %d; amount: %d; total: %d", pile->first->value, pile->amount, pile->stats->total);
-	free(a);
-	free(pile);
-	return (argc);
-} */
+// int	main(int argc, char **argv)
+// {
+// 	t_numbers	*a;
+// 	t_stats		*stats;
+// 	t_pile		*pile;
+// 	int			n;
+
+// 	if (argc < 2)
+// 		return (1);
+// 	stats = malloc(sizeof(t_stats));
+// 	if (!stats)
+// 		return (1);
+// 	stats->total = 0;
+// 	stats->sa = 0;
+// 	stats->sb = 0;
+// 	stats->ss = 0;
+// 	stats->pa = 0;
+// 	stats->pb = 0;
+// 	stats->ra = 0;
+// 	stats->rb = 0;
+// 	stats->rr = 0;
+// 	stats->rra = 0;
+// 	stats->rrb = 0;
+// 	stats->rrr = 0;
+// 	a = ft_create_list(argv + 1);
+// 	n = ft_count_list(a);
+// 	pile = ft_create_pile(&a, n, stats);
+// 	printf("first: %d; amount: %d; total: %d", pile->first->value, pile->amount, pile->stats->total);
+// 	free(a);
+// 	free(pile);
+// 	return (argc);
+// } */
