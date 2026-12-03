@@ -6,7 +6,7 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:47:08 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/02 14:21:46 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:20:36 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,18 @@
 
 int	ft_count_list(t_numbers *list)
 {
-	while (list->ahead->ranking > 0)
+	int	i;
+	int	rank;
+
+	i = 0;
+	rank = list->ranking;
+	list = list->ahead;
+	while (list->ranking != rank)
+	{
 		list = list->ahead;
-	return (list->ranking);
+		i++;
+	}
+	return (i + 1);
 }
 
 static int	ft_count_rank(t_numbers *list, int n)
@@ -45,7 +54,7 @@ void	ft_ranking(t_numbers **list)
 	i = 0;
 	tmp = *list;
 	n = ft_count_list(tmp);
-	while (i <= n)
+	while (i < n)
 	{
 		i++;
 		tmp->ranking = ft_count_rank(tmp, n);
@@ -53,7 +62,7 @@ void	ft_ranking(t_numbers **list)
 	}
 }
 
-/* int	main(int argc, char **argv)
+/*int	main(int argc, char **argv)
 {
 	t_numbers	*a;
 	int			i;
@@ -61,6 +70,7 @@ void	ft_ranking(t_numbers **list)
 	if (argc < 2)
 		return (0);
 	a = ft_create_list(argv + 1);
+	ft_printf("BEGINING\n");
 	while (a->ahead->ranking > 0)
 	{
 		ft_printf("number:%d ranking:%d\n", a->value, a->ranking);
@@ -68,7 +78,7 @@ void	ft_ranking(t_numbers **list)
 	}
 	ft_printf("number:%d ranking:%d\n", a->value, a->ranking);
 	ft_ranking(&a);
-	ft_printf("\n");
+	ft_printf("\nRESULTS:\n");
 	i = a->ranking;
 	a = a->ahead;
 	while (a->ranking != i)
@@ -77,6 +87,7 @@ void	ft_ranking(t_numbers **list)
 		a = a->ahead;
 	}
 	ft_printf("number:%d ranking:%d\n", a->value, a->ranking);
+	a = a->ahead;
 	free(a);
 	return (argc);
-} */
+}*/
