@@ -6,11 +6,7 @@
 /*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:57:51 by mafvicen          #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/12/03 19:43:25 by mafvicen         ###   ########.fr       */
-=======
-/*   Updated: 2026/12/03 19:46:17 by kmota            ###   ########.fr       */
->>>>>>> 6e89034 (medium/ft_medium.c)
+/*   Updated: 2026/12/03 19:49:46 by kmota            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +46,6 @@
 // 	int			k;
 // 	int			*num;
 
-<<<<<<< HEAD
 	num = 1;
 	i = ft_count_list(a);
 	k = ft_square_root(i);
@@ -68,25 +63,6 @@
 }
  */
 /* #include <stdio.h>
-=======
-// 	num = 1;
-// 	i = ft_count_list(a);
-// 	k = ft_square_root(i);
-// 	num = malloc(sizeof(int) * 2);
-// 	if (!num)
-// 		return ;
-// 		num[0] = 0;
-// 		num[1] = k - 1;
-// 	b = malloc(sizeof(t_numbers) * k);
-// 	if (!b)
-// 		return ;
-// 	free (num);
-// 	free (b);
-// 	ft_ranking(&a);
-// }
-
-// /* #include <stdio.h>
->>>>>>> 6e89034 (medium/ft_medium.c)
 
 // int	main(int argc, char **argv)
 // {
