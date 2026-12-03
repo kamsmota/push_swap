@@ -6,7 +6,7 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 19:23:31 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/03 19:26:37 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:43:03 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ t_stats	*ft_start_stats()
 	
 	stats = malloc(sizeof(t_stats));
 	if (!stats)
-		return (1);
+		return (NULL);
 	stats->total = 0;
 	stats->sa = 0;
 	stats->sb = 0;

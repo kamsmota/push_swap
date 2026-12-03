@@ -6,13 +6,13 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:57:51 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/03 19:32:37 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/03 19:43:25 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	ft_chuncks(t_numbers **a_list, t_pile *stats, int *num)
+/* void	ft_chuncks(t_numbers **a_list, t_pile *stats, int *num)
 {
 	t_numbers	*a;
 	t_numbers	*b;
@@ -61,7 +61,7 @@ void	ft_medium(t_numbers *a)
 	free (b);
 	ft_ranking(&a);
 }
-
+ */
 /* #include <stdio.h>
 
 int	main(int argc, char **argv)
