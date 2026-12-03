@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-#include <stdio.h>
 
 void	ft_rotate(t_pile *pile)
 {
@@ -26,7 +25,7 @@ void	ft_ra(t_pile *a)
 		return ;
 	ft_rotate(a);
 	ft_count_operations(a->stats, "ra");
-	printf("ra\n");
+	ft_printf("ra\n");
 }
 
 void	ft_rb(t_pile *b)
@@ -35,7 +34,7 @@ void	ft_rb(t_pile *b)
 		return ;
 	ft_rotate(b);
 	ft_count_operations(b->stats, "rb");
-	printf("rb\n");
+	ft_printf("rb\n");
 }
 
 void	ft_rr(t_pile *a, t_pile *b)
@@ -45,80 +44,5 @@ void	ft_rr(t_pile *a, t_pile *b)
 	ft_rotate(a);
 	ft_rotate(b);
 	ft_count_operations(a->stats, "rr");
-	printf("rr\n");
+	ft_printf("rr\n");
 }
-
-//int	main(void)
-//{
-//	t_pile	a;
-//	t_pile	b;
-//	t_numbers	n1, n2, n3, n4;
-//	t_numbers	n5, n6, n7, n8;
-
-//	n1 = (t_numbers){10, 1, &n4, &n2};
-//	n2 = (t_numbers){20, 2, &n1, &n3};
-//	n3 = (t_numbers){30, 3, &n2, &n4};
-//	n4 = (t_numbers){40, 4, &n3, &n1};
-
-//	n5 = (t_numbers){50, 1, &n8, &n6};
-//	n6 = (t_numbers){60, 2, &n5, &n7};
-//	n7 = (t_numbers){70, 3, &n6, &n8};
-//	n8 = (t_numbers){80, 4, &n7, &n5};
-
-//	a.first = &n1;
-//	a.count = 4;
-//	b.first = &n5;
-//	b.count = 4;
-
-//	printf("Antes do ra:\n");
-//	printf("A: %d %d %d %d\n",
-//		a.first->value, a.first->behind->value,
-//		a.first->behind->behind->value,
-//		a.first->behind->behind->behind->value);
-
-//	ft_ra(&a);
-
-//	printf("Depois do ra:\n");
-//	printf("A: %d %d %d %d\n\n",
-//		a.first->value, a.first->behind->value,
-//		a.first->behind->behind->value,
-//		a.first->behind->behind->behind->value);
-
-//	printf("Antes do rb:\n");
-//	printf("B: %d %d %d %d\n",
-//		b.first->value, b.first->behind->value,
-//		b.first->behind->behind->value,
-//		b.first->behind->behind->behind->value);
-
-//	ft_rb(&b);
-
-//	printf("Depois do rb:\n");
-//	printf("B: %d %d %d %d\n\n",
-//		b.first->value, b.first->behind->value,
-//		b.first->behind->behind->value,
-//		b.first->behind->behind->behind->value);
-
-//	printf("Antes do rr:\n");
-//	printf("A: %d %d %d %d\n",
-//		a.first->value, a.first->behind->value,
-//		a.first->behind->behind->value,
-//		a.first->behind->behind->behind->value);
-//	printf("B: %d %d %d %d\n",
-//		b.first->value, b.first->behind->value,
-//		b.first->behind->behind->value,
-//		b.first->behind->behind->behind->value);
-
-//	ft_rr(&a, &b);
-
-//	printf("Depois do rr:\n");
-//	printf("A: %d %d %d %d\n",
-//		a.first->value, a.first->behind->value,
-//		a.first->behind->behind->value,
-//		a.first->behind->behind->behind->value);
-//	printf("B: %d %d %d %d\n",
-//		b.first->value, b.first->behind->value,
-//		b.first->behind->behind->value,
-//		b.first->behind->behind->behind->value);
-
-//	return (0);
-//}

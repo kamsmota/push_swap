@@ -59,10 +59,6 @@ typedef struct s_operations
 
 void		ft_listjoin(t_numbers **a, int value);
 int			ft_check_duplicate(t_numbers *a);
-int			ft_stonum(char *str);
-int			ft_isvalidnum(char *str);
-int			ft_strcmp(char *str, char *cmp);
-int			ft_flag(char *str);
 double		ft_disorder(t_numbers *a);
 int			ft_error(void);
 void		ft_free_list(t_numbers **a);
