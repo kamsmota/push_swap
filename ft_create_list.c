@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_create_array.c                                  :+:      :+:    :+:   */
+/*   ft_create_list.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 17:45:07 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/11/27 20:16:23 by kmota            ###   ########.fr       */
+/*   Updated: 2026/12/03 00:24:44 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,59 +23,57 @@ t_numbers	*ft_start_list(int value)
 	new->ahead = NULL;
 	new->behind = NULL;
 	new->ranking = 0;
-	return (new); 
+	return (new);
 }
+
 void	ft_listjoin(t_numbers **a, int value)
 {
 	t_numbers	*new;
 	t_numbers	*last;
-	int			i;
 
-	i = 0;
 	new = ft_start_list(value);
 	if (!new)
-	{
-		free(*a);
 		return ;
-	}
 	if (!*a)
 	{
+		new->ahead = new;
+		new->behind = new;
 		*a = new;
 		return ;
 	}
-	last = *a;
-	while (last->ahead)
-	{
-		last = last->ahead;
-		i++;
-	}
-	last->ahead = new;
+	last = (*a)->behind;
+	new->ranking = last->ranking + 1;
 	new->behind = last;
-	new->ranking = 1 + i;
+	new->ahead = *a;
+	last->ahead = new;
+	(*a)->behind = new;
 }
 
 void	ft_free_list(t_numbers **a)
 {
 	t_numbers	*temp;
 
-	while (*a && (*a)->ahead)
+	*a = (*a)->ahead;
+	while ((*a)->ranking > 0)
 	{
 		temp = (*a)->ahead;
 		free(*a);
 		*a = temp;
 	}
+	free(*a);
 }
 
 int	ft_check_duplicate(t_numbers *a)
 {
 	t_numbers	*b;
 
-	if(!a)
+	if (!a)
 		return (1);
-	while (a && a->ahead)
+	a = a->ahead;
+	while (a->ranking > 0)
 	{
 		b = a->ahead;
-		while (b)
+		while (b->ranking > 0)
 		{
 			if (a->value == b->value)
 				return (1);
@@ -83,11 +81,15 @@ int	ft_check_duplicate(t_numbers *a)
 		}
 		a = a->ahead;
 	}
+	b = a->ahead;
+	if (a->value == b->value)
+		return (0);
 	return (0);
 }
+
 t_numbers	*ft_create_list(char **argv)
 {
-	int		i;
+	int			i;
 	t_numbers	*a;
 
 	a = NULL;
@@ -125,5 +127,4 @@ int	main(int argc, char **argv)
 	}
 	free(a);
 	return (argc);
-}
-*/
+}*/

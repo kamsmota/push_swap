@@ -16,7 +16,8 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
-
+# include "libft/libft.h"
+# include "libft/ft_printf/ft_printf.h"
 
 typedef struct s_numbers
 {
@@ -59,19 +60,15 @@ typedef struct s_operations
 void		ft_listjoin(t_numbers **a, int value);
 int			ft_check_duplicate(t_numbers *a);
 double		ft_disorder(t_numbers *a);
+int			ft_error(void);
 void		ft_free_list(t_numbers **a);
 t_numbers	*ft_start_list(int value);
 t_numbers	*ft_create_list(char **argv);
-void		ft_printa(int *a, int n);
-int			*ft_arrayjoin(int *a, int n, int i);
-int			ft_stonum(char *str);
-int			ft_isvalidnum(char *str);
-int			ft_strcmp(char *str, char *cmp);
-int			ft_flag(char *str);
-int			ft_error(void);
+int			ft_count_list(t_numbers *list);
+void		ft_ranking(t_numbers **list);
 
 void		ft_bench(t_stats *stats);
-void    	ft_count_operations(t_stats *stats, char *operation);
+void		ft_count_operations(t_stats *stats, char *operation);
 void		ft_swap(t_pile *pile);
 void		ft_sa(t_pile *a);
 void		ft_sb(t_pile *b);
@@ -87,5 +84,11 @@ void		ft_reverse_rotate(t_pile *pile);
 void		ft_rra(t_pile *a);
 void		ft_rrb(t_pile *b);
 void		ft_rrr(t_pile *a, t_pile *b);
-
+t_numbers	*ft_find_min(t_pile *pile);
+int			ft_find_position(t_pile *pile, t_numbers *node);
+void		ft_move_top(t_pile *pile, int position);
+void		ft_simple_sort(t_pile *a, t_pile *b);
+int			ft_max_bits(int size);
+int			ft_check_bit(int ranking, int bit);
+void		ft_radix_sort(t_pile *a, t_pile *b);
 #endif

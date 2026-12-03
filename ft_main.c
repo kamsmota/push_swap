@@ -10,91 +10,50 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-//#include "push_swap.h"
+#include "push_swap.h"
 
-//static int	ft_pile_size(t_numbers *list)
-//{
-//	int	count;
+int	main(int argc, char **argv)
+{
+	t_pile	a;
+	t_pile	b;
+	t_stats	stats;
+	int		bench;
+	int		start;
 
-//	count = 0;
-//	while (list)
-//	{
-//		count++;
-//		list = list->ahead;
-//	}
-//	return (count);
-//}
+	if (argc < 2)
+		return (1);
+	bench = 0;
+	start = 1;
+	a = (t_pile){0};
+	b = (t_pile){0};
+	stats = (t_stats){0};
+	a.stats = &stats;
+	b.stats = &stats;
+	while (start < argc && ft_strcmp(argv[start], "--bench") == 0)
+	{
+		bench = 1;
+		start++;
+	}
+	if (start >= argc)
+		return (ft_error());
+	a.first = ft_create_list(&argv[start]);
+	if (!a.first)
+		return (ft_error());
+	a.amount = ft_count_list(a.first) + 1;
+	ft_ranking(&a.first);
+	if (bench)
+		ft_bench(&stats);
+	ft_free_list(&a.first);
+	return (0);
+}
 
-//static void	ft_close_list(t_numbers *list, int size)
-//{
-//	t_numbers	*last;
+//// escolha por flag:
+	//ft_radix_sort(&a, &b);
+	//ft_simple_sort(&a, &b);
 
-//	if (!list || size < 2)
-//		return ;
-//	last = list;
-//	while (last->ahead)
-//		last = last->ahead;
-//	last->ahead = list;
-//	list->behind = last;
-//}
+//testar ft_simple_sort, sem flags, e ver a saída com o checker_linux
+//dps ligar o radix e a escolha por flag
 
-//static void	ft_print_pile(t_pile *pile, char *name)
-//{
-//	t_numbers	*current;
-//	int			i;
 
-//	ft_putstr_fd(name, 2);
-//	current = pile->first;
-//	i = 0;
-//	while (current && i < pile->amount)
-//	{
-//		ft_putnbr_fd(current->value, 2);
-//		ft_putstr_fd(" ", 2);
-//		current = current->behind;
-//		i++;
-//	}
-//	ft_putstr_fd("\n", 2);
-//}
-
-//int	main(int argc, char **argv)
-//{
-//	t_pile	a;
-//	t_pile	b;
-//	t_stats	stats;
-//	int		bench;
-//	int		i;
-
-//	if (argc < 2)
-//		return (0);
-//	a = (t_pile){0};
-//	b = (t_pile){0};
-//	stats = (t_stats){0};
-//	a.stats = &stats;
-//	b.stats = &stats;
-//	bench = 0;
-//	i = 1;
-//	if (ft_strcmp(argv[i], "--bench") == 0)
-//	{
-//		bench = 1;
-//		i++;
-//	}
-//	if (i >= argc)
-//		return (ft_error());
-//	a.first = ft_create_list(argv + i);
-//	if (!a.first)
-//		return (ft_error());
-//	a.amount = ft_pile_size(a.first);
-//	ft_close_list(a.first, a.amount);
-//	ft_print_pile(&a, "Stack A: ");
-//	ft_print_pile(&b, "Stack B: ");
-//	if (a.amount > 1)
-//	{
-//		ft_putstr_fd("Disorder: ", 2);
-//		ft_putnbr_fd((int)(ft_disorder(a.first) * 100), 2);
-//		ft_putstr_fd("%\n", 2);
-//	}
-//	if (bench)
-//		ft_bench(&stats);
-//	ft_free_list(&a.first);
-//	return (0);
-//}
+//ft_bench depois de ordenar
+//rodar o valgrind
