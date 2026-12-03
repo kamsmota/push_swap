@@ -6,7 +6,7 @@
 /*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:49:02 by kams              #+#    #+#             */
-/*   Updated: 2026/12/02 20:05:14 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/03 00:30:37 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ t_numbers	*ft_find_min(t_pile *pile)
 
 	if (!pile || !pile->first || pile->amount == 0)
 		return (NULL);
-
 	node = pile->first;
 	min = pile->first;
 	i = 0;
