@@ -69,6 +69,8 @@ int			ft_error(void);
 void		ft_free_list(t_numbers **a);
 t_numbers	*ft_start_list(int value);
 t_numbers	*ft_create_list(char **argv);
+int	ft_count_list(t_numbers *list);
+void	ft_ranking(t_numbers **list);
 
 void		ft_bench(t_stats *stats);
 void    	ft_count_operations(t_stats *stats, char *operation);

@@ -30,8 +30,10 @@ SRCS = ft_main.c \
 		operations/swap.c \
 		operations/rotate.c \
 		operations/reverse_rotate.c \
-		stats/bench.c \
+		stats/ft_bench.c \
 		stats/ft_count_operations.c \
+		sorting/ft_radix_sort.c \
+		sorting/ft_simple_sort.c
 
 OBJS = $(SRCS:.c=.o)
 
