@@ -10,15 +10,17 @@
 #                                                                              #
 # **************************************************************************** #
 
-NAME   = push_swap
-CC     = cc
-CFLAGS = -Wall -Wextra -Werror
-LIBFT  = libft/libft.a
+NAME      = push_swap
+CC        = cc
+CFLAGS    = -Wall -Wextra -Werror -I. -Ilibft
+LIBFT     = libft/libft.a
 
 SRCS   = ft_main.c ft_check_argv.c ft_create_list.c ft_disorder.c \
-         ft_moves.c ft_utils.c operations/push.c operations/swap.c \
+         ft_utils.c operations/push.c operations/swap.c \
          operations/rotate.c operations/reverse_rotate.c ft_rank.c \
-		 stats/ft_count_operations.c stats/ft_count_operations.c
+		 stats/ft_count_operations.c stats/ft_bench.c sorting/ft_radix_sort.c \
+		 sorting/ft_simple_sort.c medium/ft_medium.c medium/ft_utils.c \
+		 ft_create_pile.c
 
 OBJS   = $(SRCS:.c=.o)
 
@@ -27,7 +29,7 @@ all: $(NAME)
 $(NAME): $(OBJS) $(LIBFT)
 	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 
-$(LIBFT):
+$(LIBFT): FORCE
 	$(MAKE) -C libft
 
 %.o: %.c push_swap.h
@@ -43,4 +45,4 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re FORCE

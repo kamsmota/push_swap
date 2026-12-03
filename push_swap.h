@@ -50,13 +50,6 @@ typedef struct s_pile
 	t_stats		*stats;
 }	t_pile;
 
-typedef struct s_operations
-{
-	char				*operation;
-	int					count;
-	struct s_operations	*next;
-}	t_operations;
-
 void		ft_listjoin(t_numbers **a, int value);
 int			ft_check_duplicate(t_numbers *a);
 double		ft_disorder(t_numbers *a);
@@ -66,7 +59,7 @@ t_numbers	*ft_start_list(int value);
 t_numbers	*ft_create_list(char **argv);
 int			ft_count_list(t_numbers *list);
 void		ft_ranking(t_numbers **list);
-
+int			ft_strcmp(char *str, char *cmp);
 void		ft_bench(t_stats *stats);
 void		ft_count_operations(t_stats *stats, char *operation);
 void		ft_swap(t_pile *pile);
@@ -91,4 +84,12 @@ void		ft_simple_sort(t_pile *a, t_pile *b);
 int			ft_max_bits(int size);
 int			ft_check_bit(int ranking, int bit);
 void		ft_radix_sort(t_pile *a, t_pile *b);
+int			ft_stonum(char *str);
+int			ft_isvalidnum(char *str);
+int			ft_error(void);
+t_pile		*ft_create_pile(t_numbers **list_a, int k, t_stats *stats);
+void		ft_chuncks(t_numbers **a_list, t_numbers **b_list, int *num);
+int			ft_square_root(int n);
+t_stats		*ft_start_stats();
+
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_create_list.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 17:45:07 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/03 00:24:44 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/03 19:03:51 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,12 +41,12 @@ void	ft_listjoin(t_numbers **a, int value)
 		*a = new;
 		return ;
 	}
-	last = (*a)->behind;
+	last = (*a)->ahead;
 	new->ranking = last->ranking + 1;
-	new->behind = last;
-	new->ahead = *a;
-	last->ahead = new;
-	(*a)->behind = new;
+	new->ahead = last;
+	new->behind = *a;
+	last->behind = new;
+	(*a)->ahead = new;
 }
 
 void	ft_free_list(t_numbers **a)
@@ -112,19 +112,23 @@ t_numbers	*ft_create_list(char **argv)
 	return (a);
 }
 
-/*
+/* 
 #include <stdio.h>
 
 int	main(int argc, char **argv)
 {
 	t_numbers	*a;
+	int			i;
 
 	a = ft_create_list(argv + 1);
-	while (a)
+	i = a->value;
+	printf("number:%d ranking:%d\n", a->value, a->ranking);
+	a = a->ahead;
+	while (a->value != i)
 	{
 		printf("number:%d ranking:%d\n", a->value, a->ranking);
 		a = a->ahead;
 	}
 	free(a);
 	return (argc);
-}*/
+} */
