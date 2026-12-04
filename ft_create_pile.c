@@ -6,7 +6,7 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 19:23:31 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/03 19:43:03 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:17:08 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,8 @@ t_numbers	*ft_min(t_numbers **list, int min)
 	t_numbers	*a;
 	int			rank;
 
+	if (!list || !*list)
+		return (NULL);
 	a = *list;
 	ft_ranking(&a);
 	rank = a->ranking;
@@ -71,3 +73,16 @@ t_pile	*ft_create_pile(t_numbers *min, int k, t_stats *stats)
 	return (ap);
 }
 
+/* int	main(int argc, char **argv)
+{
+	t_numbers	*a;
+	t_pile	*ap;
+
+	if (argc < 2)
+		return (0);
+	a = ft_create_list(argv + 1);
+	ap = ft_create_pile(ft_min(&a, 0), ft_count_list(a), ft_start_stats());
+	ft_printf("Ranking: %d\tValue: %d\tAmount: %d\n", ap->first->ranking, ap->first->value, ap->amount);
+	free(a);
+	return (argc);
+} */

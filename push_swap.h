@@ -89,8 +89,10 @@ int			ft_isvalidnum(char *str);
 int			ft_error(void);
 t_pile		*ft_create_pile(t_numbers *min, int k, t_stats *stats);
 t_numbers	*ft_min(t_numbers **list, int min);
-void		ft_chuncks(t_numbers **a_list, t_numbers **b_list, int *num);
+int			ft_chuncks_first(t_numbers **a_list, t_stats **stats, int *num);
 int			ft_square_root(int n);
 t_stats		*ft_start_stats();
+t_numbers	*ft_create_b(int k, t_numbers **a_list);
+void		ft_medium(t_numbers *a, t_stats **stats);
 
 #endif

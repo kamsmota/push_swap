@@ -12,7 +12,7 @@
 
 NAME      = push_swap
 CC        = cc
-CFLAGS    = -Wall -Wextra -Werror -I. -Ilibft
+CFLAGS    = -Wall -Wextra -Werror -g -I. -Ilibft
 LIBFT     = libft/libft.a
 
 SRCS   = ft_main.c ft_check_argv.c ft_create_list.c ft_disorder.c \
