@@ -34,27 +34,39 @@ t_stats	*ft_start_stats()
 	return(stats);
 }
 
-t_pile	*ft_create_pile(t_numbers **list_a, int k, t_stats *stats)
+t_numbers	*ft_min(t_numbers **list, int min)
 {
-	t_pile		*ap;
 	t_numbers	*a;
-	int			min;
+	int			rank;
 
-	a = *list_a;
+	a = *list;
 	ft_ranking(&a);
-	ap = malloc(sizeof(t_pile));
-	if (!ap)
-		return (NULL);
-	min = a->ranking;
+	rank = a->ranking;
+	if(a->ranking == min)
+		return (a);
 	a = a->ahead;
-	while (a->ranking != min)
+	while (a->ranking != min && a->ranking != rank)
 	{
 		if (a->ranking < min)
 			min = a->ranking;
 		a = a->ahead;
 	}
+	if (a->ranking != min)
+		return (NULL);
+	return (a);
+}
+
+t_pile	*ft_create_pile(t_numbers *min, int k, t_stats *stats)
+{
+	t_pile	*ap;
+
+	if (min == NULL)
+		return (NULL);
+	ap = malloc(sizeof(t_pile));
+	if (!ap)
+		return (NULL);
 	ap->amount = k;
-	ap->first = a;
+	ap->first = min;
 	ap->stats = stats;
 	return (ap);
 }
