@@ -6,7 +6,7 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:37:50 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/03 18:38:36 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:10:19 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,4 +22,19 @@ int	ft_square_root(int n)
 	if (i*i == n)
 		return (i);
 	return (i - 1);
+}
+
+t_numbers	*ft_create_b(int k, t_numbers **a_list)
+{
+	t_numbers	*b;
+	t_numbers	*a;
+
+	a = *a_list;
+	b = malloc(sizeof(t_numbers) * k);
+	if (!b)
+	{
+		free (a);
+		return (NULL);
+	}
+	return (b);
 }

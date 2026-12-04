@@ -6,7 +6,7 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 17:45:07 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/03 19:03:51 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:07:33 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,9 +52,11 @@ void	ft_listjoin(t_numbers **a, int value)
 void	ft_free_list(t_numbers **a)
 {
 	t_numbers	*temp;
+	int			rank;
 
+	rank = (*a)->ranking;
 	*a = (*a)->ahead;
-	while ((*a)->ranking > 0)
+	while ((*a)->ranking != rank)
 	{
 		temp = (*a)->ahead;
 		free(*a);
