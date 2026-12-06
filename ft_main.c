@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-int	main(int argc, char **argv)
+/* int	main(int argc, char **argv)
 {
 	t_pile	a;
 	t_pile	b;
@@ -45,7 +45,7 @@ int	main(int argc, char **argv)
 		ft_bench(&stats);
 	ft_free_list(&a.first);
 	return (0);
-}
+} */
 
 //// escolha por flag:
 	//ft_radix_sort(&a, &b);

@@ -6,7 +6,7 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 17:45:07 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/04 16:07:33 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/06 20:37:27 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,20 +49,22 @@ void	ft_listjoin(t_numbers **a, int value)
 	(*a)->ahead = new;
 }
 
-void	ft_free_list(t_numbers **a)
+void	ft_free_list(t_numbers *a)
 {
 	t_numbers	*temp;
 	int			rank;
 
-	rank = (*a)->ranking;
-	*a = (*a)->ahead;
-	while ((*a)->ranking != rank)
+	if (!a)
+		return ;
+	rank = a->ranking;
+	a = a->ahead;
+	while (a->ranking != rank)
 	{
-		temp = (*a)->ahead;
-		free(*a);
-		*a = temp;
+		temp = a->ahead;
+		free(a);
+		a = temp;
 	}
-	free(*a);
+	free(a);
 }
 
 int	ft_check_duplicate(t_numbers *a)
@@ -85,7 +87,7 @@ int	ft_check_duplicate(t_numbers *a)
 	}
 	b = a->ahead;
 	if (a->value == b->value)
-		return (0);
+		return (1);
 	return (0);
 }
 
@@ -100,7 +102,7 @@ t_numbers	*ft_create_list(char **argv)
 	{
 		if (ft_isvalidnum(argv[i]))
 		{
-			ft_free_list(&a);
+			ft_free_list(a);
 			return (NULL);
 		}
 		ft_listjoin(&a, ft_stonum(argv[i]));
@@ -108,29 +110,28 @@ t_numbers	*ft_create_list(char **argv)
 	}
 	if (ft_check_duplicate(a))
 	{
-		ft_free_list(&a);
+		ft_free_list(a);
 		return (NULL);
 	}
 	return (a);
 }
 
-/* 
-#include <stdio.h>
+// #include <stdio.h>
 
-int	main(int argc, char **argv)
-{
-	t_numbers	*a;
-	int			i;
+// int	main(int argc, char **argv)
+// {
+// 	t_numbers	*a;
+// 	int			i;
 
-	a = ft_create_list(argv + 1);
-	i = a->value;
-	printf("number:%d ranking:%d\n", a->value, a->ranking);
-	a = a->ahead;
-	while (a->value != i)
-	{
-		printf("number:%d ranking:%d\n", a->value, a->ranking);
-		a = a->ahead;
-	}
-	free(a);
-	return (argc);
-} */
+// 	a = ft_create_list(argv + 1);
+// 	i = a->value;
+// 	printf("number:%d ranking:%d\n", a->value, a->ranking);
+// 	a = a->behind;
+// 	while (a->value != i)
+// 	{
+// 		printf("number:%d ranking:%d\n", a->value, a->ranking);
+// 		a = a->behind;
+// 	}
+// 	free(a);
+// 	return (argc);
+// }

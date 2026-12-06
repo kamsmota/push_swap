@@ -6,7 +6,7 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:37:50 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/06 17:29:21 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/06 20:35:59 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,17 +24,31 @@ int	ft_square_root(int n)
 	return (i - 1);
 }
 
-t_numbers	*ft_create_b(int k, t_numbers **a_list)
+void	less_moves(t_pile *pile_a, int num, t_numbers *a)
 {
-	t_numbers	*b;
-	t_numbers	*a;
+	int	amount;
+	int	sum;
+	int	rank;
 
-	a = *a_list;
-	b = malloc(sizeof(t_numbers) * k);
-	if (!b)
+	amount = pile_a->amount / 2;
+	sum = 0;
+	rank = a->ranking;
+	while (a->ranking != num && a->behind->ranking != rank)
 	{
-		free (a);
-		return (NULL);
+		a = a->behind;
+		sum++;
 	}
-	return (b);
+	if (a->behind->ranking == rank)
+		return ;
+	a = pile_a->first;
+	if (sum > amount)
+	{
+		while(pile_a->first->ranking != num)
+			ft_rra(pile_a);
+	}
+	else
+	{
+		while(pile_a->first->ranking != num)
+			ft_ra(pile_a);
+	}
 }

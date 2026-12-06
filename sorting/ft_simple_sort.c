@@ -6,7 +6,7 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:49:02 by kams              #+#    #+#             */
-/*   Updated: 2026/12/06 17:08:46 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/06 18:59:37 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,4 +90,5 @@ void	ft_simple_sort(t_pile *a, t_pile *b)
 	}
 	while (b->amount > 0)
 		ft_pa(b, a);
+	
 }
