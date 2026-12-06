@@ -6,7 +6,7 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:57:51 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/04 17:18:39 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:30:35 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,18 +23,17 @@ int	ft_chuncks_first(t_numbers **a_list, t_stats **stats, int *num)
 	b = ft_create_b(num[1] - num[0], a_list);
 	if (!b)
 		return (0);
+	pile_b = ft_create_pile(ft_min(&b, num[0]), num[1] - num[0], *stats);
 	while (num[0] < num[1])
 	{
-		free(pile_b);
-		pile_b = ft_create_pile(ft_min(&a, num[0]), num[1] - num[0], *stats);
+		pile_a = ft_create_pile(ft_min(&a, num[0]), ft_count_list(a), *stats);
 		ft_pb(pile_a, pile_b);
 		num[0]++;
 		free(pile_a);
-		pile_a = ft_create_pile(ft_min(&a, num[0]), ft_count_list(a), *stats);
 	}
+	ft_simple_sort(pile_b, pile_a);
 	ft_free_list(&b);
 	free(pile_b);
-	free(pile_a);
 	return (1);
 }
 
@@ -81,21 +80,21 @@ void	ft_medium(t_numbers *a, t_stats **stats)
 	num[0] = 0;
 	num[1] = k;
 	while (num[0] < i)
-{
-	if (num[1] > i)
-		num[1] = i;
-	check = ft_chuncks_first(&a, stats, num);
-	if (!check)
 	{
-		ft_free_a_stats_error(&a, stats, &num);
-		return ;
+		if (num[1] > i)
+			num[1] = i;
+		check = ft_chuncks_first(&a, stats, num);
+		if (!check)
+		{
+			ft_free_a_stats_error(&a, stats, &num);
+			return ;
+		}
+		num[0] = num[1];
+		num[1] += k;
 	}
-	num[0] = num[1];
-	num[1] += k;
-}
 	ft_free_a_stats(&a, stats, &num);
 }
-
+/* 
 int	main(int argc, char **argv)
 {
 	t_numbers	*a;
@@ -108,4 +107,4 @@ int	main(int argc, char **argv)
 	free(a);
 	free(stats);
 	return (argc);
-}
+} */

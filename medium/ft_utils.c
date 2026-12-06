@@ -6,7 +6,7 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:37:50 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/04 16:10:19 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:29:21 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	ft_square_root(int n)
 	i = 1;
 	while (i * i < n)
 		i++;
-	if (i*i == n)
+	if (i * i == n)
 		return (i);
 	return (i - 1);
 }
