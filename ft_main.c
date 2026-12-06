@@ -54,6 +54,5 @@
 //testar ft_simple_sort, sem flags, e ver a saída com o checker_linux
 //dps ligar o radix e a escolha por flag
 
-
 //ft_bench depois de ordenar
 //rodar o valgrind

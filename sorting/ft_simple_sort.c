@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_simple_sort.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:49:02 by kams              #+#    #+#             */
-/*   Updated: 2026/12/03 00:30:37 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/06 18:59:37 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ t_numbers	*ft_find_min(t_pile *pile)
 	{
 		if (node->ranking < min->ranking)
 			min = node;
-		node = node->ahead;
+		node = node->behind;
 		i++;
 	}
 	return (min);
@@ -47,7 +47,7 @@ int	ft_find_position(t_pile *pile, t_numbers *node)
 		if (current == node)
 			return (i);
 		i++;
-		current = current->ahead;
+		current = current->behind;
 	}
 	return (-1);
 }
@@ -90,4 +90,5 @@ void	ft_simple_sort(t_pile *a, t_pile *b)
 	}
 	while (b->amount > 0)
 		ft_pa(b, a);
+	
 }

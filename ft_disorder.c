@@ -20,24 +20,26 @@ double	ft_disorder(t_numbers *a)
 
 	count = 0;
 	disorder = 0;
-	while (a->ahead->ranking > 0)
+	while (a->ranking != 0)
+		a = a->ahead;
+	while (a->behind->ranking != 0)
 	{
-		b = a->ahead;
+		b = a->behind;
 		while (b->ranking > 0)
 		{
 			if (a->value > b->value)
 				disorder++;
 			count++;
-			b = b->ahead;
+			b = b->behind;
 		}
-		a = a->ahead;
+		a = a->behind;
 	}
 	if (count == 0)
 		return (0);
 	return ((double)disorder / (double)count);
 }
 
-/*
+/* 
 #include <stdio.h>
 int	main(int ac, char **av)
 {
@@ -48,4 +50,4 @@ int	main(int ac, char **av)
 	i = ft_disorder(a);
 	printf("%f", i);
 	return (ac);
-}*/
+} */
