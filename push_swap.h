@@ -50,6 +50,7 @@ typedef struct s_pile
 	t_stats		*stats;
 }	t_pile;
 
+
 void		ft_listjoin(t_numbers **a, int value);
 int			ft_check_duplicate(t_numbers *a);
 double		ft_disorder(t_numbers *a);

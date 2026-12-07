@@ -3,14 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   push.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 20:55:07 by kams              #+#    #+#             */
-/*   Updated: 2026/12/06 18:58:16 by mafvicen         ###   ########.fr       */
+/*   Created: 2026/12/03 15:36:44 by kmota             #+#    #+#             */
+/*   Updated: 2026/12/03 17:46:47 by kmota            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
+
+static	void	ft_helper(t_pile *dest, t_numbers *temp)
+{
+	if (!dest || !temp)
+		return ;
+	temp->ahead = dest->first->ahead;
+	temp->behind = dest->first;
+	temp->ahead->behind = temp;
+	dest->first->ahead = temp;
+}
 
 void	ft_push(t_pile *origin, t_pile *dest)
 {
@@ -34,12 +44,7 @@ void	ft_push(t_pile *origin, t_pile *dest)
 		temp->behind = temp;
 	}
 	else
-	{
-		temp->ahead = dest->first->ahead;
-		temp->behind = dest->first;
-		temp->ahead->behind = temp;
-		dest->first->ahead = temp;
-	}
+		ft_helper(dest, temp);
 	dest->first = temp;
 	dest->amount++;
 }
