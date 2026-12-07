@@ -3,27 +3,31 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstlast.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/05 19:49:05 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/10 15:26:41 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:26:18 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:26:18 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
+//#include <stdio.h>
 
 t_list	*ft_lstlast(t_list *lst)
 {
-	t_list	*i;
-
-	i = lst;
-	if (lst == NULL)
-	{
+	if (!lst)
 		return (NULL);
-	}
-	while (i->next != NULL)
-	{
-		i = i->next;
-	}
-	return (i);
+	while (lst->next)
+		lst = lst->next;
+	return (lst);
 }
+
+// int	main()
+// {
+// 	t_list	*head = NULL;
+
+// 	ft_lstadd_front(&head, ft_lstnew("C"));
+// 	ft_lstadd_front(&head, ft_lstnew("B"));
+// 	ft_lstadd_front(&head, ft_lstnew("A"));
+// 	printf("%s\n", (char *)ft_lstlast(head)->content);
+// 	printf("%p\n", (void *)ft_lstlast(NULL));
+// }

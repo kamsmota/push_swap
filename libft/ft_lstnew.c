@@ -3,26 +3,35 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstnew.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/05 14:59:00 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/27 20:24:19 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:26:29 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:26:29 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
+//#include <stdio.h>
 
 t_list	*ft_lstnew(void *content)
 {
-	t_list	*new;
+	t_list	*node;
 
-	new = NULL;
-	new = (t_list *)malloc(sizeof(t_list));
-	if (!new)
-	{
-		return (0);
-	}
-	new->content = content;
-	new->next = NULL;
-	return (new);
+	node = malloc(sizeof(t_list));
+	if (!node)
+		return (NULL);
+	node->content = content;
+	node->next = NULL;
+	return (node);
 }
+
+// int	main(void)
+// {
+// 	t_list	*a = ft_lstnew("hello");
+// 	t_list	*b = ft_lstnew("world");
+
+// 	a->next = b;
+// 	printf("%s -> %s\n", (char *)a->content, (char *)a->next->content);
+// 	free(a);
+// 	free(b);
+// 	return (0);
+// }

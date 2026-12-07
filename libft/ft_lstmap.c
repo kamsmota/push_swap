@@ -3,13 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstmap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/09 18:23:12 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/13 19:05:39 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:26:24 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:26:24 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
@@ -18,9 +17,9 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 	t_list	*new_node;
 	void	*content;
 
-	new_list = NULL;
 	if (!f || !del)
 		return (NULL);
+	new_list = NULL;
 	while (lst)
 	{
 		content = f(lst->content);

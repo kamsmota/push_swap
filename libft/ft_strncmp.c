@@ -3,13 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strncmp.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/02 15:58:01 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/06 17:33:55 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:28:38 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:28:38 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 int	ft_strncmp(const char *s1, const char *s2, size_t n)
@@ -17,17 +16,11 @@ int	ft_strncmp(const char *s1, const char *s2, size_t n)
 	size_t	i;
 
 	i = 0;
-	if (n == 0)
+	while (i < n)
 	{
-		return (0);
-	}
-	while (i < (n - 1) && s1[i] && s2[i])
-	{
-		if (s1[i] != s2[i])
-		{
-			break ;
-		}
+		if (s1[i] != s2[i] || !s1[i])
+			return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 		i++;
 	}
-	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+	return (0);
 }

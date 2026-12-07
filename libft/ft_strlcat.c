@@ -3,33 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strlcat.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/02 15:57:47 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/05 17:20:54 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:28:08 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:28:08 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
-size_t	ft_strlcat(char *dst, const char *src, size_t dsize)
+size_t	ft_strlcat(char *dst, const char *src, size_t size)
 {
-	size_t	ndst;
-	size_t	nsrc;
+	size_t	sizedest;
+	size_t	sizesrc;
 	size_t	i;
 
-	ndst = ft_strlen(dst);
-	nsrc = ft_strlen(src);
-	if (dsize <= ndst)
-	{
-		return (dsize + nsrc);
-	}
 	i = 0;
-	while (src[i] && (ndst + i < dsize - 1))
+	sizedest = ft_strlen(dst);
+	sizesrc = ft_strlen((char *)src);
+	if (sizedest >= size)
+		return (size + sizesrc);
+	while (i + sizedest + 1 < size && i < sizesrc)
 	{
-		dst[ndst + i] = src[i];
+		dst[sizedest + i] = src[i];
 		i++;
 	}
-	dst[ndst + i] = '\0';
-	return (ndst + nsrc);
+	dst[sizedest + i] = 0;
+	return (sizedest + sizesrc);
 }

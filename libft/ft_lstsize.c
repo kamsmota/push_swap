@@ -3,26 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstsize.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/05 19:43:41 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/16 11:54:24 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:26:35 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:26:35 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 unsigned int	ft_lstsize(t_list *lst)
 {
-	t_list			*i;
-	unsigned int	counter;
+	unsigned int	i;
 
-	i = lst;
-	counter = 0;
-	while (i != NULL)
+	if (!lst)
+		return (0);
+	i = 1;
+	while (lst->next)
 	{
-		counter++;
-		i = i->next;
+		i++;
+		lst = lst->next;
 	}
-	return (counter);
+	return (i);
 }

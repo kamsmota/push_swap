@@ -3,34 +3,39 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strjoin.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/02 15:57:41 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/16 11:55:17 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:28:02 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:28:02 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 char	*ft_strjoin(char const *s1, char const *s2)
 {
-	size_t	lenone;
-	size_t	lentwo;
-	char	*str;
+	int		len_s1;
+	int		len_s2;
+	int		i;
+	int		j;
+	char	*dest;
 
-	if (!s1 || !s2)
+	len_s1 = ft_strlen((char *)s1);
+	len_s2 = ft_strlen((char *)s2);
+	dest = malloc(sizeof(char) * (len_s1 + len_s2 + 1));
+	if (!dest)
+		return (NULL);
+	i = 0;
+	j = 0;
+	while (s1[i])
 	{
-		return (0);
+		dest[i] = s1[i];
+		i++;
 	}
-	lenone = ft_strlen(s1);
-	lentwo = ft_strlen(s2);
-	str = malloc ((lenone + lentwo + 1) * sizeof(char));
-	if (str == NULL)
+	while (s2[j])
 	{
-		return (0);
+		dest[i + j] = s2[j];
+		j++;
 	}
-	ft_memcpy(str, s1, lenone);
-	ft_memcpy(str + lenone, s2, lentwo);
-	str[lenone + lentwo] = '\0';
-	return (str);
+	dest[i + j] = 0;
+	return (dest);
 }

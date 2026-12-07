@@ -3,38 +3,32 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strnstr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/02 15:58:07 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/02 16:20:02 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:28:44 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:28:44 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
-char	*ft_strnstr(const char *haystack, const char *needle, size_t len)
+//find the needle in the halstack until
+char	*ft_strnstr(const char *big, const char *little, size_t len)
 {
 	size_t	i;
-	size_t	j;
+	size_t	i_little;
 
-	if (needle[0] == '\0')
-	{
-		return ((char *) &haystack[0]);
-	}
 	i = 0;
-	while (i < len && haystack[i])
+	if (!little[0])
+		return ((char *)big);
+	while (big[i] && i < len)
 	{
-		j = 0;
-		while (i + j < len && needle[j] && haystack[i + j]
-			&& haystack[i + j] == needle[j])
-		{
-			j++;
-		}
-		if (needle[j] == '\0')
-		{
-			return ((char *) &haystack[i]);
-		}
+		i_little = 0;
+		while (little[i_little] && little[i_little] == big[i + i_little]
+			&& (i + i_little) < len)
+			i_little++;
+		if (!little[i_little])
+			return ((char *)big + i);
 		i++;
 	}
-	return (0);
+	return (NULL);
 }

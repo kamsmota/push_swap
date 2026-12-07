@@ -3,28 +3,27 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strlcpy.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/02 15:57:53 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/10 14:31:16 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:28:12 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:28:12 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
-size_t	ft_strlcpy(char *dst, const char *src, size_t dsize)
+size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 {
 	size_t	i;
+	size_t	sizesrc;
 
 	i = 0;
-	if (dsize > 0)
+	sizesrc = ft_strlen((char *)src);
+	while (size > i + 1 && src[i])
 	{
-		while (src[i] && i < (dsize - 1))
-		{
-			dst[i] = src[i];
-			i++;
-		}
-		dst[i] = '\0';
+		dst[i] = src[i];
+		i++;
 	}
-	return (ft_strlen(src));
+	if (size > 0)
+		dst[i] = 0;
+	return (sizesrc);
 }

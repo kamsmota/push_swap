@@ -3,110 +3,93 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/09 16:39:22 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/23 16:59:09 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:27:36 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:27:36 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
+//#include <stdio.h>
 
-static	size_t	ft_chrcstr(char const *s, char c)
+static int	ft_howmany(char const *s, char c)
 {
-	size_t	i;
-	size_t	counter;
+	int	i;
+	int	count;
 
 	i = 0;
-	counter = 0;
+	if (s[i] && s[i] != c)
+		count = 1;
+	else
+		count = 0;
 	while (s[i])
 	{
-		if (s[i] == c)
-			i++;
-		else
-		{
-			counter++;
-			while (s[i] && s[i] != c)
-				i++;
-		}
+		if (s[i] == c && s[i + 1] != c && s[i + 1])
+			count++;
+		i++;
 	}
-	return (counter);
+	return (count);
 }
 
-static	void	ft_frwords(char **str, size_t count)
+static int	ft_whenstop(char const *s, char c, int nb, char **str)
 {
-	size_t	i;
+	int	i;
 
 	i = 0;
-	while (i < count)
-		free(str[i++]);
-	free(str);
-}
-
-static void	ft_putwor(char **str, char const *s, char c)
-{
-	size_t	i;
-	size_t	j;
-	size_t	start;
-
-	i = 0;
-	j = 0;
-	while (s[i])
+	while (s[nb] == c && s[nb])
+		nb++;
+	while (s[nb] != c && s[nb])
 	{
-		while (s[i] == c)
-			i++;
-		if (!s[i])
-			break ;
-		start = i;
-		while (s[i] && s[i] != c)
-		{
-			i++;
-		}
-		str[j++] = ft_substr(s, start, i - start);
+		nb++;
+		i++;
 	}
-	str[j] = NULL;
+	*str = ft_substr(s, nb - i, i);
+	return (nb);
+}
+
+static char	**ft_free(char **str, int i)
+{
+	while (--i >= 0)
+		free (str[i]);
+	free (str);
+	return (NULL);
 }
 
 char	**ft_split(char const *s, char c)
 {
+	int		i;
+	int		len;
+	int		nb;
 	char	**str;
-	size_t	size;
-	size_t	i;
 
 	if (!s)
 		return (NULL);
-	size = ft_chrcstr(s, c);
-	str = ft_calloc(size + 1, sizeof(char *));
+	len = ft_howmany(s, c);
+	str = malloc(sizeof(char *) * (len + 1));
+	i = 0;
+	nb = 0;
 	if (!str)
 		return (NULL);
-	ft_putwor(str, s, c);
-	i = 0;
-	while (i < size)
+	while (i < len)
 	{
+		nb = ft_whenstop(s, c, nb, &str[i]);
 		if (!str[i])
 		{
-			ft_frwords(str, size);
+			str = ft_free(str, i);
 			return (NULL);
 		}
 		i++;
 	}
+	str[i] = NULL;
 	return (str);
 }
 
-// #include <stdio.h>
+/*int	main()
+{
+	char	**str = ft_split("ollaaaalal", 'l');
 
-// int main()
-// {
-// 	printf("---------ft_split------------\n");
-// 	int n;
-// 	char **testsplit;
-
-// 	n = 0;
-// 	testsplit = ft_split("...hello...world...", '.');
-// 	while (testsplit[n] != NULL)
-// 	{
-// 		printf("ft_split('...hello...world...', '.'): %s\n", testsplit[n]);
-// 		n++;
-// 	}
-// 	free(testsplit);
-// }
+	printf("%s\n", str[0]);
+	printf("%s\n", str[1]);
+	printf("%s\n", str[2]);
+	printf("%s\n", str[3]);
+}*/

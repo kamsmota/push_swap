@@ -3,60 +3,87 @@
 /*                                                        :::      ::::::::   */
 /*   ft_itoa.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/03 14:32:31 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/13 19:06:44 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:25:42 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:25:42 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
+// #include <stdio.h>
 
-static int	ft_numlen(int n)
+static int	ft_power(int i)
 {
-	int		len;
-	long	nb;
+	int	count;
+	int	num;
 
-	len = 0;
-	nb = n;
-	if (nb <= 0)
+	num = 1;
+	count = 0;
+	while (count < i)
 	{
-		len++;
-		nb = -nb;
+		num *= 10;
+		count++;
 	}
-	while (nb > 0)
+	return (num);
+}
+
+static int	ft_mem(long n)
+{
+	int	count;
+
+	count = 0;
+	if (n < 0)
 	{
-		len++;
-		nb /= 10;
+		count++;
+		n *= -1;
 	}
-	return (len);
+	while (n > 9)
+	{
+		count ++;
+		n /= 10;
+	}
+	return (count);
+}
+
+static char	*ft_puttog(char *str, int count, int n)
+{
+	int		i;
+	long	nb;
+	long	nb1;
+
+	i = 0;
+	nb1 = n;
+	if (n < 0)
+	{
+		str[i++] = '-';
+		nb1 *= -1;
+		count--;
+	}
+	while (count >= 0)
+	{
+		nb = nb1;
+		nb /= ft_power(count);
+		str[i++] = nb % 10 + '0';
+		count--;
+	}
+	str[i] = 0;
+	return (str);
 }
 
 char	*ft_itoa(int n)
 {
-	char	*ptr;
-	long	nb;
-	long	div;
-	int		i;
+	int		count;
+	char	*str;
 
-	nb = n;
-	i = (nb < 0);
-	if (nb < 0)
-		nb = -nb;
-	div = 1;
-	while (nb / div > 9)
-		div *= 10;
-	ptr = malloc(ft_numlen(n) + 1);
-	if (!ptr)
+	count = ft_mem(n);
+	str = malloc (sizeof(char) * (count + 2));
+	if (!str)
 		return (NULL);
-	if (i)
-		ptr[0] = '-';
-	while (div)
-	{
-		ptr[i++] = nb / div + '0';
-		nb %= div;
-		div /= 10;
-	}
-	ptr[i] = '\0';
-	return (ptr);
+	str = ft_puttog(str, count, n);
+	return (str);
 }
+
+// int	main()
+// {
+// 	printf("%s\n", ft_itoa(98348900));
+// }

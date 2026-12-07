@@ -3,21 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstiter.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/09 18:06:38 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/10 15:35:58 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:26:13 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:26:13 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 void	ft_lstiter(t_list *lst, void (*f)(void *))
 {
-	if (!lst || !f)
-	{
+	if (!f)
 		return ;
-	}
 	while (lst)
 	{
 		f(lst->content);

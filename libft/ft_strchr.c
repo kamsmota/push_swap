@@ -3,31 +3,29 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strchr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/02 15:57:32 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/16 11:55:08 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:27:43 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:27:43 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
-char	*ft_strchr(const char *s, int c)
+//finds a character in a string
+char	*ft_strchr(char *str, int character)
 {
-	size_t	i;
+	int				i;
+	unsigned char	c;
 
 	i = 0;
-	while (s[i])
+	c = (unsigned char)character;
+	while (str[i])
 	{
-		if ((unsigned char)s[i] == (unsigned char)c)
-		{
-			return ((char *) &s[i]);
-		}
+		if (str[i] == c)
+			return (str + i);
 		i++;
 	}
-	if ((unsigned char)c == '\0')
-	{
-		return ((char *) &s[i]);
-	}
-	return (0);
+	if (str[i] == c)
+		return (str + i);
+	return (NULL);
 }

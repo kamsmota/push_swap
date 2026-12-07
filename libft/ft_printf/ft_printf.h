@@ -3,27 +3,27 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 14:56:18 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/19 16:57:28 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/15 17:13:26 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/15 17:13:26 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_PRINTF_H
 # define FT_PRINTF_H
 
-# include <stdlib.h>
 # include <unistd.h>
+# include <stdlib.h>
 # include <stdarg.h>
-# include <stdint.h>
 
-int	ft_putptr(void *ptr);
-int	ft_putchar(char c);
-int	ft_putstr(char *s);
-int	ft_putnbr(int n);
-int	ft_puthex(unsigned long n, const char c);
-int	ft_putintus(unsigned int nb);
-int	ft_printf(const char *fm, ...);
+int	ft_printp(void *pt);
+int	ft_choice(char c, va_list *ap);
+int	ft_conversion(unsigned long nbr, unsigned long i, const char *str);
+int	ft_printc(char c);
+int	ft_printnbr(long i);
+int	ft_printf(const char *str, ...);
+int	ft_printstr(char *str);
+int	ft_countdigits(unsigned long n, unsigned long nbr);
 
-#endif 
+#endif

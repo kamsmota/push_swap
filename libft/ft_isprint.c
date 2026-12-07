@@ -3,16 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isprint.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/02 15:56:55 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/13 19:06:40 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:25:36 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:25:36 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 int	ft_isprint(int c)
 {
-	return (c >= 32 && c <= 126);
+	return (c >= 32 && c < 127);
 }

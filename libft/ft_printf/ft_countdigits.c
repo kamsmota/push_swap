@@ -1,28 +1,26 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putstr.c                                        :+:      :+:    :+:   */
+/*   ft_countdigits.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 14:56:00 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/19 16:59:29 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/15 18:48:25 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/15 19:06:44 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putstr(char *s)
+int	ft_countdigits(unsigned long n, unsigned long nbr)
 {
-	size_t	i;
+	int	count;
 
-	i = 0;
-	if (!s)
-		return (ft_putstr("(null)"));
-	while (s[i])
+	count = 1;
+	while (n >= nbr)
 	{
-		if ((ft_putchar(s[i++]) == -1))
-			return (-1);
+		n /= nbr;
+		count++;
 	}
-	return (i);
+	return (count);
 }

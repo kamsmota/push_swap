@@ -3,31 +3,28 @@
 /*                                                        :::      ::::::::   */
 /*   ft_memcmp.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/02 15:57:12 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/10 14:29:05 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:26:51 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:26:51 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
-int	ft_memcmp(const void *s1, const void *s2, size_t n)
+//compares 2 arrays ignoring the null byte
+
+int	ft_memcmp(const void *str1, const void *str2, size_t n)
 {
-	size_t			i;
-	unsigned char	*s;
-	unsigned char	*t;
+	size_t	i;
 
 	i = 0;
-	s = (unsigned char *)s1;
-	t = (unsigned char *)s2;
-	while (i < n)
+	if (n == 0)
+		return (0);
+	while (i < n - 1)
 	{
-		if (s[i] != t[i])
-		{
-			return (s[i] - t[i]);
-		}
+		if (((unsigned char *)str1)[i] != ((unsigned char *)str2)[i])
+			return (((unsigned char *)str1)[i] - ((unsigned char *)str2)[i]);
 		i++;
 	}
-	return (0);
+	return (((unsigned char *)str1)[i] - ((unsigned char *)str2)[i]);
 }

@@ -10,51 +10,39 @@
 #                                                                              #
 # **************************************************************************** #
 
-NAME   = push_swap
-CC     = cc
-CFLAGS = -Wall -Wextra -Werror
+NAME      = push_swap
+CC        = cc
+CFLAGS    = -Wall -Wextra -Werror -g -I. -Ilibft
+LIBFT     = libft/libft.a
 
-LIBFT_DIR = libft
-LIBFT     = $(LIBFT_DIR)/libft.a
+SRCS   = ft_main.c ft_check_argv.c ft_create_list.c ft_disorder.c \
+         ft_utils.c operations/push.c operations/swap.c \
+         operations/rotate.c operations/reverse_rotate.c ft_rank.c \
+		 stats/ft_count_operations.c stats/ft_bench.c sorting/ft_radix_sort.c \
+		 sorting/ft_simple_sort.c medium/ft_medium.c medium/ft_utils.c \
+		 ft_create_pile.c
 
-INCLUDES = -I. -I$(LIBFT_DIR)
-
-SRCS = ft_main.c \
-		ft_utils.c \
-		ft_check_argv.c \
-		ft_create_list.c \
-		ft_disorder.c \
-		ft_rank.c \
-		operations/push.c \
-		operations/swap.c \
-		operations/rotate.c \
-		operations/reverse_rotate.c \
-		stats/ft_bench.c \
-		stats/ft_count_operations.c \
-		sorting/ft_radix_sort.c \
-		sorting/ft_simple_sort.c
-
-OBJS = $(SRCS:.c=.o)
+OBJS   = $(SRCS:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS) $(LIBFT)
 	$(CC) $(CFLAGS) $(OBJS) $(LIBFT) -o $(NAME)
 
-$(LIBFT):
-	$(MAKE) -C $(LIBFT_DIR)
+$(LIBFT): FORCE
+	$(MAKE) -C libft
 
 %.o: %.c push_swap.h
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
+	$(MAKE) -C libft clean
 	rm -f $(OBJS)
-	$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
 	rm -f $(NAME)
-	$(MAKE) -C $(LIBFT_DIR) fclean
+	$(MAKE) -C libft fclean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re FORCE

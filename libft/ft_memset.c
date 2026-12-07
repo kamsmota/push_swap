@@ -3,26 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   ft_memset.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/02 15:57:24 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/10 14:29:48 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:27:08 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:27:08 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
-void	*ft_memset(void *ptr, int value, size_t num)
+void	*ft_memset(void *str, int c, size_t n)
 {
 	size_t			i;
-	unsigned char	*str;
+	unsigned char	*p;
 
+	p = str;
 	i = 0;
-	str = (unsigned char *)ptr;
-	while (i < num)
+	while (i < n)
 	{
-		str[i] = (unsigned char)value;
+		p[i] = (unsigned char)c;
 		i++;
 	}
-	return (ptr);
+	return ((void *)str);
 }

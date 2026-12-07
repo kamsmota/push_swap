@@ -3,20 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   ft_tolower.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/02 15:58:32 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/16 11:55:47 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:29:07 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:29:07 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
-int	ft_tolower(int c)
+int	ft_tolower(int ch)
 {
-	if (c >= 'A' && c <= 'Z')
-	{
-		c += 32;
-	}
-	return (c);
+	if (ch >= 'A' && ch <= 'Z')
+		ch += ('a' - 'A');
+	return (ch);
 }

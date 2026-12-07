@@ -3,35 +3,34 @@
 /*                                                        :::      ::::::::   */
 /*   ft_substr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/02 15:58:28 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/16 11:55:42 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:29:01 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:29:01 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
-	char	*str;
 	size_t	i;
+	size_t	s_len;
+	char	*str;
 
-	if (!s)
-		return (NULL);
-	if (start >= ft_strlen(s))
-		len = 0;
-	else if (len > ft_strlen(s) - start)
-		len = ft_strlen(s) - start;
-	str = malloc(len + 1);
+	i = 0;
+	s_len = ft_strlen((char *)s);
+	if (start > s_len)
+		start = s_len;
+	if (len > s_len - start)
+		len = s_len - start;
+	str = malloc(sizeof(char) * (len + 1));
 	if (!str)
 		return (NULL);
-	i = 0;
 	while (i < len)
 	{
-		str[i] = s[start + i];
+		str[i] = s[i + start];
 		i++;
 	}
-	str[i] = '\0';
+	str[i] = 0;
 	return (str);
 }

@@ -3,89 +3,44 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 14:56:13 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/19 18:14:48 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/15 16:14:00 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/17 13:35:58 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+/* #include <stdio.h> */
 
-static int	ft_porcent(const char c, va_list *args)
+int	ft_printf(const char *str, ...)
 {
-	if (c == 'c')
-		return (ft_putchar(va_arg(*args, int)));
-	else if (c == 's')
-		return (ft_putstr(va_arg(*args, char *)));
-	else if (c == 'd' || c == 'i')
-		return (ft_putnbr(va_arg(*args, int)));
-	else if (c == 'u')
-		return (ft_putintus(va_arg(*args, unsigned int)));
-	else if (c == 'x' || c == 'X')
-		return (ft_puthex(va_arg(*args, unsigned int), c));
-	else if (c == 'p')
-		return (ft_putptr(va_arg(*args, void *)));
-	else if (c == '%')
-		return (ft_putchar('%'));
-	return (0);
-}
-
-static int	process_logic(const char *str, int *i, va_list *ap)
-{
-	int	val;
-
-	if (str[*i] == '%' && str[*i + 1])
-	{
-		val = ft_porcent(str[*i + 1], ap);
-		*i += 2;
-	}
-	else
-	{
-		val = ft_putchar(str[*i]);
-		(*i)++;
-	}
-	return (val);
-}
-
-int	ft_printf(const char *fm, ...)
-{
-	va_list	args;
 	int		i;
-	int		total;
-	int		ret;
+	int		count;
+	va_list	args;
 
+	if (!str)
+		return (-1);
+	va_start (args, str);
 	i = 0;
-	ret = 0;
-	total = 0;
-	va_start(args, fm);
-	while (fm[i] != '\0')
+	count = 0;
+	while (str[i])
 	{
-		ret = process_logic(fm, &i, &args);
-		if (ret == -1)
+		if (str[i] != '%')
 		{
-			va_end(args);
-			return (-1);
+			write (1, &str[i], 1);
+			count++;
 		}
-		total += ret;
+		else if (str[i + 1])
+			count += ft_choice(str[++i], &args);
+		i++;
 	}
 	va_end(args);
-	return (total);
+	return (count);
 }
 
-int main ()
+/* int	main()
 {
-	char *ptr;
-
-	ptr = "a";
-	ft_printf("%c\n", 'v');
-	ft_printf("%s\n", "teste");
-	ft_printf("%i\n", -42);
-	ft_printf("%d\n", -42);
-	ft_printf("%u\n", 42);
-	ft_printf("%x\n", 32);
-	ft_printf("%X\n", 32);
-	ft_printf("%p\n", ptr);
-	ft_printf("%%\n");
-
-}
+	int	count = ft_printf("Hello % World");
+	return (count);
+} */

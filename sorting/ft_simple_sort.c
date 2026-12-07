@@ -27,7 +27,7 @@ t_numbers	*ft_find_min(t_pile *pile)
 	{
 		if (node->ranking < min->ranking)
 			min = node;
-		node = node->ahead;
+		node = node->behind;
 		i++;
 	}
 	return (min);
@@ -47,7 +47,7 @@ int	ft_find_position(t_pile *pile, t_numbers *node)
 		if (current == node)
 			return (i);
 		i++;
-		current = current->ahead;
+		current = current->behind;
 	}
 	return (-1);
 }
@@ -90,4 +90,5 @@ void	ft_simple_sort(t_pile *a, t_pile *b)
 	}
 	while (b->amount > 0)
 		ft_pa(b, a);
+	
 }

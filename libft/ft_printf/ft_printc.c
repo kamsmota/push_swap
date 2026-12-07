@@ -1,25 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_putptr.c                                        :+:      :+:    :+:   */
+/*   ft_printc.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/19 14:55:55 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/19 14:55:57 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/15 16:06:25 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/15 16:08:10 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putptr(void *ptr)
+int	ft_printc(char c)
 {
-	int	len;
-
-	if (!ptr)
-		return (ft_putstr("(nil)"));
-	len = 0;
-	len = ft_putstr("0x");
-	len += ft_puthex((uintptr_t)ptr, 'x');
-	return (len);
+	write (1, &c, 1);
+	return (1);
 }

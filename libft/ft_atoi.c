@@ -3,40 +3,36 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/02 15:56:01 by kmota             #+#    #+#             */
-/*   Updated: 2026/11/02 16:00:46 by kmota            ###   ########.fr       */
+/*   Created: 2026/11/04 12:24:27 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/11/04 12:24:27 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_atoi(const char *nptr)
+int	ft_atoi(const char *str)
 {
 	int	i;
-	int	sign;
-	int	res;
+	int	num;
+	int	signal;
 
 	i = 0;
-	sign = 1;
-	res = 0;
-	while (nptr[i] == ' ' || (nptr[i] >= 9 && nptr[i] <= 13))
+	num = 0;
+	signal = 1;
+	while (str[i] == 32 || (str[i] >= 9 && str[i] <= 13))
+		i++;
+	if (str[i] == '+' || str[i] == '-')
 	{
+		if (str[i] == '-')
+			signal = -signal;
 		i++;
 	}
-	if (nptr[i] == '-' || nptr[i] == '+')
+	while (str[i] >= '0' && str[i] <= '9')
 	{
-		if (nptr[i] == '-')
-		{
-			sign = -1;
-		}
+		num = num * 10 + str[i] - '0';
 		i++;
 	}
-	while (nptr[i] >= '0' && nptr[i] <= '9')
-	{
-		res = ((res * 10) + (nptr[i] - 48));
-		i++;
-	}
-	return (sign * res);
+	return (num * signal);
 }
