@@ -6,7 +6,7 @@
 /*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:37:42 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/03 15:37:44 by kmota            ###   ########.fr       */
+/*   Updated: 2026/12/07 16:03:45 by kmota            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ void	ft_radix_sort(t_pile *a, t_pile *b)
 	int	i;
 	int	j;
 
-	if (!a || !b || a->amount < 2)
+	if (!a || !b || a->amount < 2 || ft_disorder(a->first) == 0)
 		return ;
 	size = a->amount;
 	bits = ft_max_bits(size);
