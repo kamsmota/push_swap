@@ -92,10 +92,10 @@ int			ft_isvalidnum(char *str);
 int			ft_error(void);
 t_pile		*ft_create_pile(t_numbers *min, int k, t_stats *stats);
 t_numbers	*ft_min(t_numbers **list, int min);
-int			ft_chuncks_first(t_numbers *a, t_stats *stats, int *num);
+int			ft_chuncks_first(t_pile *pile_a, int *num);
 int			ft_square_root(int n);
 t_stats		*ft_start_stats(void);
-void		ft_medium(t_numbers *a, t_stats *stats);
+void		ft_medium(t_pile *pile_a);
 void		less_moves(t_pile *pile_a, int num, t_numbers *a);
 
 #endif
