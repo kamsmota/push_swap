@@ -6,7 +6,7 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 19:23:31 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/06 20:23:50 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:28:04 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,15 +34,13 @@ t_stats	*ft_start_stats(void)
 	return (stats);
 }
 
-t_numbers	*ft_min(t_numbers **list, int min)
+t_numbers	*ft_min(t_numbers *a, int min)
 {
-	t_numbers	*a;
-	int			rank;
+	int	rank;
 
-	if (!list || !*list)
+	if (!a)
 		return (NULL);
-	a = *list;
-	ft_ranking(&a);
+	ft_ranking(a);
 	rank = a->ranking;
 	if (a->ranking == min)
 		return (a);

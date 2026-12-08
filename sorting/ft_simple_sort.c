@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_simple_sort.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:37:49 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/08 13:01:36 by kmota            ###   ########.fr       */
+/*   Updated: 2026/12/08 16:14:01 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,3 +49,20 @@ int	ft_simple_sort_b(t_pile *b, t_pile *a)
 		ft_pb(a, b);
 	return (0);
 }
+
+/* int	main(int argc, char **av)
+{
+	int	i;
+	t_pile	*a;
+	t_pile	*b;
+	t_numbers	*list_a;
+	t_stats		*stats = ft_start_stats();
+
+	list_a = ft_create_list(av + 1);
+	a = ft_create_pile(list_a, ft_count_list(list_a), stats);
+	b = ft_create_pile(NULL, 0, stats);
+	i = ft_simple_sort(a, b);
+	ft_printf("%d", a->stats->total);
+	i += argc;
+	return (0);
+} */
