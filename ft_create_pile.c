@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_create_pile.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 19:23:31 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/06 20:23:50 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:23:02 by kmota            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ t_numbers	*ft_min(t_numbers **list, int min)
 	if (!list || !*list)
 		return (NULL);
 	a = *list;
-	ft_ranking(&a);
+	ft_ranking(a);
 	rank = a->ranking;
 	if (a->ranking == min)
 		return (a);

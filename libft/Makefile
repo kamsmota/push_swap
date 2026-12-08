@@ -30,7 +30,7 @@ SRCS = ft_memset.c ft_memcpy.c ft_memmove.c ft_memchr.c \
 		ft_lstdelone.c ft_lstclear.c ft_lstiter.c ft_lstmap.c
 
 PRINTF_SRCS = $(addprefix $(PRINTF_DIR)/, ft_printf.c ft_choice.c ft_conversion.c \
-        ft_countdigits.c ft_printc.c ft_printnbr.c ft_printp.c ft_printstr.c)
+        ft_countdigits.c ft_printc.c ft_printnbr.c ft_printp.c ft_printstr.c ft_printdouble.c)
 
 OBJS = $(SRCS:.c=.o) $(PRINTF_SRCS:.c=.o)
 

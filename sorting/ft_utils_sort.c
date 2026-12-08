@@ -6,7 +6,7 @@
 /*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 15:52:36 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/07 16:17:13 by kmota            ###   ########.fr       */
+/*   Updated: 2026/12/08 16:27:38 by kmota            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,28 @@ void	ft_move_top(t_pile *pile, int position)
 		while (position < pile->amount)
 		{
 			ft_rra(pile);
+			position++;
+		}
+	}
+}
+
+void	ft_move_top_b(t_pile *pile, int position)
+{
+	if (!pile || position < 0 || position >= pile->amount)
+		return ;
+	if (position <= pile->amount / 2)
+	{
+		while (position > 0)
+		{
+			ft_rb(pile);
+			position--;
+		}
+	}
+	else
+	{
+		while (position < pile->amount)
+		{
+			ft_rrb(pile);
 			position++;
 		}
 	}

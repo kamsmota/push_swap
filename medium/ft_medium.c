@@ -6,7 +6,7 @@
 /*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:57:51 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/07 16:37:01 by kmota            ###   ########.fr       */
+/*   Updated: 2026/12/08 16:07:13 by kmota            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,14 +52,3 @@ void	ft_medium(t_numbers *a, t_stats *stats)
 	}
 }
 
-int	main(int argc, char **argv)
-{
-	t_numbers	*a;
-	t_stats		*stats = ft_start_stats();
-	
-	if (argc < 2)
-		return (1);
-	a = ft_create_list(argv + 1);
-	ft_medium(a, stats);
-	return (argc);
-}
