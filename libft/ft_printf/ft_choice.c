@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_choice.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 14:20:18 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/11/17 13:35:35 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:23:44 by kmota            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,8 @@ int	ft_choice(char c, va_list *ap)
 				"0123456789ABCDEF"));
 	else if (c == 'p')
 		return (ft_printp((va_arg(*ap, void *))));
+	else if (c == 'f')
+		return (ft_printdouble((va_arg(*ap, double))));
 	write (1, "%", 1);
 	write (1, &c, 1);
 	return (2);

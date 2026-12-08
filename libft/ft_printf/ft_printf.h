@@ -25,5 +25,6 @@ int	ft_printnbr(long i);
 int	ft_printf(const char *str, ...);
 int	ft_printstr(char *str);
 int	ft_countdigits(unsigned long n, unsigned long nbr);
+int	ft_printdouble(double dis);
 
 #endif
