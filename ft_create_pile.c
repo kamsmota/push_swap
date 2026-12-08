@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   ft_create_pile.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 19:23:31 by mafvicen          #+#    #+#             */
 /*   Updated: 2026/12/08 15:28:04 by mafvicen         ###   ########.fr       */

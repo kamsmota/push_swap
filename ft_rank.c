@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   ft_rank.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:47:08 by mafvicen          #+#    #+#             */
 /*   Updated: 2026/12/08 15:26:50 by mafvicen         ###   ########.fr       */
