@@ -6,7 +6,7 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:47:08 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/03 19:20:36 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:26:50 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,14 +45,12 @@ static int	ft_count_rank(t_numbers *list, int n)
 	return (rank);
 }
 
-void	ft_ranking(t_numbers **list)
+void	ft_ranking(t_numbers *tmp)
 {
-	int			i;
-	t_numbers	*tmp;
-	int			n;
+	int	i;
+	int	n;
 
 	i = 0;
-	tmp = *list;
 	n = ft_count_list(tmp);
 	while (i < n)
 	{

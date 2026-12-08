@@ -50,8 +50,6 @@ typedef struct s_pile
 	t_stats		*stats;
 }	t_pile;
 
-
-
 void		ft_listjoin(t_numbers **a, int value);
 int			ft_check_duplicate(t_numbers *a);
 double		ft_disorder(t_numbers *a);
@@ -60,7 +58,7 @@ void		ft_free_list(t_numbers *a);
 t_numbers	*ft_start_list(int value);
 t_numbers	*ft_create_list(char **argv);
 int			ft_count_list(t_numbers *list);
-void		ft_ranking(t_numbers **list);
+void		ft_ranking(t_numbers *tmp);
 int			ft_strcmp(char *str, char *cmp);
 void		ft_bench(t_stats *stats);
 void		ft_count_operations(t_stats *stats, char *operation);
@@ -91,11 +89,11 @@ int			ft_stonum(char *str);
 int			ft_isvalidnum(char *str);
 int			ft_error(void);
 t_pile		*ft_create_pile(t_numbers *min, int k, t_stats *stats);
-t_numbers	*ft_min(t_numbers **list, int min);
+t_numbers	*ft_min(t_numbers *a, int min);
 int			ft_chuncks_first(t_pile *pile_a, int *num);
 int			ft_square_root(int n);
 t_stats		*ft_start_stats(void);
-void		ft_medium(t_pile *pile_a);
-void		less_moves(t_pile *pile_a, int num, t_numbers *a);
+int			ft_medium(t_pile *pile_a);
+void		less_moves(t_pile *pile_a, int num);
 
 #endif

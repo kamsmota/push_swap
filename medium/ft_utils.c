@@ -6,7 +6,7 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:37:50 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/06 20:35:59 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:49:26 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,31 +24,52 @@ int	ft_square_root(int n)
 	return (i - 1);
 }
 
-void	less_moves(t_pile *pile_a, int num, t_numbers *a)
+static int	ft_choosing_direction(t_numbers *a, int num)
 {
-	int	amount;
-	int	sum;
 	int	rank;
+	int	behind;
+	int	ahead;
 
-	amount = pile_a->amount / 2;
-	sum = 0;
 	rank = a->ranking;
-	while (a->ranking != num && a->behind->ranking != rank)
+	ahead = 0;
+	behind = 0;
+	a = a->behind;
+	while (a->ranking != rank && a->ranking != num)
 	{
 		a = a->behind;
-		sum++;
+		behind++;
 	}
-	if (a->behind->ranking == rank)
+	while (a->behind->ranking != rank)
+		a = a->behind;
+	while (a->ranking != rank && a->ranking != num)
+	{
+		a = a->ahead;
+		ahead++;
+	}
+	if (a->ranking == rank)
+		return (0);
+	if (behind > ahead)
+		return (1);
+	return (-1);
+}
+
+void	less_moves(t_pile *pile_a, int num)
+{
+	int	i;
+
+	i = ft_choosing_direction(pile_a->first, num);
+	if (i == 0)
 		return ;
-	a = pile_a->first;
-	if (sum > amount)
+	if (i == -1)
 	{
-		while(pile_a->first->ranking != num)
-			ft_rra(pile_a);
-	}
-	else
-	{
-		while(pile_a->first->ranking != num)
+		while (pile_a->first->ranking != num)
 			ft_ra(pile_a);
+		return ;
+	}
+	if (i == 1)
+	{
+		while (pile_a->first->ranking != num)
+			ft_rra(pile_a);
+		return ;
 	}
 }
