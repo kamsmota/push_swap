@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_simple_sort.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:37:49 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/08 16:14:01 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:50:24 by kmota            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ int	ft_simple_sort_b(t_pile *b, t_pile *a)
 
 	if (!a ||!b || b->amount < 2 || ft_disorder(b->first) == 0)
 		return (1);
-	ft_ranking(b);
+	ft_ranking(b->first);
 	while (b->amount > 0)
 	{
 		min = ft_find_min(b);
