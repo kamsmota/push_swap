@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_main.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 17:06:36 by kams              #+#    #+#             */
-/*   Updated: 2026/12/01 17:06:36 by kams             ###   ########.fr       */
+/*   Created: 2026/12/03 15:38:34 by kmota             #+#    #+#             */
+/*   Updated: 2026/12/03 15:38:34 by kmota            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,9 @@
 		return (ft_error());
 	a.amount = ft_count_list(a.first) + 1;
 	ft_ranking(&a.first);
+
+	//teste
+	ft_simple_sort(&a, &b);
 	if (bench)
 		ft_bench(&stats);
 	ft_free_list(&a.first);

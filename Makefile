@@ -19,7 +19,7 @@ SRCS   = ft_main.c ft_check_argv.c ft_create_list.c ft_disorder.c \
          ft_utils.c operations/push.c operations/swap.c \
          operations/rotate.c operations/reverse_rotate.c ft_rank.c \
 		 stats/ft_count_operations.c stats/ft_bench.c sorting/ft_radix_sort.c \
-		 sorting/ft_simple_sort.c medium/ft_medium.c medium/ft_utils.c \
+		 sorting/ft_simple_sort.c sorting/ft_utils_sort.c medium/ft_medium.c medium/ft_utils.c \
 		 ft_create_pile.c
 
 OBJS   = $(SRCS:.c=.o)

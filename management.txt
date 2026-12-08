@@ -62,18 +62,18 @@
 - B2 
 [x] Contador de operações num ponto único (e contagem por tipo para o bench)
 - B3 
-[ ] Simple O(n²)
+[x] Simple O(n²)
 - B4 
 [ ] Indexação (valor → ranking) nos nós
 - B5 
-[ ] Complex O(n log n)
+[x] Complex O(n log n)
 - B6 
 [ ] Script de medição com 100 e 500 números contra o checker_linux (fora do repo)
 [ ] Testes de B sobre o trabalho de A: parsing com entradas inválidas (texto, overflow, duplicados, vazios, sinais soltos)
 - Extra
-[ ] modificar os printfs por ft_printfs
+[x] modificar os printfs por ft_printfs
 [ ] diminuir primitiva push
-[ ] inicializar stats na main (t_stats stats = {0})
+[x] inicializar stats na main (t_stats stats = {0})
 
 	# Juntas: algoritmo adaptativo (limiares 0.2 e 0.5 e justificativa), ajuste de performance, norminette, valgrind, README e bônus
 
