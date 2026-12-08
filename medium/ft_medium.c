@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_medium.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:57:51 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/06 20:40:17 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:37:01 by kmota            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	ft_chuncks_first(t_numbers *a, t_stats *stats, int *num)
 		ft_pb(pile_a, pile_b);
 		num[0] += 1;
 	}
-	ft_simple_sort(pile_b, pile_a);
+	ft_simple_sort_b(pile_b, pile_a);
 	return (1);
 }
 
