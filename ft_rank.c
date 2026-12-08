@@ -6,7 +6,7 @@
 /*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:47:08 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/08 16:21:39 by kmota            ###   ########.fr       */
+/*   Updated: 2026/12/08 15:26:50 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,8 +47,8 @@ static int	ft_count_rank(t_numbers *list, int n)
 
 void	ft_ranking(t_numbers *tmp)
 {
-	int			i;
-	int			n;
+	int	i;
+	int	n;
 
 	i = 0;
 	n = ft_count_list(tmp);
