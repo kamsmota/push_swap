@@ -6,19 +6,19 @@
 /*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:37:49 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/07 16:36:56 by kmota            ###   ########.fr       */
+/*   Updated: 2026/12/08 13:01:36 by kmota            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	ft_simple_sort(t_pile *a, t_pile *b)
+int	ft_simple_sort(t_pile *a, t_pile *b)
 {
 	t_numbers	*min;
 	int			position;
 
 	if (!a ||!b || a->amount < 2 || ft_disorder(a->first) == 0)
-		return ;
+		return (1);
 	while (a->amount > 0)
 	{
 		min = ft_find_min(a);
@@ -28,15 +28,16 @@ void	ft_simple_sort(t_pile *a, t_pile *b)
 	}
 	while (b->amount > 0)
 		ft_pa(b, a);
+	return (0);
 }
 
-void	ft_simple_sort_b(t_pile *b, t_pile *a)
+int	ft_simple_sort_b(t_pile *b, t_pile *a)
 {
 	t_numbers	*min;
 	int			position;
 
 	if (!a ||!b || b->amount < 2 || ft_disorder(b->first) == 0)
-		return ;
+		return (1);
 	while (b->amount > 0)
 	{
 		min = ft_find_min(b);
@@ -46,4 +47,5 @@ void	ft_simple_sort_b(t_pile *b, t_pile *a)
 	}
 	while (a->amount > 0)
 		ft_pb(a, b);
+	return (0);
 }
