@@ -6,7 +6,7 @@
 /*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:47:08 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/09 22:02:01 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/09 22:33:17 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ int	ft_count_list(t_numbers *list)
 	if (!list)
 		return (1);
 	i = 0;
+	first = list;
 	while (list->ahead != first)
 	{
 		i++;
