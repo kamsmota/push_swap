@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_radix_sort.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:37:42 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/08 13:02:00 by kmota            ###   ########.fr       */
+/*   Updated: 2026/12/09 21:54:24 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,7 @@ int	ft_radix_sort(t_pile *a, t_pile *b)
 
 	if (!a || !b || a->amount < 2 || ft_disorder(a->first) == 0)
 		return (1);
+	ft_ranking(a->first);
 	size = a->amount;
 	bits = ft_max_bits(size);
 	i = 0;

@@ -84,3 +84,15 @@
 	- as duas precisam defender qualquer parte na avaliação. Ao fim de cada etapa, quem escreveu explica ao outro em voz alta, e o outro repete com as próprias palavras
 	- A testa as operações de B com o checker_linux, e B testa o parsing de A com entradas inválidas
 	- README: a seção de contribuições deve listar quem fez o quê
+
+
+
+	//////////
+
+modificacoes feitas (A part):
+-> alteracao de free list (ft_create_list): de ranking (a->ranking) para o nó em si (a), para funcionar mesmo que se altere o ranking
+-> alteracao no check_duplicate (ft_create_list): add um no first para que funcione para listas de 1 item só
+-> alteracao no count list (ft_rank): a contagem depende do nó em si e nao do ranking (ao mudar o ranking, pode ser que a contagem nao reconhecesse o no, ent faz por endereco de memoria)
+-> alteracao no choose_alg (ft_choose_alg): argv envia para as flags de acordo com o numero + oq ja foi feito da disorder linear, e assim caso flag == 0 ou == 4, entra no adaptative
+
+ps.: usar split no ft_isvalidnum pra string de numeros, e corrigir o overflow de stonum

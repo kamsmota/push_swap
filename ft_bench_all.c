@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-char	*change_disorder(double disorder)
+static char	*change_disorder(double disorder)
 {
 	if (disorder < 0.2)
 		return ("n2");
@@ -12,10 +12,9 @@ char	*change_disorder(double disorder)
 
 int	ft_bench_all(int flag, t_stats *stats, double disorder)
 {
-	if (!stats || flag < 5 || flag > 8)
+	if (!stats)
 		return (1);
 	ft_printf_strderr("disorder : %f\n", disorder);
-	flag -= 5;
 	if (flag == 0 || flag == 4)
 		ft_printf_strderr("strategy: Adaptive / %s\n", change_disorder(disorder));
 	else if (flag == 3)
