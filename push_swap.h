@@ -90,11 +90,23 @@ int			ft_isvalidnum(char *str);
 int			ft_error(void);
 t_pile		*ft_create_pile(t_numbers *min, int k, t_stats *stats);
 t_numbers	*ft_min(t_numbers *a, int min);
-int			ft_chuncks_first(t_pile *pile_a, int *num);
+int			ft_chuncks_first(t_pile *pile_a, int *num, t_pile *pile_b);
 int			ft_square_root(int n);
 t_stats		*ft_start_stats(void);
-int			ft_medium(t_pile *pile_a);
+int			ft_medium(t_pile *pile_a, t_pile *pile_b);
 void		less_moves(t_pile *pile_a, int num);
 int			ft_flag(char *str);
+int			ft_choose_alg(t_pile *pile_a, t_stats *stats);
+void		ft_move_top_b(t_pile *pile, int position);
+int			ft_bench_all(int flag, t_stats *stats, double disorder);
+int			ft_printp_strderr(void *pt);
+int			ft_choice_strderr(char c, va_list *ap);
+int			ft_conversion_strderr(unsigned long nbr, unsigned long i, const char *str);
+int			ft_printc_strderr(char c);
+int			ft_printnbr_strderr(long i);
+int			ft_printf_strderr(const char *str, ...);
+int			ft_printstr_strderr(char *str);
+int			ft_countdigits_strderr(unsigned long n, unsigned long nbr);
+int			ft_printdouble_strderr(double dis);
 
 #endif
