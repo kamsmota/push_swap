@@ -95,5 +95,6 @@ int			ft_square_root(int n);
 t_stats		*ft_start_stats(void);
 int			ft_medium(t_pile *pile_a);
 void		less_moves(t_pile *pile_a, int num);
+int			ft_flag(char *str);
 
 #endif

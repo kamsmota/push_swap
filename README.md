@@ -2,7 +2,7 @@
 
 # Push_swap — Estado do projeto
 
-**Atualizado: 27/11/2026 | Fase atual: Scope em processo**
+**Atualizado: 08/12/2026 | Fase atual: Organização das Flags e Bench**
 
 ## Description — Objetivo
 
@@ -24,60 +24,37 @@ push_swap/
 ├── push_swap.h
 ├── libft/
 │   ├── ft_printf/
-```
-
-## 3. Estruturas de dados
-
-### Pilhas e nós (`t_node`, `t_stack`)
-
-### Chunks e configuração de execução (`t_chunk`, `t_strategy`, `t_config`)
-
-## 4. Funções implementadas
-
-### Parsing e gestão de memória
-
-### Operações
-
-### Ordenação pequena e utilitários (`sort_small.c`, `sort_utils.c`, `indexing.c`)
-
-## 5. Simple — `sort_simple.c`
-
-## 6. Medium — `sort_medium.c` e `chunk_utils.c` (Validado)
-
-### Resultados medidos no Medium (`./checker_linux`)
-
-## 7. Próximas etapas:
-
-## Instructions — Compilação e execução
-
-*Nota: no presente momento, (27/11/2026), a compilacao eh feita com ```cc -Wall -Wextra -Werror ft_*.c -o push_swap``` ao inves de "make", pois o ``Makefile`` esta no processo de criacao.*
-```sh
-make
-./push_swap 42 -15 800 0 7
-./push_swap "5 4 3 2 1"
-./push_swap 1 2 3 4 5
-./push_swap --simple 5 4 3 2 1
-./push_swap --medium 42 -15 800 0 7
-./push_swap --complex 42 -15 800 0 7
-./push_swap --adaptive --bench 42 -15 800 0 7
-```
-
-- Entradas vazias, apenas com flags ou já ordenadas terminam com status `0` sem emitir operações.
-- Flags desconhecidas (ex.: `--invalida`) ou argumentos inválidos/duplicados emitem `Error\n` no `stderr` e terminam com status `1`.
-
-## 8. Testes já realizados
-
-## 9. Checklist até à entrega
-
-- [ ] Implementar e validar Medium (`sort_medium.c`, `chunk_utils.c`) com 100 e 500 números.
-- [ ] Implementar parsing de flags (`--simple`, `--medium`, `--complex`, `--adaptive`, `--bench`) em `parse_flags.c`.
-- [ ] Implementar Complex ($O(n \log n)$) e demonstrar operações para 100 e 500 números.
-- [ ] Implementar `compute_disorder()` e seleção automática no modo Adaptive.
-- [ ] Implementar saída completa do `--bench` no `stderr` (percentagem de disorder, estratégia, total e contagem das 11 operações).
-- [ ] Rever operações duplas (`ss`, `rr`, `rrr`) e casos sem efeito.
-- [ ] Executar `norminette` em todos os `.c` e `.h` (remover comentários `//`, ajustar espaçamento e cabeçalhos).
-- [ ] Limpar ficheiros temporários (`checker_linux`, `main_jeanlezy.c` $\rightarrow$ `main.c`, protótipos não utilizados) e confirmar `Makefile` sem relink.
-- [ ] Revisão final da documentação e defesa da dupla.
+|	|	|── *.c
+|	|	|── ft_print.h
+|	|	|── Makefile
+|	|── *.c
+|	|── libft.h
+|	|── Makefile
+|── medium/
+|	|── ft_medium.c
+|	|── ft_utils.c
+|── operations/
+|	|── push.c
+|	|── reverse_rotate.c
+|	|── rotate.c
+|	|── swap.c
+|── sorting/
+|	|── ft_radix_sort.c
+|	|── ft_simple_sort.c
+|	|── ft_utils_sort.c
+|── stats/
+|	|── ft_bench.c
+|	|── ft_count_operations.c
+|── ft_check_argv.c
+|── ft_create_list.c
+|── ft_create_pile.c
+|── ft_disorder.c
+|── ft_main.c
+|── ft_rank.c
+|── ft_utils.c
+|── Makefile
+|── push_swap.h
+|── README.md
 
 ## 10. Contribuições da dupla
 
