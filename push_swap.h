@@ -82,7 +82,7 @@ int			ft_find_position(t_pile *pile, t_numbers *node);
 void		ft_move_top(t_pile *pile, int position);
 int			ft_simple_sort(t_pile *a, t_pile *b);
 int			ft_max_bits(int size);
-int			ft_check_bit(int ranking, int bit);
+//int			ft_check_bit(int ranking, int bit);
 int			ft_radix_sort(t_pile *a, t_pile *b);
 int			ft_stonum(char *str);
 int			ft_isvalidnum(char *str);
@@ -109,5 +109,6 @@ int			ft_printdouble_strderr(double dis);
 t_numbers	*ft_find_max(t_pile *pile);
 int			ft_push_a(t_pile *a, t_pile *b);
 int			ft_check_argv(int argc, char **argv, int *flag, int *bench, int *start);
+int			ft_str(char *str, t_numbers **a);
 
 #endif

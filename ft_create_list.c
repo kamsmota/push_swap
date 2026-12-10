@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_create_list.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 17:45:07 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/09 21:53:36 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/10 23:14:46 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,12 +98,11 @@ t_numbers	*ft_create_list(char **argv)
 	i = 0;
 	while (argv[i])
 	{
-		if (ft_isvalidnum(argv[i]))
+		if (ft_str(argv[i], &a))
 		{
 			ft_free_list(a);
 			return (NULL);
 		}
-		ft_listjoin(&a, ft_stonum(argv[i]));
 		i++;
 	}
 	if (ft_check_duplicate(a))
@@ -122,6 +121,8 @@ t_numbers	*ft_create_list(char **argv)
 // 	int			i;
 
 // 	a = ft_create_list(argv + 1);
+// 	if (!a)
+// 		return (ft_error());
 // 	i = a->value;
 // 	printf("number:%d ranking:%d\n", a->value, a->ranking);
 // 	a = a->behind;
@@ -130,6 +131,6 @@ t_numbers	*ft_create_list(char **argv)
 // 		printf("number:%d ranking:%d\n", a->value, a->ranking);
 // 		a = a->behind;
 // 	}
-// 	free(a);
+// 	ft_free_list(a);
 // 	return (argc);
 // }

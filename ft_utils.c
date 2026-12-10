@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_utils.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 16:54:19 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/08 17:30:21 by kmota            ###   ########.fr       */
+/*   Updated: 2026/12/10 14:50:33 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,6 @@ int	ft_stonum(char *str)
 // criar um array p strings com numero
 // se for espaco e ter numero dps, voltar
 // receber node, retornar str+1 pra recursao
-
 
 int	ft_isvalidnum(char *str)
 {
