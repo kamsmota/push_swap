@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_create_list.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 17:45:07 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/06 20:37:27 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/09 21:53:36 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,42 +52,40 @@ void	ft_listjoin(t_numbers **a, int value)
 void	ft_free_list(t_numbers *a)
 {
 	t_numbers	*temp;
-	int			rank;
+	t_numbers	*first;
 
 	if (!a)
 		return ;
-	rank = a->ranking;
+	first = a;
 	a = a->ahead;
-	while (a->ranking != rank)
+	while (a != first)
 	{
 		temp = a->ahead;
 		free(a);
 		a = temp;
 	}
-	free(a);
+	free(first);
 }
 
 int	ft_check_duplicate(t_numbers *a)
 {
 	t_numbers	*b;
+	t_numbers	*first;
 
 	if (!a)
 		return (1);
-	a = a->ahead;
-	while (a->ranking > 0)
+	first = a;
+	while (a->behind != first)
 	{
-		b = a->ahead;
-		while (b->ranking > 0)
+		b = a->behind;
+		while (b != first)
 		{
 			if (a->value == b->value)
 				return (1);
-			b = b->ahead;
+			b = b->behind;
 		}
-		a = a->ahead;
+		a = a->behind;
 	}
-	b = a->ahead;
-	if (a->value == b->value)
-		return (1);
 	return (0);
 }
 

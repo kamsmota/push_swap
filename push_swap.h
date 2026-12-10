@@ -96,7 +96,7 @@ t_stats		*ft_start_stats(void);
 int			ft_medium(t_pile *pile_a, t_pile *pile_b);
 void		less_moves(t_pile *pile_a, int *num);
 int			ft_flag(char *str);
-int			ft_choose_alg(t_pile *pile_a, t_stats *stats);
+int			ft_choose_alg(t_pile *pile_a, t_pile *pile_b, int flag, double disorder);
 void		ft_move_top_b(t_pile *pile, int position);
 int			ft_bench_all(int flag, t_stats *stats, double disorder);
 int			ft_printp_strderr(void *pt);

@@ -14,16 +14,17 @@
 
 int	ft_count_list(t_numbers *list)
 {
-	int	i;
-	int	rank;
+	int			i;
+	t_numbers	*first;
 
+	if (!list)
+		return (1);
 	i = 0;
-	rank = list->ranking;
-	list = list->ahead;
-	while (list->ranking != rank)
+	first = list;
+	while (list->ahead != first)
 	{
-		list = list->ahead;
 		i++;
+		list = list->ahead;
 	}
 	return (i + 1);
 }
