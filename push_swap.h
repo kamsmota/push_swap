@@ -87,7 +87,6 @@ int			ft_check_bit(int ranking, int bit);
 int			ft_radix_sort(t_pile *a, t_pile *b);
 int			ft_stonum(char *str);
 int			ft_isvalidnum(char *str);
-int			ft_error(void);
 t_pile		*ft_create_pile(t_numbers *min, int k, t_stats *stats);
 t_numbers	*ft_min(t_numbers *a, int min);
 int			ft_chuncks_first(t_pile *pile_a, int *num, t_pile *pile_b);
@@ -110,5 +109,6 @@ int			ft_countdigits_strderr(unsigned long n, unsigned long nbr);
 int			ft_printdouble_strderr(double dis);
 t_numbers	*ft_find_max(t_pile *pile);
 int			ft_push_a(t_pile *a, t_pile *b);
+int			ft_check_argv(int argc, char **argv, int *flag, int *bench, int *start);
 
 #endif
