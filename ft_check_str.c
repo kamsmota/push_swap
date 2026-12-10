@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_check_str.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:52:44 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/10 16:38:09 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/10 23:04:17 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,19 @@ static int	ft_nbr(char *str)
 	while (str[i])
 	{
 		if ((str[i] < '0' || str[i] > '9') && str[i] != ' ')
-			return (1);
+		{
+			if (str[i] != '+' && str[i] != '-')
+				return (1);
+			else if (str[i + 1] < '0' && str[i + 1] > '9')
+				return (1);
+			else if (str[i - 1] && str[i - 1] != ' ')
+				return (1);
+		}
 		i++;
 	}
 	return (0);
 }
+
 static int	ft_pass(char **arr, t_numbers **a)
 {
 	int	i;
@@ -43,7 +51,9 @@ static int	ft_pass(char **arr, t_numbers **a)
 int	ft_str(char *str, t_numbers **a)
 {
 	char	**arr;
+	int		i;
 
+	i = 0;
 	if (!str)
 		return (1);
 	if (ft_nbr(str))
@@ -51,6 +61,14 @@ int	ft_str(char *str, t_numbers **a)
 	arr = ft_split((const char *)str, ' ');
 	if (ft_pass(arr, a))
 		return (1);
+	while (arr[i])
+		i++;
+	while (i > 0)
+	{
+		i--;
+		free(arr[i]);
+	}
+	free (arr);
 	return (0);
 }
 
