@@ -18,9 +18,9 @@ LIBFT     = libft/libft.a
 SRCS   = ft_main.c ft_flag.c ft_create_list.c ft_disorder.c \
          ft_utils.c operations/push.c operations/swap.c \
          operations/rotate.c operations/reverse_rotate.c ft_rank.c \
-		 stats/ft_count_operations.c stats/ft_bench.c sorting/ft_radix_sort.c \
+		 stats/ft_bench.c sorting/ft_radix_sort.c \
 		 sorting/ft_simple_sort.c sorting/ft_utils_sort.c medium/ft_medium.c \
-		 ft_create_pile.c ft_choose_alg.c ft_bench_all.c ft_printstr_strderr.c \
+		 ft_create_pile.c ft_choose_alg.c ft_printstr_strderr.c \
 		 ft_printp_strderr.c ft_conversion_strderr.c ft_choice_strderr.c \
 		 ft_printnbr_strderr.c ft_printf_strderr.c  ft_countdigits_strderr.c \
 		 medium/ft_utils.c ft_printdouble_strderr.c ft_printc_strderr.c
