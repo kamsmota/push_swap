@@ -95,4 +95,9 @@ modificacoes feitas (A part):
 -> alteracao no count list (ft_rank): a contagem depende do nó em si e nao do ranking (ao mudar o ranking, pode ser que a contagem nao reconhecesse o no, ent faz por endereco de memoria)
 -> alteracao no choose_alg (ft_choose_alg): argv envia para as flags de acordo com o numero + oq ja foi feito da disorder linear, e assim caso flag == 0 ou == 4, entra no adaptative
 
-ps.: usar split no ft_isvalidnum pra string de numeros, e corrigir o overflow de stonum
+questoes:
+-> o ft_ranking eh usado nas funcoes e no create pile, decidir em qual.
+
+
+
+ps.: usar split no ft_isvalidnum pra string de numeros, e corrigir o overflow de stonum (int max etc)
