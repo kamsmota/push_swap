@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_rank.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:47:08 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/09 22:33:17 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/09 15:23:47 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static int	ft_count_rank(t_numbers *list, int n)
 	while (n > 0)
 	{
 		n--;
-		list = list->ahead;
+		list = list->behind;
 		if (value > list->value)
 			rank++;
 	}

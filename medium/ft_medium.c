@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_medium.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:57:51 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/09 09:05:26 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/10 11:03:37 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,57 +14,80 @@
 
 int	ft_chuncks_first(t_pile *pile_a, int *num, t_pile *pile_b)
 {
+	int	k;
+
+	k = num[1] - num[0];
 	if (!pile_a || !pile_b)
 		return (1);
-	while (num[0] < num[1])
+	while (k > 0 && pile_a->amount > 0)
 	{
-		less_moves(pile_a, num[0]);
+		less_moves(pile_a, num);
 		ft_pb(pile_a, pile_b);
-		num[0] += 1;
+		k--;
 	}
-	ft_simple_sort_b(pile_b, pile_a);
 	return (0);
 }
 
-int	ft_medium(t_pile *pile_a, t_pile *pile_b)
+int	ft_push_a(t_pile *a, t_pile *b)
 {
-	int	i;
-	int	k;
-	int	num[2];
-	int	check;
+	t_numbers	*max;
+	int			position;
 
-	if (!pile_a)
+		if (!b)
 		return (1);
-	ft_ranking(pile_a->first);
-	i = ft_count_list(pile_a->first);
-	k = ft_square_root(i);
-	num[0] = 0;
-	num[1] = k;
-	while (num[0] < i)
+	while (b->amount > 0)
 	{
-		check = ft_chuncks_first(pile_a, num, pile_b);
+		max = ft_find_max(b);
+		position = ft_find_position(b, max);
+		ft_move_top_b(b, position);
+		ft_pa(b, a);
+	}
+	return (0);
+}
+
+int	ft_medium(t_pile *a, t_pile *b)
+{
+	int	square;
+	int	division[2];
+	int	check;
+	int	k;
+
+	if (!a || !b)
+		return (1);
+	square = ft_square_root(a->amount);
+	division[0] = 0;
+	division[1] = square;
+	k = a->amount;
+	while (division[0] < k)
+	{
+		if (division[1] > k)
+			division[1] = k;
+		check = ft_chuncks_first(a, division, b);
 		if (check)
 			return (1);
-		num[0] = num[1];
-		num[1] += k;
-		if (num[1] > i)
-			num[1] = i;
+		division[0] = division[1];
+		division[1] += square;
 	}
-	while (pile_a->first->ranking != 0)
-		ft_ra(pile_a);
+	check = ft_push_a(a, b);
+	if (check || ft_disorder(a->first) != 0)
+		return (1);
 	return (0);
 }
 
-// int	main(int argc, char **argv)
+// int main(int ac, char **av)
 // {
-// 	t_numbers	*a;
+// 	t_numbers	*list_a = ft_create_list(av + 1);
+// 	double		disorder = ft_disorder (list_a);
 // 	t_stats		*stats = ft_start_stats();
-// 	t_pile		*pile_a;
-	
-// 	if (argc < 2)
-// 		return (1);
-// 	a = ft_create_list(argv + 1);
-// 	pile_a = ft_create_pile(a, ft_count_list(a), stats);
-// 	ft_medium(pile_a);
-// 	return (argc);
+// 	t_pile		*a = ft_create_pile(list_a, ft_count_list(list_a), stats);
+// 	t_pile		*b = ft_create_pile(NULL, 0, stats);
+// 	int	i = ft_medium(a, b);
+
+// 	ft_printf("medium : %d\n", i);
+// 	ft_bench_all (7, stats, disorder);
+// 	free (a);
+// 	free (b);
+// 	ft_free_list (list_a);
+// 	free (stats);
+// 	return (ac);
 // }
