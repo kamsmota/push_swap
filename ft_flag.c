@@ -89,16 +89,4 @@ int	ft_check_argv(int argc, char **argv, int *flag, int *bench, int *start)
 	// se for string, validar com split e validnum e stonum.
 	
 	// se ftflag dar 6, ou eh numero, ou eh string, ou eh flag indevida, ou eh vazio
-
-
-		
-	// verificar se existem argumentos OK
-	// identificar a flag do argumento -> pegar o numero da flag com fft_flag e enviar p choose arg na main OK
-	// identificar --bench OK
-	// impedir flags repetidas OK
-	// impedir duas flags de algoritmos diferentes OK
-	// rejeitar flags desconhecidas OK
-	// determinar onde comecam os numeros 
-	// veerificar se existe pelo menos um numero 
-	// validacao dos numeros tb entraria no ft_create_list, validnum e stonum	
-} */
+}
