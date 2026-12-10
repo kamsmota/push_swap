@@ -1,22 +1,29 @@
 *This project has been created as part of the 42 curriculum by kmota, mafvicen.*
 
-# Push_swap — Estado do projeto
+# Push_swap
 
-**Atualizado: 08/12/2026 | Fase atual: Organização das Flags e Bench**
+![completed](https://img.shields.io/badge/completed-0a4518)
 
-## Description — Objetivo
+## Languages Used
 
-Ordenar números inteiros em ordem crescente na stack A, utilizando uma stack auxiliar B e apenas as 11 operações permitidas. O programa deve minimizar as operações emitidas, implementar quatro estratégias (`simple`, `medium`, `complex` e `adaptive`) e selecionar a estratégia adequada em tempo de execução.
+- `C`
 
-## 1. Estado geral
+## Objective
 
-| Etapa | Estado |
+Create a program that sorts a stack of distinct integers by the ascending order using a second stack and only 11 allowed operations. The program implements the four strategies (`simple`, `medium`, `complex` and `adaptative`) and prints the shortest list of instructions it can find.
+
+## Description
+**Push Swap** is a 42 curriculum project that consists of implementing a program that takes the integers as arguments, sorts stack A using stack B, and writes one instruction per line to the standard output. Errors are reported with ``Error``  on the standard error.
+
+ Operation | Description |
 |---|---|
-| Estruturas, Libft e Makefile | Implementados e compilando sem avisos (`-Wall -Wextra -Werror`) |
-| Testes finais, Norminette e memória | Em andamento (`valgrind` já validado com 0 leaks no fluxo atual) |
-| Checker próprio (bonus) | Pendente; opcional |
+| `sa` / `sb` / `ss` | Swap the first two elements of A / B / both |
+| `pa` / `pb` | Push the top of B onto A / the top of A onto B |
+| `ra` / `rb` / `rr` | Rotate A / B / both|
+| `get_next_line_bonus.c` | Rotate A / B / both down |
 
-## 2. Estrutura atual de trabalho
+
+## 1. Estrutura atual de trabalho
 
 ```text
 push_swap/
@@ -56,7 +63,7 @@ push_swap/
 |── push_swap.h
 |── README.md
 
-## 10. Contribuições da dupla
+## 2. Contribuições da dupla
 
 - **kmota:**
 - **mafvicen:**

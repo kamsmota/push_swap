@@ -11,27 +11,23 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-/*int	main(int argc, char **argv)
-{
-	t_pile	*a;
-	t_pile	*b;
-	t_stats	stats;
-	
-	//a.stats = &stats;
-	//b.stats = &stats;
-}*/
 
 int	main(int argc, char **argv)
 {
 	int			i;
 	t_numbers	*a;
+	t_numbers	*b;
 	int			flag;
 	int			disorder;
 
 	if (argc < 2)
-		return (0);
-	a = NULL;
+		return (ft_error());
+		
 	i = 1;
+
+
+
+
 	flag = ft_flag(argv[i]);
 	if (argc == 2 && flag)
 		return (ft_error());
@@ -49,5 +45,3 @@ int	main(int argc, char **argv)
 	free(a);
 	return (0);
 }
-
-//if flag > 4 then there is bench
