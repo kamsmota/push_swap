@@ -33,7 +33,7 @@ int	ft_push_a(t_pile *a, t_pile *b)
 	t_numbers	*max;
 	int			position;
 
-		if (!b)
+	if (!b)
 		return (1);
 	while (b->amount > 0)
 	{

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_flag.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 16:54:09 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/10 14:26:27 by kmota            ###   ########.fr       */
+/*   Updated: 2026/12/10 15:17:37 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+/*#include "push_swap.h"
 
 int	ft_flag(char *str)
 {
@@ -101,4 +101,4 @@ int	ft_check_argv(int argc, char **argv, int *flag, int *bench, int *start)
 	// determinar onde comecam os numeros 
 	// veerificar se existe pelo menos um numero 
 	// validacao dos numeros tb entraria no ft_create_list, validnum e stonum	
-}
+} */

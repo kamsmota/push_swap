@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_utils.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:37:50 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/10 11:02:31 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/10 14:49:56 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	ft_square_root(int n)
 
 	i = 1;
 	while (i * i < n)
-		i++;	
+		i++;
 	if (i * i == n)
 		return (i);
 	return (i - 1);
