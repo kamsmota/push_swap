@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:52:44 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/10 23:04:17 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/10 23:13:47 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static int	ft_nbr(char *str)
 		{
 			if (str[i] != '+' && str[i] != '-')
 				return (1);
-			else if (str[i + 1] < '0' && str[i + 1] > '9')
+			else if (str[i + 1] == 0 || (str[i + 1] < '0' && str[i + 1] > '9'))
 				return (1);
 			else if (str[i - 1] && str[i - 1] != ' ')
 				return (1);
