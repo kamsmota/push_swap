@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_create_pile.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 19:23:31 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/08 15:28:04 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:01:46 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,8 @@ t_pile	*ft_create_pile(t_numbers *min, int k, t_stats *stats)
 	ap = malloc(sizeof(t_pile));
 	if (!ap)
 		return (NULL);
+	if (min)
+		ft_ranking(min);
 	ap->amount = k;
 	ap->first = min;
 	ap->stats = stats;

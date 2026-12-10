@@ -81,7 +81,7 @@ t_numbers	*ft_find_min(t_pile *pile);
 int			ft_find_position(t_pile *pile, t_numbers *node);
 void		ft_move_top(t_pile *pile, int position);
 int			ft_simple_sort(t_pile *a, t_pile *b);
-int			ft_simple_sort_b(t_pile *b, t_pile *a);
+int			ft_simple_sort_b(t_pile *b, int *num);
 int			ft_max_bits(int size);
 int			ft_check_bit(int ranking, int bit);
 int			ft_radix_sort(t_pile *a, t_pile *b);
@@ -94,7 +94,7 @@ int			ft_chuncks_first(t_pile *pile_a, int *num, t_pile *pile_b);
 int			ft_square_root(int n);
 t_stats		*ft_start_stats(void);
 int			ft_medium(t_pile *pile_a, t_pile *pile_b);
-void		less_moves(t_pile *pile_a, int num);
+void		less_moves(t_pile *pile_a, int *num);
 int			ft_flag(char *str);
 int			ft_choose_alg(t_pile *pile_a, t_stats *stats);
 void		ft_move_top_b(t_pile *pile, int position);
@@ -108,5 +108,7 @@ int			ft_printf_strderr(const char *str, ...);
 int			ft_printstr_strderr(char *str);
 int			ft_countdigits_strderr(unsigned long n, unsigned long nbr);
 int			ft_printdouble_strderr(double dis);
+t_numbers	*ft_find_max(t_pile *pile);
+int			ft_push_a(t_pile *a, t_pile *b);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 15:52:36 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/09 08:21:47 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/10 11:19:03 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,4 +95,25 @@ void	ft_move_top_b(t_pile *pile, int position)
 			position++;
 		}
 	}
+}
+
+t_numbers	*ft_find_max(t_pile *pile)
+{
+	t_numbers	*node;
+	t_numbers	*max;
+	int			i;
+
+	if (!pile || !pile->first || pile->amount == 0)
+		return (NULL);
+	node = pile->first;
+	max = pile->first;
+	i = 0;
+	while (i < pile->amount)
+	{
+		if (node->ranking > max->ranking)
+			max = node;
+		node = node->behind;
+		i++;
+	}
+	return (max);
 }
