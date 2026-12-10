@@ -6,12 +6,16 @@
 /*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 15:03:42 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/10 15:24:36 by kmota            ###   ########.fr       */
+/*   Updated: 2026/12/10 17:30:53 by kmota            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CHECKER_H
 # define CHECKER_H
+
+#ifndef BUFFER_SIZE
+# define BUFFER_SIZE 1
+# endif
 
 # include <unistd.h>
 # include <stdlib.h>
