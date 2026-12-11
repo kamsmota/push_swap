@@ -31,15 +31,13 @@ int	ft_check_argv(char **argv, int *flag, int *start)
 {
 	int	add;
 
-	*flag = ft_flag(*argv);
+	*flag = ft_flag(argv[0]);
 	if (*flag == 0)
 		return (0);
 	*start += 1;
-	argv++;
-	add = ft_flag(*argv);
+	add = ft_flag(argv[1]);
 	if (*flag == 5)
 	{
-		add = ft_flag(*argv);
 		if (add == 5)
 			return (1);
 		*flag += add;

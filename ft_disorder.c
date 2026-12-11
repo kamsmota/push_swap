@@ -17,15 +17,15 @@ double	ft_disorder(t_numbers *a)
 	int			count;
 	int			disorder;
 	t_numbers	*b;
+	int			rank;
 
 	count = 0;
 	disorder = 0;
-	while (a->ranking != 0)
-		a = a->ahead;
-	while (a->behind->ranking != 0)
+	rank = a->ranking;
+	while (a->behind->ranking != rank)
 	{
 		b = a->behind;
-		while (b->ranking > 0)
+		while (b->ranking != rank)
 		{
 			if (a->value > b->value)
 				disorder++;
