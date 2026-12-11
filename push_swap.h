@@ -50,7 +50,7 @@ typedef struct s_pile
 	t_stats		*stats;
 }	t_pile;
 
-void		ft_listjoin(t_numbers **a, int value);
+int			ft_listjoin(t_numbers **a, int value);
 int			ft_check_duplicate(t_numbers *a);
 double		ft_disorder(t_numbers *a);
 int			ft_error(void);
@@ -97,7 +97,8 @@ void		ft_move_top_b(t_pile *pile, int position);
 int			ft_bench_all(int flag, t_stats *stats, double disorder);
 int			ft_printp_strderr(void *pt);
 int			ft_choice_strderr(char c, va_list *ap);
-int			ft_conversion_strderr(unsigned long nbr, unsigned long i, const char *str);
+int			ft_conversion_strderr(unsigned long nbr,
+				unsigned long i, const char *str);
 int			ft_printc_strderr(char c);
 int			ft_printnbr_strderr(long i);
 int			ft_printf_strderr(const char *str, ...);

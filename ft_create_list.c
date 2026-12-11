@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_create_list.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 17:45:07 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/10 23:14:46 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/11 11:26:01 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,20 +26,20 @@ t_numbers	*ft_start_list(int value)
 	return (new);
 }
 
-void	ft_listjoin(t_numbers **a, int value)
+int	ft_listjoin(t_numbers **a, int value)
 {
 	t_numbers	*new;
 	t_numbers	*last;
 
 	new = ft_start_list(value);
 	if (!new)
-		return ;
+		return (1);
 	if (!*a)
 	{
 		new->ahead = new;
 		new->behind = new;
 		*a = new;
-		return ;
+		return (0);
 	}
 	last = (*a)->ahead;
 	new->ranking = last->ranking + 1;
@@ -47,6 +47,7 @@ void	ft_listjoin(t_numbers **a, int value)
 	new->behind = *a;
 	last->behind = new;
 	(*a)->ahead = new;
+	return (0);
 }
 
 void	ft_free_list(t_numbers *a)

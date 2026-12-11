@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_radix_sort.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:37:42 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/10 14:30:55 by kmota            ###   ########.fr       */
+/*   Updated: 2026/12/11 11:18:55 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,34 +35,35 @@ int	ft_check_bit(int ranking, int bit)
 	return (result);
 }
 
-int	ft_radix_sort(t_pile *a, t_pile *b)
+static void	ft_sort_bits(t_pile *a, t_pile *b, int bit, int size)
 {
-	int	size;
-	int	bits;
-	int	result;
-	int	i;
 	int	j;
 
-	if (!a || !b || a->amount < 2 || ft_disorder(a->first) == 0)
+	j = 0;
+	while (j < size)
+	{
+		if (ft_check_bit(a->first->ranking, bit) == 0)
+			ft_pb(a, b);
+		else
+			ft_ra(a);
+		j++;
+	}
+	while (b->amount > 0)
+		ft_pa(b, a);
+}
+
+int	ft_radix_sort(t_pile *a, t_pile *b)
+{
+	int	bits;
+	int	i;
+
+	if (!a || !b)
 		return (1);
-	size = a->amount;
-	bits = ft_max_bits(size);
+	if (a->amount < 2 || ft_disorder(a->first) == 0)
+		return (0);
+	bits = ft_max_bits(a->amount);
 	i = 0;
 	while (i < bits)
-	{
-		j = 0;
-		while (j < size)
-		{
-			result = ft_check_bit(a->first->ranking, i);
-			if (result == 0)
-				ft_pb(a, b);
-			else if (result == 1)
-				ft_ra(a);
-			j++;
-		}
-		while (b->amount > 0)
-			ft_pa(b, a);
-		i++;
-	}
+		ft_sort_bits(a, b, i++, a->amount);
 	return (0);
 }

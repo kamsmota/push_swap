@@ -12,24 +12,42 @@
 
 #include "push_swap.h"
 
-static int	ft_nbr(char *str)
+static int	ft_get_sign(char *str, int *i)
 {
-	int	i;
+	int	sign;
+
+	sign = 1;
+	if (str[*i] == '-' || str[*i] == '+')
+	{
+		if (str[*i] == '-')
+			sign = -1;
+		(*i)++;
+	}
+	return (sign);
+}
+
+static int	ft_parse_int(char *str, int *result)
+{
+	long	n;
+	long	limit;
+	int		sign;
+	int		i;
 
 	i = 0;
+	n = 0;
+	sign = ft_get_sign(str, &i);
+	if (!str[i])
+		return (1);
+	limit = (long)INT_MAX + (sign == -1);
 	while (str[i])
 	{
-		if ((str[i] < '0' || str[i] > '9') && str[i] != ' ')
-		{
-			if (str[i] != '+' && str[i] != '-')
-				return (1);
-			else if (str[i + 1] == 0 || (str[i + 1] < '0' && str[i + 1] > '9'))
-				return (1);
-			else if (str[i - 1] && str[i - 1] != ' ')
-				return (1);
-		}
-		i++;
+		if (str[i] < '0' || str[i] > '9')
+			return (1);
+		if (n > (limit - (str[i] - '0')) / 10)
+			return (1);
+		n = n * 10 + str[i++] - '0';
 	}
+	*result = (int)(n * sign);
 	return (0);
 }
 
@@ -52,48 +70,34 @@ static int	ft_pass(char **arr, t_numbers **a)
 	return (0);
 }
 
+static void	ft_free_arr(char **arr)
+{
+	int	i;
+
+	i = 0;
+	if (!arr)
+		return ;
+	while (arr[i])
+		free(arr[i++]);
+	free(arr);
+}
+
 int	ft_str(char *str, t_numbers **a)
 {
 	char	**arr;
-	int		i;
+	int		error;
 
-	i = 0;
 	if (!str)
 		return (1);
-	if (ft_nbr(str))
+	arr = ft_split(str, ' ');
+	if (!arr)
 		return (1);
-	arr = ft_split((const char *)str, ' ');
-	if (ft_pass(arr, a))
-		return (1);
-	while (arr[i])
-		i++;
-	while (i > 0)
-	{
-		i--;
-		free(arr[i]);
-	}
-	free (arr);
-	return (0);
+	error = ft_pass(arr, a);
+	ft_free_arr(arr);
+	return (error);
 }
 
 // int	main()
 // {
 // 	t_numbers	*a;
 // 	int			i;
-
-// 	a = NULL;
-// 	ft_str ("89 5 89 45", &a);
-// 	i = a->value;
-// 	a = a->behind;
-// 	ft_printf("amount = %d\n", ft_count_list(a));
-// 	ft_printf("number:%d ranking:%d\n", a->value, a->ranking);
-// 	a = a->ahead;
-// 	ft_printf("number:%d ranking:%d\n", a->value, a->ranking);
-// 	a = a->ahead;
-// 	ft_printf("number:%d ranking:%d\n", a->value, a->ranking);
-// 	a = a->ahead;
-// 	ft_printf("number:%d ranking:%d\n", a->value, a->ranking);
-// 	a = a->ahead;
-// 	free(a);
-// 	return (0);
-// }

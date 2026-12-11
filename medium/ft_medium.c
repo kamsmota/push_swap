@@ -49,11 +49,12 @@ int	ft_medium(t_pile *a, t_pile *b)
 {
 	int	square;
 	int	division[2];
-	int	check;
 	int	k;
 
 	if (!a || !b)
 		return (1);
+	if (a->amount < 2 || ft_disorder(a->first) == 0)
+		return (0);
 	square = ft_square_root(a->amount);
 	division[0] = 0;
 	division[1] = square;
@@ -62,14 +63,12 @@ int	ft_medium(t_pile *a, t_pile *b)
 	{
 		if (division[1] > k)
 			division[1] = k;
-		check = ft_chuncks_first(a, division, b);
-		if (check)
+		if (ft_chuncks_first(a, division, b))
 			return (1);
 		division[0] = division[1];
 		division[1] += square;
 	}
-	check = ft_push_a(a, b);
-	if (check || ft_disorder(a->first) != 0)
+	if (ft_push_a(a, b) || ft_disorder(a->first) != 0)
 		return (1);
 	return (0);
 }
