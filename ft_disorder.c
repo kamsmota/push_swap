@@ -12,8 +12,10 @@
 
 #include "push_swap.h"
 
-static int	ft_count_pairs(t_numbers *a, int size)
+double	ft_disorder(t_numbers *a)
 {
+	int			count;
+	int			disorder;
 	t_numbers	*b;
 	int			rank;
 
@@ -26,30 +28,15 @@ static int	ft_count_pairs(t_numbers *a, int size)
 		while (b->ranking != rank)
 		{
 			if (a->value > b->value)
-				count++;
+				disorder++;
+			count++;
 			b = b->behind;
-			j++;
 		}
 		a = a->behind;
-		i++;
 	}
-	return (count);
-}
-
-double	ft_disorder(t_numbers *a)
-{
-	int	size;
-	int	pairs;
-	int	total;
-
-	if (!a)
+	if (count == 0)
 		return (0);
-	size = ft_count_list(a);
-	if (size < 2)
-		return (0);
-	pairs = ft_count_pairs(a, size);
-	total = size * (size - 1) / 2;
-	return ((double)pairs / total);
+	return ((double)disorder / (double)count);
 }
 
 //int			count;
