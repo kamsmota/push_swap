@@ -24,6 +24,8 @@ int	main(int argc, char **argv)
 	start = 1;
 	if (ft_check_argv(argv + 1, &flag, &start))
 		return (ft_error());
+	if (argc <= start)
+		return (ft_error());
 	list = ft_create_list(argv + start);
 	if (!list)
 		return (ft_error());
