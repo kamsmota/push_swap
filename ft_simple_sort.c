@@ -12,29 +12,6 @@
 
 #include "push_swap.h"
 
-static void	ft_sort_three(t_pile *a)
-{
-	int	x;
-	int	y;
-	int	z;
-
-	if (!a || a->amount != 3)
-		return ;
-	x = a->first->value;
-	y = a->first->behind->value;
-	z = a->first->behind->behind->value;
-	if (x > y && y > z)
-		return (ft_sa(a), ft_rra(a));
-	else if (x > y && x > z)
-		ft_ra(a);
-	else if (x > y)
-		ft_sa(a);
-	else if (y > z && x > z)
-		ft_rra(a);
-	else if (y > z)
-		return (ft_sa(a), ft_ra(a));
-}
-
 int	ft_simple_sort(t_pile *a, t_pile *b)
 {
 	t_numbers	*min;
