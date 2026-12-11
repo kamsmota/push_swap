@@ -45,9 +45,9 @@ PUSH_SRCS = ft_main.c $(COMMON_SRCS) \
             ft_printdouble_strderr.c ft_printc_strderr.c \
             ft_bench_all.c
 
-BONUS_SRCS = checker_src/ft_checker.c \
-             checker_src/checker_read.c \
-             checker_src/checker_apply.c \
+BONUS_SRCS = ft_checker.c \
+             checker_read.c \
+             checker_apply.c \
              $(COMMON_SRCS) \
 			 ft_utils_sort.c \
              ft_bench.c
