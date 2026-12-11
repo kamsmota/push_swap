@@ -155,39 +155,44 @@ push_swap/
 │   ├── *.c
 │   ├── libft.h
 │   └── Makefile
-├── medium/
-│   ├── ft_medium.c
-│   └── ft_utils.c
-├── operations/
-│   ├── push.c
-│   ├── reverse_rotate.c
-│   ├── rotate.c
-│   └── swap.c
-├── sorting/
-│   ├── ft_radix_sort.c
-│   ├── ft_simple_sort.c
-│   └── ft_utils_sort.c
-├── stats/
-│   ├── ft_bench.c
-│   └── ft_count_operations.c
-├── ft_bench_all.c
+├── checker_src/
+│   ├── checker_apply.c
+|	|── checker_read.c
+|	|── checker.h
+|	|── ft_checker.c
+├── ft_bench.c
+|── ft_bench_all.c
 ├── ft_check_argv.c
 ├── ft_check_str.c
 ├── ft_choice_strderr.c
+|── ft_choose_alg.c
 ├── ft_conversion_strderr.c
 ├── ft_countdigits_strderr.c
 ├── ft_create_list.c
 ├── ft_create_pile.c
 ├── ft_disorder.c
+|── ft_few_nbr.c
 ├── ft_main.c
+|── ft_medium.c
 ├── ft_printc_strderr.c
 ├── ft_printdouble_strderr.c
 ├── ft_printf_strderr.c
 ├── ft_printnbr_strderr.c
 ├── ft_printp_strderr.c
 ├── ft_printstr_strderr.c
+├── ft_radix_sort.c
 ├── ft_rank.c
-└── ft_utils.c
+├── ft_simple_sort.c
+|── ft_utils_medium.c
+└── ft_utils_sort.c
+|── ft_utils.c
+|── Makefile
+|── push_swap.h
+|── push.c
+|── reverse_rotate.c
+|── rotate.c
+|── swap.c
+└── README.md
 ```
 
 ## Contributions
