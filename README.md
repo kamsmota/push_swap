@@ -1,3 +1,4 @@
+
 *This project has been created as part of the 42 curriculum by kmota and mafvicen.*
 
 ![Completed](https://img.shields.io/badge/status-completed-0a4518)
@@ -9,6 +10,8 @@
 The challenge is to sort the input using only the 11 permitted operations while keeping the number of instructions as low as possible.
 
 Invalid input is reported as `Error` on standard error. Sorting instructions are written to standard output.
+
+The project also includes the **Checker bonus**, which validates whether a sequence of operations correctly sorts the given input.
 
 ## Allowed Operations
 
@@ -31,6 +34,8 @@ Invalid input is reported as `Error` on standard error. Sorting instructions are
 - Disorder measurement to characterize the input.
 - Operation counting, including counts by operation type.
 - Optional benchmark output through `--bench`.
+- **Checker bonus:** reads and executes stack operations from standard input to verify sorting results.
+- Validation of the final stack state.
 
 ## Compilation
 
@@ -44,6 +49,18 @@ This creates:
 
 ```bash
 ./push_swap
+```
+
+Build the bonus checker:
+
+```bash
+make bonus
+```
+
+This creates:
+
+```bash
+./checker
 ```
 
 Clean object files:
@@ -91,6 +108,93 @@ Use `--bench` to request benchmark information alongside the sorting run:
 The benchmark information is written to **standard error**, keeping the operation sequence on **standard output**. This makes it possible to redirect or pipe the instructions to a checker without mixing them with the benchmark report.
 
 The benchmark reports the input disorder, the selected strategy and its complexity classification, the total operation count and the counts for individual operations.
+
+---
+
+## Checker — Bonus
+
+The **Checker** is the bonus part of the project. Its purpose is to verify whether a sequence of instructions correctly sorts the input.
+
+Unlike `push_swap`, which generates the sorting instructions, the checker reads instructions from **standard input**, applies them to the stacks and checks the final state.
+
+### How it works
+
+1. Receives the initial integers as command-line arguments.
+2. Reads the operations provided through standard input.
+3. Executes each operation on stacks A and B.
+4. Checks the final state of both stacks.
+5. Displays the result.
+
+The checker produces one of the following results:
+
+| Output | Meaning |
+|---|---|
+| `OK` | Stack A is sorted in ascending order and stack B is empty. |
+| `KO` | The operations were valid, but the final stack state is not correctly sorted. |
+| `Error` | Invalid arguments or an invalid instruction were provided. |
+
+### How to use the Checker
+
+First, compile the bonus executable:
+
+```bash
+make bonus
+```
+
+Then, provide the same input to both programs using a pipe:
+
+```bash
+./push_swap 4 2 7 1 3 | ./checker 4 2 7 1 3
+```
+
+If the generated operations correctly sort the stack, the checker prints:
+
+```text
+OK
+```
+
+### Manual testing
+
+You can also provide operations manually:
+
+```bash
+./checker 3 2 1
+```
+
+Enter the operations:
+
+```text
+sa
+ra
+```
+
+Finish the input with `Ctrl+D` (EOF).
+
+The checker will execute the instructions and evaluate the final stack state.
+
+### Testing with random inputs
+
+The checker can be combined with `push_swap` to test different input sequences:
+
+```bash
+ARG="4 67 3 87 23"
+./push_swap $ARG | ./checker $ARG
+```
+
+You can also count the number of generated instructions:
+
+```bash
+ARG="4 67 3 87 23"
+./push_swap $ARG | tee operations.txt | wc -l
+```
+
+And validate the result separately:
+
+```bash
+./push_swap $ARG | ./checker $ARG
+```
+
+This makes it easier to test sorting correctness and monitor algorithm performance.
 
 ---
 
@@ -157,23 +261,23 @@ push_swap/
 │   └── Makefile
 ├── checker_src/
 │   ├── checker_apply.c
-|	|── checker_read.c
-|	|── checker.h
-|	|── ft_checker.c
+│   ├── checker_read.c
+│   ├── checker.h
+│   └── ft_checker.c
 ├── ft_bench.c
-|── ft_bench_all.c
+├── ft_bench_all.c
 ├── ft_check_argv.c
 ├── ft_check_str.c
 ├── ft_choice_strderr.c
-|── ft_choose_alg.c
+├── ft_choose_alg.c
 ├── ft_conversion_strderr.c
 ├── ft_countdigits_strderr.c
 ├── ft_create_list.c
 ├── ft_create_pile.c
 ├── ft_disorder.c
-|── ft_few_nbr.c
+├── ft_few_nbr.c
 ├── ft_main.c
-|── ft_medium.c
+├── ft_medium.c
 ├── ft_printc_strderr.c
 ├── ft_printdouble_strderr.c
 ├── ft_printf_strderr.c
@@ -183,15 +287,13 @@ push_swap/
 ├── ft_radix_sort.c
 ├── ft_rank.c
 ├── ft_simple_sort.c
-|── ft_utils_medium.c
-└── ft_utils_sort.c
-|── ft_utils.c
-|── Makefile
-|── push_swap.h
-|── push.c
-|── reverse_rotate.c
-|── rotate.c
-|── swap.c
+├── ft_utils_medium.c
+├── ft_utils_sort.c
+├── ft_utils.c
+├── push.c
+├── reverse_rotate.c
+├── rotate.c
+├── swap.c
 └── README.md
 ```
 
@@ -218,6 +320,15 @@ The work was divided by areas of responsibility, with both contributors particip
 - Value ranking/indexing for sorting.
 - Complex sorting strategy based on radix sorting.
 - Testing and performance-measurement tooling.
+
+### Bonus — Checker
+
+- Implementation of the checker executable.
+- Reading instructions from standard input.
+- Execution of stack operations.
+- Validation of the final stack state.
+- Detection of invalid instructions and incorrect sorting results.
+- Integration with the mandatory `push_swap` executable for testing.
 
 ### Collaborative work
 
