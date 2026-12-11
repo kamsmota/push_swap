@@ -1,4 +1,3 @@
-
 *This project has been created as part of the 42 curriculum by kmota and mafvicen.*
 
 ![Completed](https://img.shields.io/badge/status-completed-0a4518)
@@ -37,7 +36,7 @@ The project also includes the **Checker bonus**, which validates whether a seque
 - **Checker bonus:** reads and executes stack operations from standard input to verify sorting results.
 - Validation of the final stack state.
 
-## Compilation
+## Instructions
 
 Build the mandatory executable:
 
