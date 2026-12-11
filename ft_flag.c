@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   ft_flag.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
+/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 16:54:09 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/10 15:17:37 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/11 00:05:19 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-/*#include "push_swap.h"
-
+#include "push_swap.h"
+/*
 int	ft_flag(char *str)
 {
 	if (ft_strcmp(str, "--simple") == 0)
@@ -89,4 +89,4 @@ int	ft_check_argv(int argc, char **argv, int *flag, int *bench, int *start)
 	// se for string, validar com split e validnum e stonum.
 	
 	// se ftflag dar 6, ou eh numero, ou eh string, ou eh flag indevida, ou eh vazio
-}
+}*/
