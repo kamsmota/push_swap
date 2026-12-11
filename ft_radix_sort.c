@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_radix_sort.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:37:42 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/10 14:30:55 by kmota            ###   ########.fr       */
+/*   Updated: 2026/12/11 16:53:10 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 int	ft_max_bits(int size)
 {

@@ -6,7 +6,7 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:52:44 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/11 12:10:39 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/11 16:41:31 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static int	ft_nbr(char *str)
 
 static int	ft_pass(char **arr, t_numbers **a)
 {
-	int	i;
+	int		i;
 	long	num;
 
 	i = 0;

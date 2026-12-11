@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   push.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:36:44 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/03 17:46:47 by kmota            ###   ########.fr       */
+/*   Updated: 2026/12/11 16:53:34 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 static	void	ft_helper(t_pile *dest, t_numbers *temp)
 {

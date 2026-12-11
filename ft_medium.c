@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 int	ft_chuncks_first(t_pile *pile_a, int *num, t_pile *pile_b)
 {

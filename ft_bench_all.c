@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_bench_all.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/11 16:42:05 by mafvicen          #+#    #+#             */
+/*   Updated: 2026/12/11 16:42:05 by mafvicen         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 char	*change_disorder(double disorder)
@@ -17,7 +29,8 @@ int	ft_bench_all(int flag, t_stats *stats, double disorder)
 	ft_printf_strderr("disorder : %f\n", disorder);
 	flag -= 5;
 	if (flag == 0 || flag == 4)
-		ft_printf_strderr("strategy: Adaptive / %s\n", change_disorder(disorder));
+		ft_printf_strderr("strategy: Adaptive / %s\n",
+			change_disorder(disorder));
 	else if (flag == 3)
 		ft_printf_strderr("strategy: Complex / n log n\n");
 	else if (flag == 2)
