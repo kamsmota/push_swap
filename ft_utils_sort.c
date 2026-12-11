@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_utils_sort.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 15:52:36 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/10 11:19:03 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/11 17:15:56 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 // simple sort utils
 t_numbers	*ft_find_min(t_pile *pile)

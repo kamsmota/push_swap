@@ -37,3 +37,6 @@ int	main(int argc, char **argv)
 	ft_free_list(list);
 	return (0);
 }
+
+/*ARG=$(seq -1000 1000 | shuf -n 100 | tr "\n" " ")
+; ./push_swap $ARG | ./checker_linux $ARG*/

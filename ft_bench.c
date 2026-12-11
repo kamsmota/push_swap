@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_bench.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:38:02 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/11 01:38:28 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/11 17:17:22 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "push_swap.h"
 
 void	ft_count_operations(t_stats *stats, char *operation)
 {

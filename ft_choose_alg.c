@@ -62,7 +62,7 @@ int	ft_with_disorder(t_pile *pile_a, double disorder)
 
 int	ft_choose_alg(t_numbers *a, int flag, double disorder)
 {
-	int	i;
+	int		i;
 	t_pile	*pile_a;
 	t_stats	*stats;
 
