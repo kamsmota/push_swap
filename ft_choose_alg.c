@@ -47,7 +47,9 @@ int	ft_with_disorder(t_pile *pile_a, double disorder)
 		free(pile_a);
 		return (1);
 	}
-	if (disorder < 0.2)
+	if (pile_a->amount < 6)
+		i = ft_few_nbr(pile_a, pile_b);
+	else if (disorder < 0.2)
 		i = ft_simple_sort(pile_a, pile_b);
 	else if (disorder < 0.5)
 		i = ft_medium(pile_a, pile_b);
