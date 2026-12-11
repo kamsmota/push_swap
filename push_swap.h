@@ -84,8 +84,6 @@ int			ft_simple_sort(t_pile *a, t_pile *b);
 int			ft_max_bits(int size);
 //int			ft_check_bit(int ranking, int bit);
 int			ft_radix_sort(t_pile *a, t_pile *b);
-int			ft_stonum(char *str);
-int			ft_isvalidnum(char *str);
 t_pile		*ft_create_pile(t_numbers *min, int k, t_stats *stats);
 t_numbers	*ft_min(t_numbers *a, int min);
 int			ft_chuncks_first(t_pile *pile_a, int *num, t_pile *pile_b);
@@ -94,7 +92,7 @@ t_stats		*ft_start_stats(void);
 int			ft_medium(t_pile *pile_a, t_pile *pile_b);
 void		less_moves(t_pile *pile_a, int *num);
 int			ft_flag(char *str);
-int			ft_choose_alg(t_pile *pile_a, t_pile *pile_b, int flag, double disorder);
+int			ft_choose_alg(t_numbers *a, int flag, double disorder);
 void		ft_move_top_b(t_pile *pile, int position);
 int			ft_bench_all(int flag, t_stats *stats, double disorder);
 int			ft_printp_strderr(void *pt);
@@ -108,7 +106,8 @@ int			ft_countdigits_strderr(unsigned long n, unsigned long nbr);
 int			ft_printdouble_strderr(double dis);
 t_numbers	*ft_find_max(t_pile *pile);
 int			ft_push_a(t_pile *a, t_pile *b);
-int			ft_check_argv(int argc, char **argv, int *flag, int *bench, int *start);
 int			ft_str(char *str, t_numbers **a);
+int			ft_with_disorder(t_pile *pile_a, double disorder);
+int			ft_check_argv(char **argv, int *flag, int *start);
 
 #endif

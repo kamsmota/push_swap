@@ -6,7 +6,7 @@
 /*   By: marvin <marvin@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 19:23:31 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/10 12:01:46 by marvin           ###   ########.fr       */
+/*   Updated: 2026/12/11 01:36:06 by marvin           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,28 +32,6 @@ t_stats	*ft_start_stats(void)
 	stats->rrb = 0;
 	stats->rrr = 0;
 	return (stats);
-}
-
-t_numbers	*ft_min(t_numbers *a, int min)
-{
-	int	rank;
-
-	if (!a)
-		return (NULL);
-	ft_ranking(a);
-	rank = a->ranking;
-	if (a->ranking == min)
-		return (a);
-	a = a->behind;
-	while (a->ranking != min && a->ranking != rank)
-	{
-		if (a->ranking < min)
-			min = a->ranking;
-		a = a->behind;
-	}
-	if (a->ranking != min)
-		return (NULL);
-	return (a);
 }
 
 t_pile	*ft_create_pile(t_numbers *min, int k, t_stats *stats)

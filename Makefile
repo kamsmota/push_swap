@@ -15,7 +15,7 @@ CC        = cc
 CFLAGS    = -Wall -Wextra -Werror -g -I. -Ilibft
 LIBFT     = libft/libft.a
 
-SRCS   = ft_main.c ft_flag.c ft_create_list.c ft_disorder.c \
+SRCS   = ft_main.c ft_create_list.c ft_disorder.c \
          ft_utils.c operations/push.c operations/swap.c \
          operations/rotate.c operations/reverse_rotate.c ft_rank.c \
 		 stats/ft_bench.c sorting/ft_radix_sort.c \
@@ -24,7 +24,7 @@ SRCS   = ft_main.c ft_flag.c ft_create_list.c ft_disorder.c \
 		 ft_printp_strderr.c ft_conversion_strderr.c ft_choice_strderr.c \
 		 ft_printnbr_strderr.c ft_printf_strderr.c  ft_countdigits_strderr.c \
 		 medium/ft_utils.c ft_printdouble_strderr.c ft_printc_strderr.c ft_check_str.c \
-		 
+		 ft_check_argv.c ft_bench_all.c
 
 OBJS   = $(SRCS:.c=.o)
 
