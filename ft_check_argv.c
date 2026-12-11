@@ -35,6 +35,8 @@ int	ft_check_argv(char **argv, int *flag, int *start)
 	if (*flag == 0)
 		return (0);
 	*start += 1;
+	if (!argv[1])
+		return (1);
 	add = ft_flag(argv[1]);
 	if (*flag == 5)
 	{
