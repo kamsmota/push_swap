@@ -109,11 +109,7 @@ t_numbers	*ft_find_max(t_pile *pile);
 int			ft_push_a(t_pile *a, t_pile *b);
 int			ft_str(char *str, t_numbers **a);
 int			ft_with_disorder(t_pile *pile_a, double disorder);
-<<<<<<< HEAD
-int			ft_check_argv(int argc, char **argv, int *flag, int *start);
-=======
 int			ft_check_argv(char **argv, int *flag, int *start);
 int			ft_few_nbr(t_pile *a, t_pile *b);
->>>>>>> b70aaa7462a3d8ab5f71b56cfeac4069b285ad7e
 
 #endif

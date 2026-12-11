@@ -14,8 +14,6 @@
 
 int	ft_flag(char *str)
 {
-	if (!str)
-		return (0);
 	if (ft_strcmp(str, "--simple") == 0)
 		return (1);
 	else if (ft_strcmp(str, "--medium") == 0)
@@ -29,43 +27,31 @@ int	ft_flag(char *str)
 	return (0);
 }
 
-static int	ft_set_flag(int next, int *flag, int *bench)
+int	ft_check_argv(char **argv, int *flag, int *start)
 {
-	if (next == 5)
+	int	add;
+
+	*flag = ft_flag(argv[0]);
+	if (*flag == 0)
+		return (0);
+	*start += 1;
+	if (!argv[1])
+		return (1);
+	add = ft_flag(argv[1]);
+	if (*flag == 5)
 	{
-		if (*bench)
+		if (add == 5)
 			return (1);
-		*bench = 1;
+		*flag += add;
 	}
 	else
 	{
-		if (*flag)
+		if (add == 5)
+			*flag += 5;
+		else if (add > 0)
 			return (1);
-		*flag = next;
 	}
-	return (0);
-}
-
-int	ft_check_argv(int argc, char **argv, int *flag, int *start)
-{
-	int	bench;
-	int	next;
-
-	*flag = 0;
-	*start = 0;
-	bench = 0;
-	while (*start < argc)
-	{
-		next = ft_flag(argv[*start]);
-		if (!next)
-			break ;
-		if (ft_set_flag(next, flag, &bench))
-			return (1);
-		(*start)++;
-	}
-	if (*start == argc)
-		return (1);
-	if (bench)
-		*flag += 5;
+	if (add != 0)
+		*start += 1;
 	return (0);
 }

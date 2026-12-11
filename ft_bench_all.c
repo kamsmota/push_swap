@@ -1,28 +1,4 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_bench_all.c                                     :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/11 11:12:14 by kams              #+#    #+#             */
-/*   Updated: 2026/12/11 11:12:14 by kams             ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "push_swap.h"
-
-static void	ft_print_percent(double disorder)
-{
-	int	value;
-
-	value = (int)(disorder * 10000 + 0.5);
-	ft_printnbr_strderr(value / 100);
-	ft_printc_strderr('.');
-	ft_printc_strderr('0' + (value / 10) % 10);
-	ft_printc_strderr('0' + value % 10);
-	ft_printc_strderr('%');
-}
 
 char	*change_disorder(double disorder)
 {

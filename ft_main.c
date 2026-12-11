@@ -21,21 +21,17 @@ int	main(int argc, char **argv)
 	if (argc == 1)
 		return (0);
 	flag = 0;
-	start = 0;
-	if (ft_check_argv(argc - 1, argv + 1, &flag, &start))
+	start = 1;
+	if (ft_check_argv(argv + 1, &flag, &start))
 		return (ft_error());
-<<<<<<< HEAD
-	list = ft_create_list(argv + 1 + start);
-=======
 	if (argc <= start)
 		return (ft_error());
 	list = ft_create_list(argv + start);
->>>>>>> b70aaa7462a3d8ab5f71b56cfeac4069b285ad7e
 	if (!list)
 		return (ft_error());
 	if (ft_choose_alg(list, flag, ft_disorder(list)))
 	{
-		ft_free_list(list);
+		ft_free_list (list);
 		return (ft_error());
 	}
 	ft_free_list(list);

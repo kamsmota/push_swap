@@ -30,11 +30,8 @@ static int	ft_with_flag(t_pile *pile_a, int flag, double disorder)
 	else if (flag == 3 || flag == 8)
 		i = ft_radix_sort(pile_a, pile_b);
 	else
-	{
-		free(pile_b);
 		return (ft_with_disorder(pile_a, disorder));
-	}
-	free(pile_a);
+	free (pile_a);
 	free(pile_b);
 	return (i);
 }
@@ -44,38 +41,28 @@ int	ft_with_disorder(t_pile *pile_a, double disorder)
 	t_pile	*pile_b;
 	int		i;
 
-	(void)disorder;
-	if (!pile_a)
-		return (1);
 	pile_b = ft_create_pile(NULL, 0, pile_a->stats);
 	if (!pile_b)
 	{
 		free(pile_a);
 		return (1);
 	}
-	if (pile_a->amount <= 6)
+	if (pile_a->amount < 6)
+		i = ft_few_nbr(pile_a, pile_b);
+	else if (disorder < 0.2)
 		i = ft_simple_sort(pile_a, pile_b);
-	else if (pile_a->amount <= 100)
+	else if (disorder < 0.5)
 		i = ft_medium(pile_a, pile_b);
 	else
 		i = ft_radix_sort(pile_a, pile_b);
-	free(pile_a);
+	free (pile_a);
 	free(pile_b);
 	return (i);
 }
 
-static void	ft_run_bench(int flag, t_numbers *a, t_stats *stats,
-		double disorder)
-{
-	if ((flag == 5 || flag == 9) && ft_count_list(a) <= 6)
-		ft_bench_all(6, stats, disorder);
-	else
-		ft_bench_all(flag, stats, disorder);
-}
-
 int	ft_choose_alg(t_numbers *a, int flag, double disorder)
 {
-	int		i;
+	int	i;
 	t_pile	*pile_a;
 	t_stats	*stats;
 
@@ -87,14 +74,17 @@ int	ft_choose_alg(t_numbers *a, int flag, double disorder)
 		return (1);
 	pile_a = ft_create_pile(a, ft_count_list(a), stats);
 	if (!pile_a)
-		return (free(stats), 1);
-	if (flag > 0 && flag < 9)
+	{
+		free (stats);
+		return (1);
+	}
+	if (flag > 0 && flag < 9 && disorder != 0)
 		i = ft_with_flag(pile_a, flag, disorder);
 	else if (disorder != 0)
 		i = ft_with_disorder(pile_a, disorder);
-	if (flag > 4 && !i)
-		ft_run_bench(flag, a, stats, disorder);
-	free(stats);
+	if (flag > 4 && i == 0)
+		ft_bench_all(flag, stats, disorder);
+	free (stats);
 	return (i);
 }
 

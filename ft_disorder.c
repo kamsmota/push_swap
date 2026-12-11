@@ -15,19 +15,6 @@
 static int	ft_count_pairs(t_numbers *a, int size)
 {
 	t_numbers	*b;
-<<<<<<< HEAD
-	int			i;
-	int			j;
-	int			count;
-
-	count = 0;
-	i = 0;
-	while (i < size)
-	{
-		b = a->behind;
-		j = i + 1;
-		while (j < size)
-=======
 	int			rank;
 
 	count = 0;
@@ -37,7 +24,6 @@ static int	ft_count_pairs(t_numbers *a, int size)
 	{
 		b = a->behind;
 		while (b->ranking != rank)
->>>>>>> b70aaa7462a3d8ab5f71b56cfeac4069b285ad7e
 		{
 			if (a->value > b->value)
 				count++;

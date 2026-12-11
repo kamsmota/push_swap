@@ -16,13 +16,11 @@ CC        = cc
 CFLAGS    = -Wall -Wextra -Werror -g -I. -Ilibft -Ichecker
 LIBFT     = libft/libft.a
 
-<<<<<<< HEAD
 COMMON_SRCS = ft_create_list.c ft_disorder.c ft_utils.c \
               operations/push.c operations/swap.c \
               operations/rotate.c operations/reverse_rotate.c \
               ft_rank.c ft_create_pile.c ft_check_str.c \
               ft_check_argv.c
-=======
 SRCS   = ft_main.c ft_create_list.c ft_disorder.c \
          ft_utils.c operations/push.c operations/swap.c \
          operations/rotate.c operations/reverse_rotate.c ft_rank.c \
@@ -33,7 +31,7 @@ SRCS   = ft_main.c ft_create_list.c ft_disorder.c \
 		 ft_printnbr_strderr.c ft_printf_strderr.c  ft_countdigits_strderr.c \
 		 medium/ft_utils.c ft_printdouble_strderr.c ft_printc_strderr.c ft_check_str.c \
 		 ft_check_argv.c ft_bench_all.c ft_few_nbr.c
->>>>>>> b70aaa7462a3d8ab5f71b56cfeac4069b285ad7e
+
 
 PUSH_SRCS = ft_main.c $(COMMON_SRCS) \
             stats/ft_bench.c sorting/ft_radix_sort.c \

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_check_str.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:52:44 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/11 14:12:01 by kams             ###   ########.fr       */
+/*   Updated: 2026/12/11 12:10:39 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,14 +54,16 @@ static int	ft_parse_int(char *str, int *result)
 static int	ft_pass(char **arr, t_numbers **a)
 {
 	int	i;
-	int	n;
+	long	num;
 
 	i = 0;
 	while (arr[i])
 	{
-		if (ft_parse_int(arr[i], &n))
+		num = ft_atoi(arr[i]);
+		if (num > INT_MAX || num < INT_MIN)
 			return (1);
-		if (ft_listjoin(a, n))
+		ft_listjoin(a, (int)num);
+		if (!a)
 			return (1);
 		i++;
 	}
