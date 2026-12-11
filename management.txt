@@ -89,15 +89,23 @@
 
 	//////////
 
-modificacoes feitas (A part):
--> alteracao de free list (ft_create_list): de ranking (a->ranking) para o nó em si (a), para funcionar mesmo que se altere o ranking
--> alteracao no check_duplicate (ft_create_list): add um no first para que funcione para listas de 1 item só
--> alteracao no count list (ft_rank): a contagem depende do nó em si e nao do ranking (ao mudar o ranking, pode ser que a contagem nao reconhecesse o no, ent faz por endereco de memoria)
--> alteracao no choose_alg (ft_choose_alg): argv envia para as flags de acordo com o numero + oq ja foi feito da disorder linear, e assim caso flag == 0 ou == 4, entra no adaptative
-
-questoes:
--> o ft_ranking eh usado nas funcoes e no create pile, decidir em qual.
-
-
-
-ps.: usar split no ft_isvalidnum pra string de numeros, e corrigir o overflow de stonum (int max etc)
+modificacoes feitas:
+-> checker feito
+-> readme quase pronto
+-> makefile certo
+-> medium: verificacao pra lista com um arg e sem disorder, remocao do check e verificacao no loop
+-> utils medium (square):agora veriica tb quando o quadrado eh exatamente igual a n dentro do ciclo, e se n exisitr raiz exata retorna o i - 1 de antes
+-> utils medium (choosing direction): em vez de percorrer a lista a partir do primeiro no com o ranking, agora percorre a stack nos dois sentidos e escolhe o menor caminhos
+-> utils (less moves): removida a ve4rificacao inicial especifica do ranking do first, pq a nova procura ja considera os dois sentidos e devolve zero quando o elemento procurado ta na 1 posicao
+-> radix: a verificao de bit passou diretamente p logica de ordenacao, utilizacao do a->amount ao inves de size, nova funcao p reduzir radix (sort bits)
+-> simple: stack de 1 elemento ou ja ordenada retorna 0, condicao p stack de 2 elementos, while a->amount > 3 agora ordena os ultimos 3 elementos em a em vez de enviar p B
+e resta so 3 elements em A
+-> simple: sort three p pilha com 3 numeros só
+-> bench all: funcao auxiliar criada p mostrar o grau do disorder, que agora tem 2 casas decimais
+-> check argv: a validacao agora percorre todas as flags consecutivas, set_flag como funcao auxiliar q valida e define as flags, nao repete --bench
+-> check str: o parsing agora eh uma conversao individual e controlada de cada numero, tem os sinais invalidos e etc do ft_nbr mas agora tem o overflow e as falhas de memoria
+-> choose alg: adaptative agora escolhe simple ate 6, medium ate 100 e complex cima de 100
+-> create list: agora listjoin retorna se der erro e isso ajuda na falha de alocacao de memoria
+-> disorder: agora o calculo da disorder usa o numero de elementos e o total de pares possiveis (analise comb, total desordem / total), agora da p tratar litas nulas ou com 1 elemento
+-> printdouble: agora a impressao tem parte inteira e tres casas decimais, e arredonda
+-> rank: correcao p caso tenha lista nula, evita q uma lista existente seja interpretada como um elemento nela

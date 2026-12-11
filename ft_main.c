@@ -15,40 +15,29 @@
 int	main(int argc, char **argv)
 {
 	t_numbers	*list;
-	t_pile	*a;
-	t_pile	*b;
-	t_stats	*stats;
-	double	disorder;
-	int		flag;
-	int		bench;
-	int	start;
-	int	bench_flag;
+	int			flag;
+	int			start;
 
 	if (argc == 1)
 		return (0);
-	if (ft_check_argv(argc, argv, &flag, &bench, &start))
+	flag = 0;
+	start = 0;
+	if (ft_check_argv(argc - 1, argv + 1, &flag, &start))
+		return (ft_error());
+<<<<<<< HEAD
+	list = ft_create_list(argv + 1 + start);
+=======
+	if (argc <= start)
 		return (ft_error());
 	list = ft_create_list(argv + start);
+>>>>>>> b70aaa7462a3d8ab5f71b56cfeac4069b285ad7e
 	if (!list)
 		return (ft_error());
-	stats = ft_start_stats();
-	if (!stats)
-		return (ft_error(), ft_free_list(list), 1);
-	a = ft_create_pile(list, ft_count_list(list), stats);
-	b = ft_create_pile(NULL, 0, stats);
-	if (!a || !b)
-		return (ft_error());
-	disorder = ft_disorder(a->first);
-	ft_choose_alg(a, b, flag, disorder);
-	if (bench)
+	if (ft_choose_alg(list, flag, ft_disorder(list)))
 	{
-		bench_flag = 5;
-		if (flag >= 1 && flag <= 3)
-			bench_flag = flag + 5;
-		ft_bench_all(bench_flag, stats, disorder);
+		ft_free_list(list);
+		return (ft_error());
 	}
-	free(a);
-	free(b);
-	free(list);
+	ft_free_list(list);
 	return (0);
 }

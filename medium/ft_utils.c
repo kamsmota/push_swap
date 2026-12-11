@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_utils.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
+/*   By: kams <kams@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:37:50 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/10 14:49:56 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/11 11:37:14 by kams             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,65 +17,76 @@ int	ft_square_root(int n)
 	int	i;
 
 	i = 1;
-	while (i * i < n)
+	while (i * i <= n)
+	{
+		if (i * i == n)
+			return (i);
 		i++;
-	if (i * i == n)
-		return (i);
+	}
 	return (i - 1);
 }
 
-static int	ft_choosing_direction(t_numbers *a, int *num)
+static int	ft_find_forward(t_pile *pile, int *num)
 {
-	int	rank;
-	int	behind;
-	int	ahead;
+	t_numbers	*node;
+	int			i;
 
-	rank = a->ranking;
-	ahead = 0;
-	behind = 0;
-	a = a->behind;
-	while (a->ranking != rank && (a->ranking < num[0] || a->ranking >= num[1]))
+	node = pile->first;
+	i = 0;
+	while (i < pile->amount)
 	{
-		a = a->behind;
-		behind++;
+		if (node->ranking >= num[0] && node->ranking < num[1])
+			return (i);
+		node = node->behind;
+		i++;
 	}
-	while (a->behind->ranking != rank)
-		a = a->behind;
-	while (a->ranking != rank && (a->ranking < num[0] || a->ranking >= num[1]))
+	return (pile->amount);
+}
+
+static int	ft_find_backward(t_pile *pile, int *num)
+{
+	t_numbers	*node;
+	int			i;
+
+	node = pile->first;
+	i = 0;
+	while (i < pile->amount)
 	{
-		a = a->ahead;
-		ahead++;
+		if (node->ranking >= num[0] && node->ranking < num[1])
+			return (i);
+		node = node->ahead;
+		i++;
 	}
-	if (a->ranking == rank)
-		return (0);
-	if (behind > ahead)
-		return (-ahead - 1);
-	return (behind + 1);
+	return (pile->amount);
+}
+
+static int	ft_choosing_direction(t_pile *pile, int *num)
+{
+	int	forward;
+	int	backward;
+
+	forward = ft_find_forward(pile, num);
+	backward = ft_find_backward(pile, num);
+	if (forward <= backward)
+		return (forward);
+	return (-backward);
 }
 
 void	less_moves(t_pile *pile_a, int *num)
 {
 	int	i;
 
-	if (pile_a->amount == 0)
+	if (!pile_a || !pile_a->first || !pile_a->amount)
 		return ;
-	if (pile_a->first->ranking >= num[0] && pile_a->first->ranking < num[1])
-		return ;
-	i = ft_choosing_direction(pile_a->first, num);
-	if (i == 0)
-		return ;
-	if (i < 0)
-	{
-		while (i < 0)
-		{
-			i++;
-			ft_rra(pile_a);
-		}
-		return ;
-	}
+	i = ft_choosing_direction(pile_a, num);
 	while (i > 0)
 	{
-		i--;
 		ft_ra(pile_a);
+		i--;
+	}
+	while (i < 0)
+	{
+		ft_rra(pile_a);
+		i++;
 	}
 }
