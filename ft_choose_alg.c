@@ -79,7 +79,7 @@ int	ft_choose_alg(t_numbers *a, int flag, double disorder)
 		i = ft_with_flag(pile_a, flag, disorder);
 	else
 		i = ft_with_disorder(pile_a, disorder);
-	if (flag > 4)
+	if (flag > 4 && i == 0)
 		ft_bench_all(flag, stats, disorder);
 	free (stats);
 	return (i);
