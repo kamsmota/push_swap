@@ -6,17 +6,33 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:52:44 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/11 17:01:53 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/12 19:43:23 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static int	is_nbr(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (str[i] >= '0' && str[i] <= '9')
+			return (0);
+		i++;
+	}
+	return (1);
+}
 
 static int	ft_nbr(char *str)
 {
 	int	i;
 
 	i = 0;
+	if (is_nbr(str))
+		return (1);
 	while (str[i])
 	{
 		if ((str[i] < '0' || str[i] > '9') && str[i] != ' ')

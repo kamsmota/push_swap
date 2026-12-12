@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_simple_sort.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kmota <kmota@student.42.fr>                +#+  +:+       +#+        */
+/*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 17:28:01 by kmota             #+#    #+#             */
-/*   Updated: 2026/12/11 17:28:02 by kmota            ###   ########.fr       */
+/*   Updated: 2026/12/12 19:37:56 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,20 +17,15 @@ int	ft_simple_sort(t_pile *a, t_pile *b)
 	t_numbers	*min;
 	int			position;
 
-	if (!a || !b)
+	if (!a ||!b || a->amount < 2 || ft_disorder(a->first) == 0)
 		return (1);
-	if (a->amount < 2 || ft_disorder(a->first) == 0)
-		return (0);
-	if (a->amount == 2)
-		return (ft_ra(a), 0);
-	while (a->amount > 3)
+	while (a->amount > 0)
 	{
 		min = ft_find_min(a);
 		position = ft_find_position(a, min);
 		ft_move_top(a, position);
 		ft_pb(a, b);
 	}
-	ft_sort_three(a);
 	while (b->amount > 0)
 		ft_pa(b, a);
 	return (0);

@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static void	ft_sort_three(t_pile *a)
+void	ft_sort_three(t_pile *a)
 {
 	t_numbers	*min;
 	int			position;
