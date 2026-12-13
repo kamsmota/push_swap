@@ -45,7 +45,7 @@ int	ft_read_commands(t_pile *a, t_pile *b)
 	while (ret > 0)
 	{
 		ret = ft_read_char(line, &len, c);
-		if (ret == 1 && ft_process_line(line, len, a, b))
+		if (ret < 0 || len > 0)
 			return (1);
 		if (ret == -1)
 			return (1);
