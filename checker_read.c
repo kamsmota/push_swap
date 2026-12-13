@@ -33,6 +33,15 @@ static int	ft_read_char(char *line, int *len, char c)
 	return (0);
 }
 
+static int	ft_handle_command(char *line, int *len,
+		t_pile *a, t_pile *b)
+{
+	if (ft_process_line(line, *len, a, b))
+		return (1);
+	*len = 0;
+	return (0);
+}
+
 int	ft_read_commands(t_pile *a, t_pile *b)
 {
 	char	line[4];
@@ -45,15 +54,12 @@ int	ft_read_commands(t_pile *a, t_pile *b)
 	while (ret > 0)
 	{
 		ret = ft_read_char(line, &len, c);
-		if (ret < 0 || len > 0)
+		if (ret < 0 || (ret == 1
+				&& ft_handle_command(line, &len, a, b)))
 			return (1);
-		if (ret == -1)
-			return (1);
-		if (ret == 1)
-			len = 0;
 		ret = read(0, &c, 1);
 	}
-	if (ret < 0 || (len > 0 && ft_process_line(line, len, a, b)))
+	if (ret < 0 || len != 0)
 		return (1);
 	return (0);
 }
