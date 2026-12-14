@@ -41,7 +41,7 @@ static int	ft_nbr(char *str)
 				return (1);
 			else if (str[i + 1] == 0 || (str[i + 1] < '0' || str[i + 1] > '9'))
 				return (1);
-			else if (str[i - 1] && str[i - 1] != ' ')
+			else if (i > 0 && str[i - 1] != ' ')
 				return (1);
 		}
 		i++;
