@@ -59,7 +59,10 @@ static int	ft_pass(char **arr, t_numbers **a)
 	{
 		num = ft_atoi(arr[i]);
 		if (num > INT_MAX || num < INT_MIN)
-			return (1);
+		{
+				ft_free_list((*a));
+				return (1);
+			}
 		ft_listjoin(a, (int)num);
 		if (!a)
 			return (1);
