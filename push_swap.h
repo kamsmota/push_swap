@@ -111,6 +111,6 @@ int			ft_str(char *str, t_numbers **a);
 int			ft_with_disorder(t_pile *pile_a, double disorder);
 int			ft_check_argv(char **argv, int *flag, int *start);
 int			ft_few_nbr(t_pile *a, t_pile *b);
-void	ft_sort_three(t_pile *a);
+void		ft_sort_three(t_pile *a);
 
 #endif

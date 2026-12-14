@@ -6,7 +6,7 @@
 /*   By: mafvicen <mafvicen@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 14:52:44 by mafvicen          #+#    #+#             */
-/*   Updated: 2026/12/12 19:43:23 by mafvicen         ###   ########.fr       */
+/*   Updated: 2026/12/14 13:49:46 by mafvicen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,23 @@ static int	ft_nbr(char *str)
 	return (0);
 }
 
+static void	ft_free_arr(char **arr)
+{
+	int	i;
+
+	i = 0;
+	if (!arr)
+		return ;
+	while (arr[i])
+		i++;
+	while (i > 0)
+	{
+		i--;
+		free(arr[i]);
+	}
+	free (arr);
+}
+
 static int	ft_pass(char **arr, t_numbers **a)
 {
 	int		i;
@@ -57,14 +74,12 @@ static int	ft_pass(char **arr, t_numbers **a)
 	i = 0;
 	while (arr[i])
 	{
+		if (ft_strlen(arr[i]) > 11)
+			return (1);
 		num = ft_atoi(arr[i]);
 		if (num > INT_MAX || num < INT_MIN)
-		{
-				ft_free_list((*a));
-				return (1);
-			}
-		ft_listjoin(a, (int)num);
-		if (!a)
+			return (1);
+		if (ft_listjoin(a, (int)num))
 			return (1);
 		i++;
 	}
@@ -74,24 +89,20 @@ static int	ft_pass(char **arr, t_numbers **a)
 int	ft_str(char *str, t_numbers **a)
 {
 	char	**arr;
-	int		i;
 
-	i = 0;
 	if (!str)
 		return (1);
 	if (ft_nbr(str))
 		return (1);
 	arr = ft_split((const char *)str, ' ');
-	if (ft_pass(arr, a))
+	if (!arr)
 		return (1);
-	while (arr[i])
-		i++;
-	while (i > 0)
+	if (ft_pass(arr, a))
 	{
-		i--;
-		free(arr[i]);
+		ft_free_arr(arr);
+		return (1);
 	}
-	free (arr);
+	ft_free_arr(arr);
 	return (0);
 }
 

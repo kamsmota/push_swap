@@ -30,9 +30,12 @@ static int	ft_with_flag(t_pile *pile_a, int flag, double disorder)
 	else if ((flag == 3 || flag == 8) && disorder > 0)
 		i = ft_radix_sort(pile_a, pile_b);
 	else
+	{
+		free (pile_b);
 		return (ft_with_disorder(pile_a, disorder));
+	}
 	free (pile_a);
-	free(pile_b);
+	free (pile_b);
 	return (i);
 }
 
@@ -41,6 +44,7 @@ int	ft_with_disorder(t_pile *pile_a, double disorder)
 	t_pile	*pile_b;
 	int		i;
 
+	i = 0;
 	pile_b = ft_create_pile(NULL, 0, pile_a->stats);
 	if (!pile_b)
 	{
@@ -56,7 +60,7 @@ int	ft_with_disorder(t_pile *pile_a, double disorder)
 	else if (disorder > 0)
 		i = ft_radix_sort(pile_a, pile_b);
 	free (pile_a);
-	free(pile_b);
+	free (pile_b);
 	return (i);
 }
 
