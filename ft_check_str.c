@@ -39,7 +39,7 @@ static int	ft_nbr(char *str)
 		{
 			if (str[i] != '+' && str[i] != '-')
 				return (1);
-			else if (str[i + 1] == 0 || (str[i + 1] < '0' && str[i + 1] > '9'))
+			else if (str[i + 1] == 0 || (str[i + 1] < '0' || str[i + 1] > '9'))
 				return (1);
 			else if (str[i - 1] && str[i - 1] != ' ')
 				return (1);
