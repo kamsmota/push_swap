@@ -23,11 +23,11 @@ static int	ft_with_flag(t_pile *pile_a, int flag, double disorder)
 		free(pile_a);
 		return (1);
 	}
-	if (flag == 1 || flag == 6)
+	if ((flag == 1 || flag == 6) && disorder > 0)
 		i = ft_simple_sort(pile_a, pile_b);
-	else if (flag == 2 || flag == 7)
+	else if ((flag == 2 || flag == 7) && disorder > 0)
 		i = ft_medium(pile_a, pile_b);
-	else if (flag == 3 || flag == 8)
+	else if ((flag == 3 || flag == 8) && disorder > 0)
 		i = ft_radix_sort(pile_a, pile_b);
 	else
 		return (ft_with_disorder(pile_a, disorder));
@@ -47,13 +47,13 @@ int	ft_with_disorder(t_pile *pile_a, double disorder)
 		free(pile_a);
 		return (1);
 	}
-	if (pile_a->amount < 6)
+	if (pile_a->amount < 6 && disorder > 0)
 		i = ft_few_nbr(pile_a, pile_b);
-	else if (disorder < 0.2)
+	else if (disorder < 0.2 && disorder > 0)
 		i = ft_simple_sort(pile_a, pile_b);
-	else if (disorder < 0.5)
+	else if (disorder < 0.5 && disorder > 0)
 		i = ft_medium(pile_a, pile_b);
-	else
+	else if (disorder > 0)
 		i = ft_radix_sort(pile_a, pile_b);
 	free (pile_a);
 	free(pile_b);
@@ -78,9 +78,9 @@ int	ft_choose_alg(t_numbers *a, int flag, double disorder)
 		free (stats);
 		return (1);
 	}
-	if (flag > 0 && flag < 9 && disorder != 0)
+	if (flag > 0 && flag < 9)
 		i = ft_with_flag(pile_a, flag, disorder);
-	else if (disorder != 0)
+	else
 		i = ft_with_disorder(pile_a, disorder);
 	if (flag > 4 && i == 0)
 		ft_bench_all(flag, stats, disorder);
